@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Team Portal | CrisisControl</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* =========================================================
+       Emergency Team Portal (single-file)
+       Enterprise-grade look: CSS vars + responsive layout
+    ========================================================= */
+    :root{
+      --primary-900:#0f172a;
+      --primary-800:#1e293b;
+      --primary-700:#334155;
+      --accent:#3b82f6;
+      --accent-700:#2563eb;
+      --danger:#ef4444;
+      --warning:#f59e0b;
+      --success:#22c55e;
+      --border:#e2e8f0;
+      --card:#ffffff;
+      --bg:#f8fafc;
+      --text:#0f172a;
+      --muted:#64748b;
+      --radius:14px;
+      --radius-sm:10px;
+      --shadow:0 18px 50px rgba(15,23,42,.12);
+      --shadow-lg:0 10px 40px rgba(15,23,42,.22);
+      --sidebar-w:270px;
+      --header-h:64px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size:14px;
+      line-height:1.5;
+      color:var(--text);
+      background: radial-gradient(circle at top left, #e0f2fe 0, var(--bg) 45%, #e2e8f0 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    body.et-dark{
+      --border:#263345;
+      --card:#0b1220;
+      --bg:#020617;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --primary-900:#020617;
+      --primary-800:#020617;
+      --primary-700:#111827;
+      background: radial-gradient(circle at top left, #020617 0, #020617 40%, #020617 100%);
+    }
+
+    a{ color:inherit; }
+
+    .et-sidebar{
+      width:var(--sidebar-w);
+      min-width:var(--sidebar-w);
+      height:100vh;
+      background:var(--primary-900);
+      color:#e2e8f0;
+      position:fixed;
+      top:0; right:auto; left:0;
+      z-index:1000;
+      display:flex;
+      flex-direction:column;
+      transition:transform .25s ease;
+    }
+    .et-sidebar.collapsed{ transform:translateX(-100%); }
+
+    .et-sidebar .sidebar-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 14px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .et-sidebar .sidebar-logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      color:#fff;
+      font-size:1.05rem;
+      white-space:nowrap;
+    }
+    .et-sidebar .sidebar-logo i{ color:var(--accent); font-size:1.35rem; }
+
+    .et-sidebar .sidebar-toggle{
+      border:0;
+      background:transparent;
+      color:#94a3b8;
+      cursor:pointer;
+      padding:8px;
+      border-radius:10px;
+    }
+    .et-sidebar .sidebar-toggle:hover{
+      background:rgba(255,255,255,.08);
+      color:#fff;
+    }
+
+    .et-sidebar nav{
+      flex:1;
+      overflow:auto;
+      padding:14px 0;
+    }
+    .et-sidebar nav ul{
+      list-style:none;
+      margin:0;
+      padding:0 10px;
+    }
+    .et-sidebar nav li{ margin-bottom:4px; }
+    .et-sidebar nav a{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:12px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      color:#9ca3af;
+      transition:background .2s ease,color .2s ease,transform .12s ease;
+    }
+    .et-sidebar nav a:hover{
+      background:rgba(255,255,255,.06);
+      color:#e5e7eb;
+      transform:translateX(-2px);
+    }
+    .et-sidebar nav a.active{
+      background:linear-gradient(135deg, var(--accent), #1d4ed8);
+      color:#fff;
+      box-shadow:0 10px 25px rgba(15,23,42,.45);
+    }
+    .et-sidebar nav a i{ width:20px; text-align:center; }
+
+    .et-sidebar .sidebar-footer{
+      padding:16px 14px;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .et-user-mini{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .et-user-mini .avatar{
+      width:42px; height:42px;
+      border-radius:12px;
+      background:var(--accent);
+      display:flex; align-items:center; justify-content:center;
+      color:#fff;
+      font-weight:800;
+    }
+    .et-user-mini .meta{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .et-user-mini .meta .name{ font-weight:700; color:#fff; }
+    .et-user-mini .meta .role{ font-size:12px; color:#94a3b8; }
+
+    .et-overlay{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.4);
+      z-index:900;
+    }
+    .et-overlay.visible{ display:block; }
+
+    .et-main{
+      margin-right:0;
+      margin-left:var(--sidebar-w);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      transition:margin-left .25s ease;
+    }
+    .et-sidebar.collapsed + .et-overlay + .et-main{ margin-left:0; }
+
+    .et-header{
+      height:var(--header-h);
+      background:var(--card);
+      border-bottom:1px solid var(--border);
+      position:sticky;
+      top:0;
+      z-index:100;
+      box-shadow:0 1px 3px rgba(0,0,0,.08);
+      display:flex;
+      align-items:center;
+      gap:20px;
+      padding:0 22px;
+    }
+
+    .et-menu-btn{
+      display:none;
+      background:none;
+      border:0;
+      cursor:pointer;
+      color:var(--muted);
+      padding:8px;
+      border-radius:10px;
+      font-size:1.15rem;
+    }
+    .et-menu-btn:hover{ background:rgba(0,0,0,.06); color:var(--text); }
+
+    .et-header-search{
+      flex:1;
+      position:relative;
+      max-width:520px;
+    }
+    .et-header-search i{
+      position:absolute;
+      top:50%;
+      right:16px;
+      transform:translateY(-50%);
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    .et-header-search input{
+      width:100%;
+      height:42px;
+      padding:0 44px 0 16px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:transparent;
+      color:inherit;
+      outline:none;
+    }
+    .et-header-search input:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(59,130,246,.18);
+    }
+
+    .et-header-actions{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .et-icon-btn{
+      position:relative;
+      width:42px;
+      height:42px;
+      border:0;
+      background:rgba(15,23,42,.04);
+      border-radius:12px;
+      cursor:pointer;
+      color:var(--muted);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:.2s ease;
+    }
+    body.et-dark .et-icon-btn{ background:rgba(255,255,255,.05); }
+    .et-icon-btn:hover{ background:rgba(15,23,42,.08); color:var(--text); }
+    body.et-dark .et-icon-btn:hover{ background:rgba(255,255,255,.08); }
+    .et-icon-btn .badge{
+      position:absolute;
+      top:6px; right:6px;
+      min-width:18px; height:18px;
+      padding:0 5px;
+      border-radius:999px;
+      background:var(--danger);
+      color:#fff;
+      font-size:11px;
+      font-weight:800;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    .et-user-dropdown{ position:relative; }
+    .et-user-btn{
+      border:1px solid var(--border);
+      background:var(--card);
+      color:var(--text);
+      cursor:pointer;
+      border-radius:12px;
+      height:42px;
+      padding:0 12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:600;
+      transition:.2s ease;
+    }
+    .et-user-btn:hover{ border-color:var(--accent); }
+    .et-user-btn .avatar{
+      width:32px; height:32px;
+      border-radius:10px;
+      background:var(--primary-900);
+      color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900;
+      font-size:.85rem;
+    }
+    .et-user-btn i{ transition:transform .2s ease; color:var(--muted); font-size:.75rem; }
+    .et-user-dropdown.open .et-user-btn i{ transform:rotate(180deg); }
+
+    .et-dropdown-menu{
+      display:none;
+      position:absolute;
+      top:calc(100% + 10px);
+      right:0;
+      min-width:220px;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      padding:8px 0;
+      z-index:300;
+    }
+    .et-user-dropdown.open .et-dropdown-menu{ display:block; }
+    .et-dropdown-menu a{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 16px;
+      text-decoration:none;
+      color:var(--text);
+      font-weight:600;
+    }
+    .et-dropdown-menu a:hover{
+      background:rgba(0,0,0,.04);
+    }
+    body.et-dark .et-dropdown-menu a:hover{ background:rgba(255,255,255,.06); }
+    .et-dropdown-menu hr{
+      border:none;
+      border-top:1px solid var(--border);
+      margin:8px 0;
+    }
+
+    .et-content{
+      padding:24px;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .et-breadcrumb{
+      color:var(--muted);
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:13px;
+      margin-top:8px;
+    }
+    .et-breadcrumb a{ color:var(--accent); text-decoration:none; }
+    .et-breadcrumb span.current{ color:var(--text); }
+
+    .et-page-title h1{
+      margin:6px 0 4px;
+      font-size:1.55rem;
+      font-weight:900;
+      letter-spacing:-.02em;
+    }
+    .et-page-title p{
+      margin:0;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .et-tabs{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .et-tab{
+      border:1px solid var(--border);
+      background:var(--card);
+      border-radius:999px;
+      padding:10px 14px;
+      cursor:pointer;
+      font-weight:800;
+      color:var(--muted);
+      transition:.2s ease;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .et-tab:hover{ border-color:var(--accent); color:var(--text); }
+    .et-tab.active{
+      border-color:rgba(37,99,235,.35);
+      background:linear-gradient(135deg, rgba(59,130,246,.18), rgba(37,99,235,.12));
+      color:var(--accent-700);
+      box-shadow:0 12px 24px rgba(37,99,235,.10);
+    }
+
+    .et-view{ display:none; }
+    .et-view.active{ display:block; }
+
+    .et-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:0 18px 50px rgba(15,23,42,.07);
+      overflow:hidden;
+    }
+    .et-card-header{
+      padding:18px 20px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .et-card-header h2{
+      margin:0;
+      font-size:1rem;
+      font-weight:900;
+    }
+    .et-card-body{ padding:20px; }
+
+    .et-toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .et-filters{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:10px;
+    }
+    .et-filters select,
+    .et-filters input[type="search"]{
+      height:40px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      padding:0 12px;
+      background:transparent;
+      color:inherit;
+      outline:none;
+      font-weight:700;
+    }
+    .et-filters select:focus,
+    .et-filters input[type="search"]:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(59,130,246,.18);
+    }
+    .et-actions{
+      margin-left:auto;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .et-btn{
+      height:40px;
+      border-radius:999px;
+      border:1px solid transparent;
+      padding:0 16px;
+      cursor:pointer;
+      font-weight:900;
+      color:var(--text);
+      background:var(--card);
+      transition:.2s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .et-btn:hover{ transform:translateY(-1px); }
+    .et-btn:active{ transform:translateY(0); }
+    .et-btn-primary{
+      background:var(--accent);
+      color:#fff;
+      border-color:var(--accent);
+      box-shadow:0 12px 24px rgba(37,99,235,.25);
+    }
+    .et-btn-primary:hover{ background:var(--accent-700); border-color:var(--accent-700); }
+    .et-btn-secondary{
+      background:transparent;
+      border-color:var(--border);
+      color:var(--text);
+    }
+    .et-btn-secondary:hover{ border-color:var(--accent); }
+    .et-btn-danger{
+      background:rgba(239,68,68,.12);
+      border-color:rgba(239,68,68,.35);
+      color:var(--danger);
+    }
+    .et-btn-danger:hover{
+      background:rgba(239,68,68,.18);
+      border-color:rgba(239,68,68,.55);
+    }
+
+    .et-table-wrap{
+      overflow:auto;
+    }
+    table.et-table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:920px;
+    }
+    .et-table thead th{
+      position:sticky;
+      top:0;
+      background:linear-gradient(180deg, rgba(249,250,251,1), rgba(238,242,255,1));
+      z-index:2;
+      border-bottom:1px solid var(--border);
+      font-weight:900;
+      color:var(--muted);
+      text-align:right;
+      padding:12px 16px;
+      font-size:13px;
+      white-space:nowrap;
+    }
+    body.et-dark .et-table thead th{
+      background:linear-gradient(180deg, #020617, #020617);
+      color:#9ca3af;
+    }
+    .et-table tbody td{
+      padding:12px 16px;
+      border-bottom:1px solid rgba(226,232,240,.8);
+      text-align:right;
+      vertical-align:middle;
+      font-weight:700;
+      color:inherit;
+    }
+    body.et-dark .et-table tbody td{
+      border-bottom-color:rgba(38,51,69,.9);
+    }
+    .et-table tbody tr:hover{
+      background:rgba(59,130,246,.05);
+    }
+
+    .et-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:4px 10px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .et-badge.active{
+      background:rgba(245,158,11,.14);
+      color:#b45309;
+      border:1px solid rgba(245,158,11,.28);
+    }
+    .et-badge.assigned{
+      background:rgba(59,130,246,.14);
+      color:#1d4ed8;
+      border:1px solid rgba(59,130,246,.28);
+    }
+    .et-badge.resolved{
+      background:rgba(34,197,94,.14);
+      color:#15803d;
+      border:1px solid rgba(34,197,94,.28);
+    }
+
+    .et-priority{
+      font-weight:900;
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .et-priority.high{ background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.35); color:var(--danger); }
+    .et-priority.medium{ background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.35); color:#b45309; }
+    .et-priority.low{ background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.35); color:#15803d; }
+
+    .et-action{
+      color:var(--accent-700);
+      font-weight:900;
+      text-decoration:none;
+      padding:6px 8px;
+      border-radius:10px;
+      transition:.2s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-right:6px;
+    }
+    body.et-dark .et-action{ color:#93c5fd; }
+    .et-action:hover{ background:rgba(37,99,235,.08); }
+    .et-action.danger{ color:var(--danger); }
+    .et-action.danger:hover{ background:rgba(239,68,68,.10); }
+
+    .et-empty{
+      text-align:center;
+      padding:26px;
+      color:var(--muted);
+      font-weight:800;
+    }
+    .et-hidden{ display:none !important; }
+
+    .dispatch-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+    }
+    @media (max-width: 1100px){
+      .dispatch-grid{ grid-template-columns:1fr; }
+      table.et-table{ min-width:780px; }
+    }
+
+    .et-units-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(220px, 1fr));
+      gap:12px;
+    }
+    @media (max-width: 700px){
+      .et-units-grid{ grid-template-columns:1fr; }
+      .et-content{ padding:16px; }
+    }
+
+    .et-unit-card{
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:16px;
+      background:linear-gradient(180deg, rgba(248,250,252,1), rgba(255,255,255,1));
+      transition:.2s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    body.et-dark .et-unit-card{
+      background:linear-gradient(180deg, #0b1220, #050a14);
+    }
+    .et-unit-card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 16px 40px rgba(15,23,42,.12);
+    }
+    .et-unit-card h3{
+      margin:0 0 6px;
+      font-weight:1000;
+      font-size:1rem;
+    }
+    .et-unit-card p{
+      margin:6px 0;
+      color:var(--muted);
+      font-weight:800;
+    }
+
+    .et-unit-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      margin-top:10px;
+    }
+
+    .et-mini-btn{
+      margin-top:12px;
+      width:100%;
+      justify-content:center;
+    }
+
+    .et-form{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .et-form label{
+      font-weight:1000;
+      color:var(--text);
+    }
+    .et-form select,
+    .et-form input[type="search"],
+    .et-form textarea{
+      height:42px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:0 12px;
+      background:transparent;
+      color:inherit;
+      outline:none;
+      font-weight:800;
+    }
+    .et-form textarea{
+      height:auto;
+      min-height:90px;
+      padding:12px;
+      resize:vertical;
+    }
+    .et-form select:focus,
+    .et-form input:focus,
+    .et-form textarea:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(59,130,246,.18);
+    }
+
+    .et-log{
+      margin-top:14px;
+      border-top:1px solid var(--border);
+      padding-top:14px;
+    }
+    .et-log h3{
+      margin:0 0 10px;
+      font-weight:1000;
+      font-size:1rem;
+    }
+    .et-log ul{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      max-height:290px;
+      overflow:auto;
+    }
+    .et-log li{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px 12px;
+      background:rgba(0,0,0,.02);
+      font-weight:800;
+    }
+    body.et-dark .et-log li{ background:rgba(255,255,255,.04); }
+    .et-log time{ color:var(--muted); font-weight:900; font-size:12px; }
+
+    /* Modals */
+    .et-modal-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(15,23,42,.55);
+      z-index:2000;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+    .et-modal-overlay.visible{ display:flex; }
+    .et-modal{
+      width:100%;
+      max-width:560px;
+      background:var(--card);
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      box-shadow:var(--shadow-lg);
+      overflow:hidden;
+      transform:translateY(8px) scale(.99);
+      animation:etIn .16s ease forwards;
+    }
+    @keyframes etIn{
+      to{ transform:translateY(0) scale(1); }
+    }
+    .et-modal-header{
+      padding:16px 18px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .et-modal-header h3{
+      margin:0;
+      font-weight:1000;
+      font-size:1.1rem;
+    }
+    .et-modal-close{
+      border:1px solid var(--border);
+      width:40px;
+      height:40px;
+      border-radius:12px;
+      background:transparent;
+      cursor:pointer;
+      color:var(--muted);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:.2s ease;
+    }
+    .et-modal-close:hover{ border-color:var(--accent); color:var(--text); }
+
+    .et-modal-body{
+      padding:18px;
+      max-height:70vh;
+      overflow:auto;
+    }
+    .et-modal-footer{
+      padding:14px 18px;
+      border-top:1px solid var(--border);
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+    }
+
+    .et-details-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 520px){
+      .et-details-grid{ grid-template-columns:1fr; }
+    }
+    .et-detail{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px 12px;
+      background:rgba(0,0,0,.02);
+    }
+    body.et-dark .et-detail{ background:rgba(255,255,255,.04); }
+    .et-detail .k{ color:var(--muted); font-weight:1000; font-size:12px; margin-bottom:6px; }
+    .et-detail .v{ font-weight:1000; }
+
+    /* Toast */
+    .et-toast-container{
+      position:fixed;
+      bottom:18px;
+      left:18px;
+      z-index:2500;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      pointer-events:none;
+    }
+    .et-toast{
+      pointer-events:auto;
+      min-width:280px;
+      max-width:360px;
+      background:var(--primary-900);
+      color:#fff;
+      border-radius:999px;
+      padding:12px 16px;
+      box-shadow:var(--shadow-lg);
+      font-weight:900;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      animation:toastIn .2s ease forwards;
+    }
+    .et-toast.success{ background:var(--success); }
+    .et-toast.warning{ background:var(--warning); }
+    .et-toast.error{ background:var(--danger); }
+    @keyframes toastIn{
+      from{ opacity:0; transform:translateY(10px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    /* Notification panel */
+    .et-notif-panel{
+      position:fixed;
+      top:0;
+      left:-380px;
+      width:380px;
+      max-width:100%;
+      height:100vh;
+      background:var(--card);
+      border-left:1px solid var(--border);
+      box-shadow: -10px 0 40px rgba(0,0,0,.12);
+      z-index:1800;
+      transition:left .25s ease;
+      display:flex;
+      flex-direction:column;
+    }
+    body.et-dark .et-notif-panel{ box-shadow:-10px 0 40px rgba(0,0,0,.45); }
+    .et-notif-panel.visible{ left:0; }
+    .et-notif-header{
+      padding:16px 18px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .et-notif-header h3{
+      margin:0;
+      font-size:1rem;
+      font-weight:1000;
+    }
+    .et-notif-header .et-modal-close{ border-radius:12px; }
+    .et-notif-list{
+      list-style:none;
+      margin:0;
+      padding:12px 18px;
+      overflow:auto;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .et-notif-item{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px 12px;
+      background:rgba(0,0,0,.02);
+      font-weight:900;
+    }
+    body.et-dark .et-notif-item{ background:rgba(255,255,255,.04); }
+    .et-notif-item .row{ display:flex; gap:10px; align-items:flex-start; }
+    .et-notif-dot{
+      width:10px; height:10px;
+      border-radius:50%;
+      margin-top:6px;
+      background:var(--accent);
+      flex-shrink:0;
+    }
+    .et-notif-item p{ margin:0; color:var(--text); }
+    .et-notif-item time{ display:block; margin-top:6px; color:var(--muted); font-weight:1000; font-size:12px; }
+
+    /* Responsive */
+    @media (max-width: 992px){
+      .et-menu-btn{ display:flex; }
+      .et-sidebar{ transform:translateX(-100%); }
+      .et-sidebar.mobile-open{ transform:translateX(0); }
+      .et-overlay.visible{ display:block; }
+      .et-main{ margin-left:0; }
+      table.et-table{ min-width:720px; }
+    }
+  </style>
+</head>
+
+<body class="et-body" data-page="emergency-team">
+  <aside class="et-sidebar" id="etSidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fa-solid fa-building-shield"></i>
+        <span>CrisisControl</span>
+      </div>
+      <button type="button" class="sidebar-toggle" id="etSidebarClose" aria-label="إغلاق القائمة">
+        <i class="fa-solid fa-angles-left"></i>
+      </button>
+    </div>
+    <nav aria-label="قائمة الطوارئ">
+      <ul>
+        <li><a href="#" class="active" aria-current="page"><i class="fa-solid fa-truck-medical"></i><span>Emergency Ops</span></a></li>
+        <li><a href="#" data-nav="incidents"><i class="fa-solid fa-triangle-exclamation"></i><span>Incidents</span></a></li>
+        <li><a href="#" data-nav="dispatch"><i class="fa-solid fa-route"></i><span>Dispatch</span></a></li>
+        <li><a href="#" data-nav="tasks"><i class="fa-solid fa-list-check"></i><span>Checklist</span></a></li>
+        <li><a href="#" data-nav="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="et-user-mini">
+        <div class="avatar">ET</div>
+        <div class="meta">
+          <span class="name">Emergency Team</span>
+          <span class="role">Operation Console</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="et-overlay" id="etOverlay" aria-hidden="true"></div>
+
+  <main class="et-main">
+    <header class="et-header">
+      <button type="button" class="et-menu-btn" id="etSidebarOpen" aria-label="فتح القائمة">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="et-header-search" role="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="etGlobalSearch" type="search" placeholder="ابحث عن حادث/فريق..." />
+      </div>
+
+      <div class="et-header-actions">
+        <button type="button" class="et-icon-btn" id="etNotifBtn" aria-label="الإشعارات">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge" id="etNotifBadge">0</span>
+        </button>
+
+        <div class="et-user-dropdown" id="etUserDropdown">
+          <button type="button" class="et-user-btn" id="etUserDropdownBtn">
+            <span class="avatar">ET</span>
+            <span>Team</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="et-dropdown-menu" id="etUserDropdownMenu" role="menu" aria-label="قائمة المستخدم">
+            <a href="#"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+            <a href="#" data-action="open-settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+            <hr>
+            <a href="../index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="et-content">
+      <div class="et-breadcrumb">
+        <a href="../index.html">Dashboard</a>
+        <span>/</span>
+        <span class="current">Emergency Team</span>
+      </div>
+
+      <div class="et-page-title">
+        <h1>Emergency Operations Console</h1>
+        <p>Manage incidents, dispatch units, and keep the team checklist on track.</p>
+      </div>
+
+      <div class="et-tabs" role="tablist" aria-label="صفحات الطوارئ">
+        <button type="button" class="et-tab active" data-view="incidents" role="tab" aria-selected="true">
+          <i class="fa-solid fa-triangle-exclamation"></i><span>Incidents</span>
+        </button>
+        <button type="button" class="et-tab" data-view="dispatch" role="tab" aria-selected="false">
+          <i class="fa-solid fa-route"></i><span>Dispatch</span>
+        </button>
+        <button type="button" class="et-tab" data-view="tasks" role="tab" aria-selected="false">
+          <i class="fa-solid fa-list-check"></i><span>Checklist</span>
+        </button>
+        <button type="button" class="et-tab" data-view="settings" role="tab" aria-selected="false">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </button>
+      </div>
+
+      <!-- VIEW: INCIDENTS -->
+      <section class="et-view active" id="view-incidents" role="tabpanel">
+        <div class="et-card">
+          <div class="et-card-header">
+            <h2>Incident Queue</h2>
+            <div class="et-badgeWrap" aria-hidden="true"></div>
+          </div>
+          <div class="et-card-body">
+            <div class="et-toolbar" id="etIncidentsToolbar">
+              <div class="et-filters">
+                <select id="etFilterStatus" aria-label="فلترة الحالة">
+                  <option value="all" selected>All</option>
+                  <option value="active">Active</option>
+                  <option value="assigned">Assigned</option>
+                  <option value="resolved">Resolved</option>
+                </select>
+                <select id="etFilterType" aria-label="فلترة النوع">
+                  <option value="all" selected>All Types</option>
+                  <option value="Fire">Fire</option>
+                  <option value="Flood">Flood</option>
+                  <option value="Accident">Accident</option>
+                  <option value="Gas">Gas</option>
+                  <option value="Other">Other</option>
+                </select>
+                <input id="etSearchIncidents" type="search" placeholder="Search by name..." />
+              </div>
+              <div class="et-actions">
+                <button type="button" class="et-btn et-btn-secondary" id="etExportCsvBtn">
+                  <i class="fa-solid fa-file-export"></i><span>Export CSV</span>
+                </button>
+                <button type="button" class="et-btn et-btn-primary" id="etAddIncidentBtn">
+                  <i class="fa-solid fa-plus"></i><span>Add Incident</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="et-table-wrap">
+              <table class="et-table" aria-label="قائمة الحوادث">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="etIncidentsBody"></tbody>
+              </table>
+              <div id="etIncidentsEmpty" class="et-empty et-hidden">No incidents match your filters.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: DISPATCH -->
+      <section class="et-view" id="view-dispatch" role="tabpanel">
+        <div class="dispatch-grid">
+          <div class="et-card">
+            <div class="et-card-header">
+              <h2>Available Units</h2>
+              <button type="button" class="et-btn et-btn-secondary" id="etRefreshUnitsBtn"><i class="fa-solid fa-rotate"></i><span>Refresh</span></button>
+            </div>
+            <div class="et-card-body">
+              <div class="et-units-grid" id="etUnitsGrid"></div>
+            </div>
+          </div>
+
+          <div class="et-card">
+            <div class="et-card-header">
+              <h2>Dispatch Planner</h2>
+            </div>
+            <div class="et-card-body">
+              <form class="et-form" id="etDispatchForm">
+                <div>
+                  <label for="etDispatchIncident">Incident</label>
+                  <select id="etDispatchIncident" required></select>
+                </div>
+                <div>
+                  <label for="etDispatchUnit">Unit</label>
+                  <select id="etDispatchUnit" required></select>
+                </div>
+                <div>
+                  <label for="etDispatchNotes">Notes (optional)</label>
+                  <textarea id="etDispatchNotes" placeholder="Add a short instruction or risk detail..."></textarea>
+                </div>
+                <button type="submit" class="et-btn et-btn-primary">
+                  <i class="fa-solid fa-paper-plane"></i><span>Dispatch Unit</span>
+                </button>
+              </form>
+
+              <div class="et-log" aria-label="سجل التعيينات">
+                <h3>Dispatch Log</h3>
+                <ul id="etDispatchLog"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: TASKS -->
+      <section class="et-view" id="view-tasks" role="tabpanel">
+        <div class="dispatch-grid">
+          <div class="et-card">
+            <div class="et-card-header">
+              <h2>Team Checklist</h2>
+              <button type="button" class="et-btn et-btn-secondary" id="etMarkAllDoneBtn">
+                <i class="fa-solid fa-check-double"></i><span>Mark All Done</span>
+              </button>
+            </div>
+            <div class="et-card-body">
+              <div class="et-units-grid" style="grid-template-columns:1fr; gap:10px;" id="etTasksList"></div>
+            </div>
+          </div>
+          <div class="et-card">
+            <div class="et-card-header">
+              <h2>Add Task</h2>
+            </div>
+            <div class="et-card-body">
+              <form class="et-form" id="etTaskForm">
+                <div>
+                  <label for="etNewTaskText">Task description</label>
+                  <input id="etNewTaskText" type="search" placeholder="e.g. Verify radio channels / confirm hospital readiness" required />
+                </div>
+                <div>
+                  <label for="etNewTaskPriority">Priority</label>
+                  <select id="etNewTaskPriority" required>
+                    <option value="high" selected>High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+                <button class="et-btn et-btn-primary" type="submit">
+                  <i class="fa-solid fa-plus"></i><span>Add Task</span>
+                </button>
+              </form>
+
+              <div class="et-log">
+                <h3>Checklist Progress</h3>
+                <ul>
+                  <li>
+                    <strong id="etTasksDoneCount">0</strong> done
+                    <div><time id="etTasksProgressMeta">0% completed</time></div>
+                  </li>
+                  <li>
+                    <strong id="etTasksTotalCount">0</strong> total tasks
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: SETTINGS -->
+      <section class="et-view" id="view-settings" role="tabpanel">
+        <div class="dispatch-grid">
+          <div class="et-card">
+            <div class="et-card-header">
+              <h2>Operation Settings</h2>
+            </div>
+            <div class="et-card-body">
+              <form class="et-form" id="etSettingsForm">
+                <div>
+                  <label for="etAutoResolve">Auto-Resolve after Dispatch</label>
+                  <select id="etAutoResolve">
+                    <option value="no" selected>No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="etAutoStatusOnAssign">Status on Assign</label>
+                  <select id="etAutoStatusOnAssign">
+                    <option value="assigned" selected>Assigned</option>
+                    <option value="active">Active</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="etDefaultPriority">Default Priority for new incidents</label>
+                  <select id="etDefaultPriority">
+                    <option value="high" selected>High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="etDarkModeToggle">Dark Mode</label>
+                  <select id="etDarkModeToggle">
+                    <option value="off" selected>Off</option>
+                    <option value="on">On</option>
+                  </select>
+                </div>
+                <button class="et-btn et-btn-primary" type="submit">
+                  <i class="fa-solid fa-floppy-disk"></i><span>Save Settings</span>
+                </button>
+                <button class="et-btn et-btn-secondary" type="button" id="etResetSettingsBtn">
+                  <i class="fa-solid fa-rotate-left"></i><span>Reset</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="et-card">
+            <div class="et-card-header">
+              <h2>System Notes</h2>
+            </div>
+            <div class="et-card-body">
+              <div class="et-details-grid">
+                <div class="et-detail">
+                  <div class="k">TIP</div>
+                  <div class="v">Use Filters on Incidents to focus on active & high-risk events.</div>
+                </div>
+                <div class="et-detail">
+                  <div class="k">TIP</div>
+                  <div class="v">Dispatch planner updates the Dispatch Log automatically.</div>
+                </div>
+                <div class="et-detail">
+                  <div class="k">TIP</div>
+                  <div class="v">Checklist helps ensure consistent emergency response steps.</div>
+                </div>
+                <div class="et-detail">
+                  <div class="k">NOTE</div>
+                  <div class="v">All data is client-side (demo). Connect APIs later for production.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hidden summary (optional) -->
+    </div>
+  </main>
+
+  <!-- Toast container -->
+  <div class="et-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Notifications panel -->
+  <aside class="et-notif-panel" id="etNotifPanel" aria-hidden="true">
+    <div class="et-notif-header">
+      <h3>Notifications</h3>
+      <button type="button" class="et-modal-close" id="etNotifCloseBtn" aria-label="Close notifications">
+        <i class="fa-solid fa-times"></i>
+      </button>
+    </div>
+    <ul class="et-notif-list" id="etNotifList"></ul>
+  </aside>
+
+  <!-- MODAL: Add Incident -->
+  <div class="et-modal-overlay" id="etAddIncidentModal" aria-hidden="true">
+    <div class="et-modal" role="dialog" aria-modal="true" aria-labelledby="etAddIncidentTitle">
+      <div class="et-modal-header">
+        <h3 id="etAddIncidentTitle">Add Incident</h3>
+        <button type="button" class="et-modal-close" data-close-modal aria-label="Close">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div class="et-modal-body">
+        <form class="et-form" id="etAddIncidentForm">
+          <div>
+            <label for="etIncName">Name</label>
+            <input id="etIncName" type="search" placeholder="e.g. Flood Warning - North District" required />
+          </div>
+          <div>
+            <label for="etIncType">Type</label>
+            <select id="etIncType" required>
+              <option value="Fire">Fire</option>
+              <option value="Flood">Flood</option>
+              <option value="Accident">Accident</option>
+              <option value="Gas">Gas</option>
+              <option value="Other" selected>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="etIncLocation">Location</label>
+            <input id="etIncLocation" type="search" placeholder="e.g. 31.95, 35.23" required />
+          </div>
+          <div>
+            <label for="etIncPriority">Priority</label>
+            <select id="etIncPriority" required>
+              <option value="high" selected>High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div>
+            <label for="etIncLat">Lat (optional)</label>
+            <input id="etIncLat" type="search" placeholder="31.95" />
+          </div>
+          <div>
+            <label for="etIncLng">Lng (optional)</label>
+            <input id="etIncLng" type="search" placeholder="35.23" />
+          </div>
+          <div class="et-details-grid" style="margin-top:6px;">
+            <div class="et-detail">
+              <div class="k">STATUS</div>
+              <div class="v">New incidents start as Active</div>
+            </div>
+            <div class="et-detail">
+              <div class="k">AUDIT</div>
+              <div class="v">Created timestamp stored in database</div>
+            </div>
+          </div>
+          <div class="et-details-grid" style="margin-top:6px;">
+            <div class="et-detail" style="grid-column:span 2;">
+              <div class="k">SECURITY</div>
+              <div class="v">Saved through authenticated API and persists in database.</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="et-modal-footer">
+        <button type="button" class="et-btn et-btn-secondary" data-close-modal>Cancel</button>
+        <button type="submit" class="et-btn et-btn-primary" form="etAddIncidentForm">
+          <i class="fa-solid fa-plus"></i><span>Add</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Incident Details -->
+  <div class="et-modal-overlay" id="etIncidentDetailsModal" aria-hidden="true">
+    <div class="et-modal" role="dialog" aria-modal="true" aria-labelledby="etIncidentDetailsTitle">
+      <div class="et-modal-header">
+        <h3 id="etIncidentDetailsTitle">Incident Details</h3>
+        <button type="button" class="et-modal-close" data-close-modal aria-label="Close">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div class="et-modal-body">
+        <div class="et-details-grid">
+          <div class="et-detail"><div class="k">ID</div><div class="v" id="etDetId">-</div></div>
+          <div class="et-detail"><div class="k">Type</div><div class="v" id="etDetType">-</div></div>
+          <div class="et-detail" style="grid-column:span 2;"><div class="k">Name</div><div class="v" id="etDetName">-</div></div>
+          <div class="et-detail" style="grid-column:span 2;"><div class="k">Location</div><div class="v" id="etDetLocation">-</div></div>
+          <div class="et-detail"><div class="k">Status</div><div class="v" id="etDetStatus">-</div></div>
+          <div class="et-detail"><div class="k">Priority</div><div class="v" id="etDetPriority">-</div></div>
+          <div class="et-detail" style="grid-column:span 2;"><div class="k">Created</div><div class="v" id="etDetCreated">-</div></div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="et-detail">
+            <div class="k">Quick Actions</div>
+            <div class="v" style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="et-btn et-btn-secondary" id="etDetailsAssignBtn">
+                <i class="fa-solid fa-hand"></i><span>Assign Unit</span>
+              </button>
+              <button type="button" class="et-btn et-btn-danger" id="etDetailsResolveBtn">
+                <i class="fa-solid fa-circle-check"></i><span>Resolve Incident</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="et-modal-footer">
+        <button type="button" class="et-btn et-btn-secondary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Assign Unit -->
+  <div class="et-modal-overlay" id="etAssignModal" aria-hidden="true">
+    <div class="et-modal" role="dialog" aria-modal="true" aria-labelledby="etAssignTitle">
+      <div class="et-modal-header">
+        <h3 id="etAssignTitle">Assign Unit</h3>
+        <button type="button" class="et-modal-close" data-close-modal aria-label="Close">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div class="et-modal-body">
+        <form class="et-form" id="etAssignForm">
+          <div>
+            <label for="etAssignUnit">Unit</label>
+            <select id="etAssignUnit" required></select>
+          </div>
+          <div>
+            <label for="etAssignNotes">Notes (optional)</label>
+            <textarea id="etAssignNotes" placeholder="Add brief instructions..."></textarea>
+          </div>
+          <div class="et-details-grid" style="margin-top:6px;">
+            <div class="et-detail" style="grid-column:span 2;">
+              <div class="k">AUTO</div>
+              <div class="v">Assign will update incident status to Assigned (or per settings).</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="et-modal-footer">
+        <button type="button" class="et-btn et-btn-secondary" data-close-modal>Cancel</button>
+        <button type="submit" class="et-btn et-btn-primary" form="etAssignForm">
+          <i class="fa-solid fa-route"></i><span>Assign</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ---------- Utilities ----------
+      function $(id) { return document.getElementById(id); }
+      function qs(sel) { return document.querySelector(sel); }
+      function qsa(sel) { return document.querySelectorAll(sel); }
+
+      function escapeHtml(s) {
+        if (s === null || s === undefined) return "";
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+        });
+      }
+
+      function nowHuman() {
+        return new Date().toLocaleString(undefined, { hour: "2-digit", minute: "2-digit", year: "numeric", month: "2-digit", day: "2-digit" });
+      }
+
+      // ---------- State ----------
+      const state = {
+        incidents: [],
+        units: [],
+        tasks: [],
+        settings: {
+          autoResolveOnDispatch: false,
+          statusOnAssign: "assigned",
+          defaultPriority: "high",
+          darkMode: false
+        },
+        ui: {
+          activeView: "incidents",
+          selectedIncidentId: null,
+          notifUnread: 3
+        }
+      };
+
+      // Seed demo data
+      function seed() {
+        const created = (daysAgo) => {
+          const d = new Date();
+          d.setDate(d.getDate() - daysAgo);
+          return d.toISOString().slice(0, 16).replace("T", " ");
+        };
+
+        state.incidents = [
+          { id: 1, name: "Fire Response - Market Area", type: "Fire", location: "31.95, 35.24", lat: 31.95, lng: 35.24, status: "active", priority: "high", createdAt: created(0), resolvedAt: null, assignedUnitId: null },
+          { id: 2, name: "Flood Warning - North District", type: "Flood", location: "31.96, 35.23", lat: 31.96, lng: 35.23, status: "assigned", priority: "medium", createdAt: created(0), resolvedAt: null, assignedUnitId: 3 },
+          { id: 3, name: "Gas Leak - Old City", type: "Gas", location: "31.94, 35.22", lat: 31.94, lng: 35.22, status: "active", priority: "high", createdAt: created(0), resolvedAt: null, assignedUnitId: null },
+          { id: 4, name: "Road Block - Highway", type: "Other", location: "32.00, 35.20", lat: 32.00, lng: 35.20, status: "active", priority: "medium", createdAt: created(1), resolvedAt: null, assignedUnitId: null },
+          { id: 5, name: "Accident - Near Medical Center", type: "Accident", location: "31.97, 35.25", lat: 31.97, lng: 35.25, status: "active", priority: "low", createdAt: created(1), resolvedAt: null, assignedUnitId: null },
+          { id: 6, name: "Industrial Fire - Warehouse Row", type: "Fire", location: "31.93, 35.21", lat: 31.93, lng: 35.21, status: "resolved", priority: "medium", createdAt: created(2), resolvedAt: created(0), assignedUnitId: null }
+        ];
+
+        state.units = [
+          { id: 1, name: "Fire Response Team A", kind: "Firefighters", status: "Available", etaMinutes: null, assignedIncidentId: null },
+          { id: 2, name: "Medical Unit 3", kind: "Paramedics", status: "Available", etaMinutes: null, assignedIncidentId: null },
+          { id: 3, name: "Rescue Squad B", kind: "Search & Rescue", status: "On Route", etaMinutes: 7, assignedIncidentId: 2 },
+          { id: 4, name: "Civil Support Unit", kind: "Volunteers", status: "Available", etaMinutes: null, assignedIncidentId: null }
+        ];
+
+        state.tasks = [
+          { id: 1, text: "Verify radio channels and emergency contact list.", priority: "high", done: false },
+          { id: 2, text: "Confirm nearest hospital availability for incoming cases.", priority: "medium", done: false },
+          { id: 3, text: "Prepare evacuation guidance checklist for residents.", priority: "low", done: true },
+          { id: 4, text: "Coordinate with shelter admin for intake readiness.", priority: "medium", done: false }
+        ];
+      }
+
+      // ---------- Settings (localStorage) ----------
+      const STORAGE_KEY = "et_portal_settings_v1";
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const obj = JSON.parse(raw);
+          if (!obj || typeof obj !== "object") return;
+          if (typeof obj.autoResolveOnDispatch === "boolean") state.settings.autoResolveOnDispatch = obj.autoResolveOnDispatch;
+          if (typeof obj.statusOnAssign === "string") state.settings.statusOnAssign = obj.statusOnAssign;
+          if (typeof obj.defaultPriority === "string") state.settings.defaultPriority = obj.defaultPriority;
+          if (typeof obj.darkMode === "boolean") state.settings.darkMode = obj.darkMode;
+        } catch (_) {}
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.settings));
+        } catch (_) {}
+      }
+
+      function applyTheme() {
+        document.body.classList.toggle("et-dark", !!state.settings.darkMode);
+      }
+
+      // ---------- Toasts ----------
+      function toast(message, type) {
+        type = type || "success";
+        const container = qs(".et-toast-container");
+        const t = document.createElement("div");
+        t.className = "et-toast " + type;
+        t.setAttribute("role", "status");
+        t.innerHTML = (type === "success"
+          ? '<i class="fa-solid fa-circle-check"></i>'
+          : type === "error"
+          ? '<i class="fa-solid fa-circle-xmark"></i>'
+          : '<i class="fa-solid fa-triangle-exclamation"></i>'
+        ) + " " + escapeHtml(message);
+        container.appendChild(t);
+        setTimeout(() => {
+          t.style.opacity = "0";
+          t.style.transform = "translateY(8px)";
+          setTimeout(() => t.remove(), 250);
+        }, 3000);
+      }
+
+      // ---------- Notifications ----------
+      const notifListEl = $("etNotifList");
+      function addNotification(text, type) {
+        const li = document.createElement("li");
+        li.className = "et-notif-item";
+        const dotColor = type === "error" ? "var(--danger)" : type === "warning" ? "var(--warning)" : "var(--accent)";
+        li.innerHTML = `
+          <div class="row">
+            <span class="et-notif-dot" style="background:${dotColor}"></span>
+            <div>
+              <p>${escapeHtml(text)}</p>
+              <time>${escapeHtml(nowHuman())}</time>
+            </div>
+          </div>
+        `;
+        notifListEl.prepend(li);
+        state.ui.notifUnread = Math.min(99, state.ui.notifUnread + 1);
+        $("etNotifBadge").textContent = String(state.ui.notifUnread);
+      }
+
+      function renderInitialNotifications() {
+        const initial = [
+          { text: "New incident ready for dispatch.", type: "warning" },
+          { text: "Rescue unit ETA updated.", type: "success" },
+          { text: "Checklist reminder: confirm hospital readiness.", type: "warning" }
+        ];
+        notifListEl.innerHTML = "";
+        initial.forEach((n) => {
+          const li = document.createElement("li");
+          li.className = "et-notif-item";
+          const dotColor = n.type === "error" ? "var(--danger)" : n.type === "warning" ? "var(--warning)" : "var(--accent)";
+          li.innerHTML = `
+            <div class="row">
+              <span class="et-notif-dot" style="background:${dotColor}"></span>
+              <div>
+                <p>${escapeHtml(n.text)}</p>
+                <time>${escapeHtml(nowHuman())}</time>
+              </div>
+            </div>
+          `;
+          notifListEl.appendChild(li);
+        });
+      }
+
+      function setNotifPanelOpen(open) {
+        const panel = $("etNotifPanel");
+        panel.classList.toggle("visible", open);
+        panel.setAttribute("aria-hidden", String(!open));
+        if (open) {
+          state.ui.notifUnread = 0;
+          $("etNotifBadge").textContent = "0";
+        }
+      }
+
+      // ---------- Modal helpers ----------
+      function openModal(overlayEl) {
+        overlayEl.classList.add("visible");
+        overlayEl.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(overlayEl) {
+        overlayEl.classList.remove("visible");
+        overlayEl.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      function closeAllModals() {
+        ["etAddIncidentModal", "etIncidentDetailsModal", "etAssignModal"].forEach((id) => {
+          const el = $(id);
+          if (el) closeModal(el);
+        });
+      }
+
+      // ---------- View switching ----------
+      function setActiveView(view) {
+        state.ui.activeView = view;
+        qsa(".et-tab").forEach((b) => {
+          const isActive = b.dataset.view === view;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
+        qsa(".et-view").forEach((v) => v.classList.toggle("active", v.id === "view-" + view));
+      }
+
+      // ---------- Incident rendering & actions ----------
+      function formatStatusBadge(status) {
+        if (status === "active") return `<span class="et-badge active"><i class="fa-solid fa-bolt"></i>Active</span>`;
+        if (status === "assigned") return `<span class="et-badge assigned"><i class="fa-solid fa-route"></i>Assigned</span>`;
+        return `<span class="et-badge resolved"><i class="fa-solid fa-circle-check"></i>Resolved</span>`;
+      }
+
+      function formatPriority(priority) {
+        const cls = priority === "high" ? "high" : priority === "medium" ? "medium" : "low";
+        const label = priority === "high" ? "High" : priority === "medium" ? "Medium" : "Low";
+        return `<span class="et-priority ${cls}">${label}</span>`;
+      }
+
+      function getFilters() {
+        return {
+          status: $("etFilterStatus").value,
+          type: $("etFilterType").value,
+          search: ($("etSearchIncidents").value || "").toLowerCase().trim()
+        };
+      }
+
+      function getFilteredIncidents() {
+        const { status, type, search } = getFilters();
+        return state.incidents.filter((inc) => {
+          let ok = true;
+          if (status !== "all" && inc.status !== status) ok = false;
+          if (type !== "all" && inc.type !== type) ok = false;
+          if (search && !inc.name.toLowerCase().includes(search)) ok = false;
+          return ok;
+        });
+      }
+
+      function renderIncidents() {
+        const tbody = $("etIncidentsBody");
+        const empty = $("etIncidentsEmpty");
+        const list = getFilteredIncidents();
+        tbody.innerHTML = "";
+
+        if (!list.length) {
+          empty.classList.remove("et-hidden");
+          return;
+        }
+        empty.classList.add("et-hidden");
+
+        const html = list.map((inc) => {
+          const actions = [];
+          actions.push(`<a href="#" class="et-action" data-action="view" data-incident-id="${inc.id}"><i class="fa-solid fa-eye"></i>View</a>`);
+
+          if (inc.status !== "resolved") {
+            actions.push(`<a href="#" class="et-action" data-action="assign" data-incident-id="${inc.id}"><i class="fa-solid fa-hand"></i>Assign</a>`);
+            actions.push(`<a href="#" class="et-action danger" data-action="resolve" data-incident-id="${inc.id}"><i class="fa-solid fa-circle-check"></i>Resolve</a>`);
+          }
+
+          return `
+            <tr>
+              <td>${inc.id}</td>
+              <td>${escapeHtml(inc.name)}</td>
+              <td>${escapeHtml(inc.type)}</td>
+              <td>${escapeHtml(inc.location)}</td>
+              <td>${formatStatusBadge(inc.status)}</td>
+              <td>${formatPriority(inc.priority)}</td>
+              <td>${escapeHtml(inc.createdAt)}</td>
+              <td>${actions.join("")}</td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.innerHTML = html;
+      }
+
+      function findUnit(unitId) {
+        return state.units.find((u) => u.id === unitId) || null;
+      }
+
+      function findIncident(incidentId) {
+        return state.incidents.find((i) => i.id === incidentId) || null;
+      }
+
+      function resolveIncident(incidentId, resolvedBy = "Team") {
+        const inc = findIncident(incidentId);
+        if (!inc) return;
+        if (inc.status === "resolved") {
+          toast("Incident is already resolved.");
+          return;
+        }
+
+        // Update incident
+        inc.status = "resolved";
+        inc.resolvedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
+
+        // Free assigned unit if any
+        if (inc.assignedUnitId != null) {
+          const u = findUnit(inc.assignedUnitId);
+          if (u) {
+            u.status = "Available";
+            u.etaMinutes = null;
+            u.assignedIncidentId = null;
+          }
+        }
+        inc.assignedUnitId = null;
+
+        addNotification(`Incident resolved: "${inc.name}"`, "success");
+        toast("Incident resolved successfully.", "success");
+        renderIncidents();
+        renderUnits();
+        renderDispatchSelects();
+      }
+
+      function openIncidentDetails(incidentId) {
+        const overlay = $("etIncidentDetailsModal");
+        const inc = findIncident(incidentId);
+        if (!inc) return;
+        state.ui.selectedIncidentId = incidentId;
+
+        $("etDetId").textContent = String(inc.id);
+        $("etDetType").textContent = inc.type;
+        $("etDetName").textContent = inc.name;
+        $("etDetLocation").textContent = inc.location;
+        $("etDetStatus").textContent = inc.status;
+        $("etDetPriority").textContent = inc.priority;
+        $("etDetCreated").textContent = inc.createdAt;
+
+        const isResolved = inc.status === "resolved";
+        $("etDetailsAssignBtn").disabled = isResolved;
+        $("etDetailsResolveBtn").disabled = isResolved;
+        openModal(overlay);
+      }
+
+      // ---------- Units rendering & dispatch ----------
+      function statusToChip(unit) {
+        const base = unit.status === "On Route" ? "assigned" : "active";
+        const icon = unit.status === "On Route" ? "fa-route" : "fa-circle";
+        const label = unit.status;
+        return `<span class="et-badge ${base}"><i class="fa-solid ${icon}"></i>${escapeHtml(label)}</span>`;
+      }
+
+      function renderUnits() {
+        const grid = $("etUnitsGrid");
+        grid.innerHTML = "";
+
+        const unitsSorted = [...state.units].sort((a, b) => {
+          const order = (s) => (s.status === "On Route" ? 0 : 1);
+          return order(a) - order(b);
+        });
+
+        if (!unitsSorted.length) {
+          grid.innerHTML = `<div class="et-empty">No units found.</div>`;
+          return;
+        }
+
+        const html = unitsSorted.map((u) => {
+          const assignedInc = u.assignedIncidentId != null ? findIncident(u.assignedIncidentId) : null;
+          const etaText = u.etaMinutes != null ? `ETA: ${u.etaMinutes} min` : "ETA: -";
+          const assignedText = assignedInc ? `Assigned: #${assignedInc.id} (${assignedInc.type})` : "Assigned: -";
+
+          const assignBtn = `
+            <button type="button" class="et-btn et-btn-secondary et-mini-btn" data-unit-quick-assign="${u.id}" ${u.status === "On Route" ? 'disabled' : ''}>
+              <i class="fa-solid fa-hand"></i>
+              <span>${u.status === "On Route" ? "Busy" : "Select Unit"}</span>
+            </button>
+          `;
+
+          return `
+            <div class="et-unit-card">
+              <h3>${escapeHtml(u.name)}</h3>
+              <p>Type: ${escapeHtml(u.kind)}</p>
+              <div class="et-unit-meta">
+                ${statusToChip(u)}
+              </div>
+              <p style="margin-top:8px;">${escapeHtml(etaText)}</p>
+              <p>${escapeHtml(assignedText)}</p>
+              ${assignBtn}
+            </div>
+          `;
+        }).join("");
+
+        grid.innerHTML = html;
+      }
+
+      function renderDispatchSelects() {
+        const incSel = $("etDispatchIncident");
+        const unitSel = $("etDispatchUnit");
+        const assignUnitSel = $("etAssignUnit");
+
+        // Incidents for dispatch: active or assigned but not resolved
+        const dispatchIncidents = state.incidents.filter((i) => i.status !== "resolved");
+        const availableUnits = state.units.filter((u) => u.status !== "On Route");
+
+        function fillSelect(sel, items, getValue, getLabel) {
+          sel.innerHTML = items.map((it) => `<option value="${escapeHtml(getValue(it))}">${escapeHtml(getLabel(it))}</option>`).join("");
+        }
+
+        fillSelect(incSel, dispatchIncidents, (i) => i.id, (i) => `#${i.id} - ${i.name} (${i.type})`);
+        fillSelect(unitSel, availableUnits.length ? availableUnits : state.units, (u) => u.id, (u) => `${u.name} - ${u.status}`);
+        fillSelect(assignUnitSel, availableUnits.length ? availableUnits : state.units, (u) => u.id, (u) => `${u.name} - ${u.status}`);
+
+        // If incident selection invalid, set first.
+        if (dispatchIncidents.length) {
+          if (![...incSel.options].some(o => String(o.value) === String(incSel.value))) incSel.value = String(dispatchIncidents[0].id);
+        }
+      }
+
+      function appendDispatchLog(text) {
+        const log = $("etDispatchLog");
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${escapeHtml(text)}</strong><div><time>${escapeHtml(nowHuman())}</time></div>`;
+        log.prepend(li);
+      }
+
+      function dispatchIncident(incidentId, unitId, notes) {
+        const inc = findIncident(incidentId);
+        const u = findUnit(unitId);
+        if (!inc || !u) return;
+        if (inc.status === "resolved") {
+          toast("This incident is resolved already.", "error");
+          return;
+        }
+
+        if (u.status === "On Route") {
+          toast("Selected unit is already on route.", "warning");
+          return;
+        }
+
+        // Apply assignment
+        inc.status = state.settings.statusOnAssign || "assigned";
+        inc.assignedUnitId = u.id;
+
+        u.status = "On Route";
+        u.assignedIncidentId = inc.id;
+        u.etaMinutes = Math.max(2, Math.floor(3 + Math.random() * 11));
+
+        const note = notes && notes.trim() ? ` | Notes: ${notes.trim()}` : "";
+        addNotification(`Dispatch: Unit "${u.name}" -> Incident #${inc.id}.${note}`, "success");
+        appendDispatchLog(`Unit "${u.name}" assigned to Incident #${inc.id}`);
+        toast("Dispatch sent successfully.", "success");
+
+        // Auto-resolve after dispatch if enabled
+        if (state.settings.autoResolveOnDispatch) {
+          // Simulate fast completion for demo
+          resolveIncident(inc.id, "Auto");
+        } else {
+          renderIncidents();
+          renderUnits();
+          renderDispatchSelects();
+        }
+      }
+
+      // ---------- Tasks rendering ----------
+      function renderTasks() {
+        const list = $("etTasksList");
+        const total = state.tasks.length;
+        const done = state.tasks.filter(t => t.done).length;
+
+        $("etTasksTotalCount").textContent = String(total);
+        $("etTasksDoneCount").textContent = String(done);
+        const percent = total ? Math.round((done / total) * 100) : 0;
+        $("etTasksProgressMeta").textContent = `${percent}% completed`;
+
+        if (!total) {
+          list.innerHTML = `<div class="et-empty">No tasks yet.</div>`;
+          return;
+        }
+
+        list.innerHTML = state.tasks.map((t) => {
+          const cls = t.priority === "high" ? "high" : t.priority === "medium" ? "medium" : "low";
+          const label = t.priority === "high" ? "High" : t.priority === "medium" ? "Medium" : "Low";
+          const checked = t.done ? "checked" : "";
+          return `
+            <div class="et-unit-card" style="padding:14px;">
+              <div style="display:flex; gap:12px; align-items:flex-start;">
+                <input type="checkbox" data-task-toggle="${t.id}" ${checked} style="transform:scale(1.2); margin-top:4px;" />
+                <div style="flex:1;">
+                  <h3 style="margin:0 0 6px; font-size:.98rem; text-decoration:${t.done ? "line-through" : "none"};">
+                    ${escapeHtml(t.text)}
+                  </h3>
+                  <p style="margin:0;">
+                    <span class="et-priority ${cls}">${label}</span>
+                  </p>
+                  <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="et-btn et-btn-secondary" style="height:36px; padding:0 12px;"
+                      data-task-edit="${t.id}">
+                      <i class="fa-solid fa-pen"></i><span>Edit</span>
+                    </button>
+                    <button type="button" class="et-btn et-btn-danger" style="height:36px; padding:0 12px;"
+                      data-task-delete="${t.id}">
+                      <i class="fa-solid fa-trash"></i><span>Delete</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function updateTaskDone(taskId, done) {
+        const t = state.tasks.find(x => x.id === taskId);
+        if (!t) return;
+        t.done = done;
+        toast(done ? "Task marked done." : "Task reopened.", done ? "success" : "warning");
+        renderTasks();
+      }
+
+      function deleteTask(taskId) {
+        state.tasks = state.tasks.filter(t => t.id !== taskId);
+        toast("Task deleted.", "error");
+        renderTasks();
+      }
+
+      function editTask(taskId) {
+        const t = state.tasks.find(x => x.id === taskId);
+        if (!t) return;
+        const newText = prompt("Edit task:", t.text);
+        if (newText === null) return;
+        const trimmed = newText.trim();
+        if (!trimmed) {
+          toast("Task text cannot be empty.", "error");
+          return;
+        }
+        t.text = trimmed;
+        toast("Task updated.", "success");
+        renderTasks();
+      }
+
+      // ---------- Event binding ----------
+      function bindSidebar() {
+        const sidebar = $("etSidebar");
+        const overlay = $("etOverlay");
+        const openBtn = $("etSidebarOpen");
+        const closeBtn = $("etSidebarClose");
+
+        // Desktop: keep open by default
+        if (window.innerWidth <= 992) {
+          sidebar.classList.remove("et-sidebar-collapsed");
+        } else {
+          sidebar.style.transform = "translateX(0)";
+        }
+
+        function openSidebar() {
+          sidebar.classList.add("mobile-open");
+          overlay.classList.add("visible");
+          document.body.style.overflow = "hidden";
+        }
+        function closeSidebar() {
+          sidebar.classList.remove("mobile-open");
+          overlay.classList.remove("visible");
+          document.body.style.overflow = "";
+        }
+
+        // Mobile only
+        openBtn && openBtn.addEventListener("click", openSidebar);
+        closeBtn && closeBtn.addEventListener("click", closeSidebar);
+        overlay && overlay.addEventListener("click", closeSidebar);
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 992) {
+            sidebar.classList.remove("mobile-open");
+            overlay.classList.remove("visible");
+            document.body.style.overflow = "";
+          }
+        });
+
+        // Sidebar navigation (tabs)
+        qsa(".et-sidebar nav a[data-nav]").forEach((a) => {
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            const view = a.getAttribute("data-nav");
+            setActiveView(view);
+            closeSidebar();
+          });
+        });
+      }
+
+      function bindUserDropdown() {
+        const dd = $("etUserDropdown");
+        const btn = $("etUserDropdownBtn");
+        if (!dd || !btn) return;
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          dd.classList.toggle("open");
+        });
+        document.addEventListener("click", () => dd.classList.remove("open"));
+        dd.addEventListener("click", (e) => e.stopPropagation());
+
+        // Open settings from dropdown
+        qsa('.et-dropdown-menu a[data-action="open-settings"]').forEach((a) => {
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            setActiveView("settings");
+          });
+        });
+      }
+
+      function bindTabs() {
+        qsa(".et-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const view = btn.dataset.view;
+            setActiveView(view);
+          });
+        });
+      }
+
+      function bindIncidentsUI() {
+        const filters = ["etFilterStatus", "etFilterType"];
+        filters.forEach((id) => {
+          const el = $(id);
+          if (el) el.addEventListener("change", renderIncidents);
+        });
+        const search = $("etSearchIncidents");
+        if (search) {
+          search.addEventListener("input", renderIncidents);
+        }
+
+        const exportBtn = $("etExportCsvBtn");
+        if (exportBtn) {
+          exportBtn.addEventListener("click", () => {
+            const list = getFilteredIncidents();
+            if (!list.length) {
+              toast("No incidents to export with the current filters.", "warning");
+              return;
+            }
+
+            const headers = ["ID", "Name", "Type", "Location", "Status", "Priority", "Created"];
+            const csvEscape = (val) => {
+              const s = String(val ?? "");
+              return '"' + s.replace(/"/g, '""') + '"';
+            };
+
+            const lines = [];
+            lines.push(headers.map(csvEscape).join(","));
+            list.forEach((inc) => {
+              lines.push([
+                inc.id,
+                inc.name,
+                inc.type,
+                inc.location,
+                inc.status,
+                inc.priority,
+                inc.createdAt
+              ].map(csvEscape).join(","));
+            });
+
+            const csv = lines.join("\r\n");
+            const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "emergency-incidents-export-" + new Date().toISOString().slice(0, 10) + ".csv";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 250);
+
+            toast("Export completed.", "success");
+          });
+        }
+
+        $("etIncidentsBody").addEventListener("click", (e) => {
+          const link = e.target.closest("a.et-action");
+          if (!link) return;
+          e.preventDefault();
+          const action = link.dataset.action;
+          const incidentId = Number(link.dataset.incidentId);
+
+          if (!Number.isFinite(incidentId)) return;
+
+          if (action === "view") {
+            openIncidentDetails(incidentId);
+            return;
+          }
+          if (action === "assign") {
+            state.ui.selectedIncidentId = incidentId;
+            // open assign modal and preselect incident
+            renderDispatchSelects();
+            $("etAssignNotes").value = "";
+            $("etAssignModal").querySelector("#etAssignUnit").value = String(
+              (findAvailableUnitForIncident(incidentId) || state.units.find(u => u.status !== "On Route") || state.units[0]).id
+            );
+            openModal($("etAssignModal"));
+            return;
+          }
+          if (action === "resolve") {
+            resolveIncident(incidentId);
+            return;
+          }
+        });
+      }
+
+      function findAvailableUnitForIncident(incidentId) {
+        // simple heuristic: choose a matching kind (demo)
+        const inc = findIncident(incidentId);
+        if (!inc) return null;
+        const wanted = inc.type === "Fire" ? "Firefighters" : inc.type === "Flood" ? "Search" : inc.type === "Accident" ? "Paramedics" : inc.type === "Gas" ? "Paramedics" : "Volunteers";
+        const candidates = state.units.filter(u => u.status !== "On Route");
+        return candidates.find(u => u.kind && u.kind.toLowerCase().includes(wanted.toLowerCase().split(" ")[0])) || candidates[0] || null;
+      }
+
+      function bindModals() {
+        // Close buttons / overlay click
+        qsa("[data-close-modal]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            closeAllModals();
+          });
+        });
+
+        ["etAddIncidentModal", "etIncidentDetailsModal", "etAssignModal"].forEach((id) => {
+          const overlay = $(id);
+          if (!overlay) return;
+          overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) closeModal(overlay);
+          });
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeAllModals();
+        });
+
+        // Add Incident modal
+        $("etAddIncidentBtn").addEventListener("click", () => {
+          // Prefill default priority
+          $("etIncPriority").value = state.settings.defaultPriority || "high";
+          $("etIncType").value = "Other";
+          $("etIncName").value = "";
+          $("etIncLocation").value = "";
+          $("etIncLat").value = "";
+          $("etIncLng").value = "";
+          openModal($("etAddIncidentModal"));
+        });
+
+        $("etAddIncidentForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = $("etIncName").value.trim();
+          const type = $("etIncType").value;
+          const location = $("etIncLocation").value.trim();
+          const priority = $("etIncPriority").value;
+          const lat = $("etIncLat").value.trim();
+          const lng = $("etIncLng").value.trim();
+
+          if (!name || !type || !location || !priority) {
+            toast("Please fill all required fields.", "error");
+            return;
+          }
+
+          const maxId = state.incidents.reduce((m, i) => Math.max(m, i.id), 0);
+          const newIncident = {
+            id: maxId + 1,
+            name,
+            type,
+            location,
+            lat: lat ? Number(lat) : null,
+            lng: lng ? Number(lng) : null,
+            status: "active",
+            priority,
+            createdAt: new Date().toISOString().slice(0, 16).replace("T", " "),
+            resolvedAt: null,
+            assignedUnitId: null
+          };
+
+          state.incidents.unshift(newIncident);
+          addNotification(`Incident added: "${name}" (Priority: ${priority})`, "warning");
+          toast("Incident added. Ready for dispatch.", "success");
+          closeModal($("etAddIncidentModal"));
+          renderIncidents();
+          renderUnits();
+          renderDispatchSelects();
+        });
+
+        // Incident details modal buttons
+        $("etDetailsResolveBtn").addEventListener("click", () => {
+          const id = state.ui.selectedIncidentId;
+          if (!id) return;
+          resolveIncident(id);
+          closeAllModals();
+        });
+
+        $("etDetailsAssignBtn").addEventListener("click", () => {
+          const id = state.ui.selectedIncidentId;
+          if (!id) return;
+          state.ui.selectedIncidentId = id;
+          // prefill selects
+          renderDispatchSelects();
+          // Set incident select to this incident
+          $("etDispatchIncident").value = String(id);
+          // Choose first available unit
+          const firstUnit = state.units.find(u => u.status !== "On Route") || state.units[0];
+          $("etAssignUnit").value = String(firstUnit.id);
+          $("etAssignNotes").value = "";
+          closeModal($("etIncidentDetailsModal"));
+          openModal($("etAssignModal"));
+        });
+
+        $("etAssignForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const incidentId = Number(state.ui.selectedIncidentId);
+          const unitId = Number($("etAssignUnit").value);
+          const notes = $("etAssignNotes").value || "";
+
+          if (!incidentId || !unitId) {
+            toast("Missing incident/unit for assignment.", "error");
+            return;
+          }
+
+          dispatchIncident(incidentId, unitId, notes);
+          closeAllModals();
+        });
+      }
+
+      function bindDispatchUI() {
+        // Quick select buttons on unit cards
+        $("etUnitsGrid").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-unit-quick-assign]");
+          if (!btn) return;
+          const unitId = Number(btn.getAttribute("data-unit-quick-assign"));
+          if (!unitId) return;
+          // Set dispatch unit select and scroll to form area
+          $("etDispatchUnit").value = String(unitId);
+          toast("Unit selected for dispatch.", "success");
+        });
+
+        $("etRefreshUnitsBtn").addEventListener("click", () => {
+          renderUnits();
+          renderDispatchSelects();
+          toast("Units refreshed.", "success");
+        });
+
+        $("etDispatchForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const incidentId = Number($("etDispatchIncident").value);
+          const unitId = Number($("etDispatchUnit").value);
+          const notes = $("etDispatchNotes").value || "";
+          dispatchIncident(incidentId, unitId, notes);
+          // Clear notes
+          $("etDispatchNotes").value = "";
+        });
+      }
+
+      function bindTasksUI() {
+        $("etTaskForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = $("etNewTaskText").value.trim();
+          const priority = $("etNewTaskPriority").value;
+          if (!text) {
+            toast("Task text is required.", "error");
+            return;
+          }
+          const maxId = state.tasks.reduce((m, t) => Math.max(m, t.id), 0);
+          state.tasks.unshift({
+            id: maxId + 1,
+            text,
+            priority,
+            done: false
+          });
+          $("etNewTaskText").value = "";
+          toast("Task added.", "success");
+          renderTasks();
+        });
+
+        $("etMarkAllDoneBtn").addEventListener("click", () => {
+          state.tasks.forEach(t => t.done = true);
+          toast("All tasks marked done.", "success");
+          renderTasks();
+        });
+
+        $("etTasksList").addEventListener("click", (e) => {
+          const toggle = e.target.closest("[data-task-toggle]");
+          if (toggle) {
+            const id = Number(toggle.getAttribute("data-task-toggle"));
+            updateTaskDone(id, toggle.checked);
+            return;
+          }
+          const del = e.target.closest("[data-task-delete]");
+          if (del) {
+            const id = Number(del.getAttribute("data-task-delete"));
+            const ok = confirm("Delete this task?");
+            if (!ok) return;
+            deleteTask(id);
+            return;
+          }
+          const edit = e.target.closest("[data-task-edit]");
+          if (edit) {
+            const id = Number(edit.getAttribute("data-task-edit"));
+            editTask(id);
+            return;
+          }
+        });
+      }
+
+      function bindSettingsUI() {
+        const form = $("etSettingsForm");
+        const resetBtn = $("etResetSettingsBtn");
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          state.settings.autoResolveOnDispatch = $("etAutoResolve").value === "yes";
+          state.settings.statusOnAssign = $("etAutoStatusOnAssign").value || "assigned";
+          state.settings.defaultPriority = $("etDefaultPriority").value || "high";
+          state.settings.darkMode = $("etDarkModeToggle").value === "on";
+          saveSettings();
+          applyTheme();
+          toast("Settings saved.", "success");
+        });
+        resetBtn.addEventListener("click", () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          state.settings = {
+            autoResolveOnDispatch: false,
+            statusOnAssign: "assigned",
+            defaultPriority: "high",
+            darkMode: false
+          };
+          $("etAutoResolve").value = "no";
+          $("etAutoStatusOnAssign").value = "assigned";
+          $("etDefaultPriority").value = "high";
+          $("etDarkModeToggle").value = "off";
+          applyTheme();
+          toast("Settings reset.", "warning");
+        });
+      }
+
+      function bindNotificationsUI() {
+        $("etNotifBtn").addEventListener("click", () => {
+          const open = !$("etNotifPanel").classList.contains("visible");
+          setNotifPanelOpen(open);
+        });
+        $("etNotifCloseBtn").addEventListener("click", () => setNotifPanelOpen(false));
+        // Close on click outside panel for small screens is handled via Escape only
+      }
+
+      function bindHeaderSearch() {
+        const input = $("etGlobalSearch");
+        if (!input) return;
+        input.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter") return;
+          const q = (input.value || "").trim().toLowerCase();
+          if (!q) return;
+          const incident = state.incidents.find(i => i.name.toLowerCase().includes(q));
+          const unit = state.units.find(u => u.name.toLowerCase().includes(q));
+          if (incident) {
+            setActiveView("incidents");
+            $("etFilterStatus").value = "all";
+            $("etFilterType").value = "all";
+            $("etSearchIncidents").value = incident.name;
+            renderIncidents();
+            toast("Found matching incident. Filters updated.", "success");
+          } else if (unit) {
+            setActiveView("dispatch");
+            $("etDispatchUnit").value = String(unit.id);
+            renderDispatchSelects();
+            toast("Found matching unit. Dispatch planner updated.", "success");
+          } else {
+            toast("No matches found.", "warning");
+          }
+        });
+      }
+
+      // ---------- Init ----------
+      function initSettingsUI() {
+        // Load and apply theme
+        loadSettings();
+        applyTheme();
+
+        $("etAutoResolve").value = state.settings.autoResolveOnDispatch ? "yes" : "no";
+        $("etAutoStatusOnAssign").value = state.settings.statusOnAssign || "assigned";
+        $("etDefaultPriority").value = state.settings.defaultPriority || "high";
+        $("etDarkModeToggle").value = state.settings.darkMode ? "on" : "off";
+      }
+
+      function hydrateDispatchAndTabs() {
+        renderIncidents();
+        renderUnits();
+        renderDispatchSelects();
+        renderTasks();
+      }
+
+      function wireNavToTabs() {
+        // From dropdown or sidebar links:
+        qsa('[data-action="open-settings"]').forEach((a) => {
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            setActiveView("settings");
+          });
+        });
+      }
+
+      function initDispatchLog() {
+        const log = $("etDispatchLog");
+        const items = [
+          "Unit \"Rescue Squad B\" currently working on Flood Warning.",
+          "Team reminder: update incident statuses after each dispatch step."
+        ];
+        log.innerHTML = "";
+        items.forEach((t) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<strong>${escapeHtml(t)}</strong><div><time>${escapeHtml(nowHuman())}</time></div>`;
+          log.appendChild(li);
+        });
+      }
+
+      function boot() {
+        seed();
+        initSettingsUI();
+        renderInitialNotifications();
+        hydrateDispatchAndTabs();
+        initDispatchLog();
+
+        // Unread badge init
+        $("etNotifBadge").textContent = "0";
+        state.ui.notifUnread = 3;
+
+        bindSidebar();
+        bindUserDropdown();
+        bindTabs();
+        bindIncidentsUI();
+        bindDispatchUI();
+        bindTasksUI();
+        bindSettingsUI();
+        bindModals();
+        bindNotificationsUI();
+        bindHeaderSearch();
+
+        // Render dispatch-only controls
+        // Incidents toolbar should react to view changes
+        qsa(".et-tabs .et-tab").forEach(()=>{});
+
+        wireNavToTabs();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
+

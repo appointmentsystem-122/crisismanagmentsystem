@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Disaster</title>
+
+    <link rel="stylesheet" href="user.css?v=20260513-user-polish">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="user-body">
+
+    <!-- Sidebar -->
+    <aside class="user-sidebar" id="userSidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="sidebar-logo">
+                <i class="fa-solid fa-building-shield"></i>
+                <span>CrisisControl</span>
+            </a>
+
+            <button type="button" class="sidebar-toggle" id="sidebarClose">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="user.html">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="report.html" >
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Report Disaster</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="shelters.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>View Shelters</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="alerts.html">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Alerts</span>
+                    </a>
+                </li>
+ <li>
+                    <a href="emergency-guide.html">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>Emergency Guide</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="active">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                       <li>
+                    <a href="setting.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>setting</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-user-mini">
+                <div class="avatar">U</div>
+                <div class="meta">
+                    <span class="name">User</span>
+                    <span class="role">Normal User</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div class="user-overlay" id="userOverlay"></div>
+
+    <!-- Main -->
+    <main class="user-main">
+
+        <!-- Header -->
+        <header class="user-header">
+
+            <button type="button" class="menu-btn" id="sidebarOpen">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="header-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" placeholder="Search disasters, shelters..." id="globalSearch">
+            </div>
+
+            <div class="header-actions">
+
+                <button type="button" class="icon-btn" id="notifBtn">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge" id="notifCount">0</span>
+                </button>
+
+                <div class="user-dropdown" id="userDropdown">
+                    <button type="button" class="user-btn" id="userDropdownBtn">
+                        <div class="avatar">U</div>
+                        <span>User</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                        <a href="setting.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <hr>
+                        <a href="../login-signup-page.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            
+        </header>
+
+
+<!-- المودال المخفي -->
+<div id="editProfileModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Edit Profile</h3>
+        <form id="editProfileForm">
+            <label>
+                Full Name:
+                <input type="text" name="fullname" value="User Name">
+            </label>
+            <label>
+                Email:
+                <input type="email" name="email" value="user@example.com">
+            </label>
+            <label>
+                Phone:
+                <input type="tel" name="phone" value="+1234567890">
+            </label>
+            <button type="submit">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+<!-- Change Password Modal -->
+<div id="changePassModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closePassModal">&times;</span>
+        <h3>Change Password</h3>
+
+        <form id="changePassForm">
+            <label>
+                Current Password:
+                <input type="password" name="current" required>
+            </label>
+
+            <label>
+                New Password:
+                <input type="password" name="newpass" required>
+            </label>
+
+            <label>
+                Confirm Password:
+                <input type="password" name="confirm" required>
+            </label>
+
+            <button type="submit">Update Password</button>
+        </form>
+    </div>
+</div>
+
+
+        
+<section class="profile-card">
+    <div class="avatar-large">U</div>
+    <h2>User Name</h2>
+    <p class="role">Normal User</p>
+    <p class="email">user@example.com</p>
+
+    <div class="profile-actions">
+        <button id="editProfileBtn"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+        <button id="changePassBtn"><i class="fa-solid fa-lock"></i> Change Password</button>
+    </div>
+</section>
+
+<section class="recent-activity">
+    <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity</h3>
+    <ul>
+        <li>Reported a fire alert near Downtown. <span class="time">5 minutes ago</span></li>
+        <li>Viewed shelter information at Riverside. <span class="time">30 minutes ago</span></li>
+        <li>Checked active alerts. <span class="time">1 hour ago</span></li>
+    </ul>
+</section>
+
+
+<section class="user-preferences">
+    <h3><i class="fa-solid fa-sliders"></i> Preferences</h3>
+    <label>
+        <input type="checkbox" checked> Receive Email Notifications
+    </label>
+    <label>
+        <input type="checkbox"> Receive SMS Alerts
+    </label>
+</section>
+  
+
+    </main>
+
+
+    <!-- Notifications -->
+   <div class="user-toast-container"></div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-header">
+            <h3>Notifications</h3>
+            <button type="button" class="icon-btn close-notif" id="closeNotif"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <ul class="notif-list">
+            <li><span class="notif-dot"></span><p>Welcome as a user to the Emergency Management page.</p><time>5m ago</time></li>
+            <li><span class="notif-dot"></span><p></p><time>Thank you for logging in</time></li>
+            <li><span class="notif-dot"></span><p>Your shelter file has been attached.</p><time>2h ago</time></li>
+        </ul>
+    </div>
+
+
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+    const modal = document.getElementById("editProfileModal");
+    const editBtn = document.getElementById("editProfileBtn");
+    const closeBtn = modal ? modal.querySelector(".close") : null;
+    const editForm = document.getElementById("editProfileForm");
+
+    function safeJsonParse(raw) {
+        try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    }
+
+    function roleLabel(role) {
+        const r = String(role || "citizen").toLowerCase();
+        if (r === "admin") return "Admin";
+        if (r === "operator") return "Operator";
+        if (r === "medical" || r === "medical team" || r === "medical_team") return "Medical Team";
+        return "Normal User";
+    }
+
+    function hydrateProfileCard(user) {
+        if (!user) return;
+        const name = user.full_name || user.full_name_en || user.email || "User";
+        const email = user.email || "";
+        const role = roleLabel(user.role || user.role_code);
+
+        const h2 = document.querySelector(".profile-card h2");
+        const emailEl = document.querySelector(".profile-card .email");
+        const roleEl = document.querySelector(".profile-card .role");
+        const avatar = document.querySelector(".profile-card .avatar-large");
+        if (h2) h2.textContent = name;
+        if (emailEl) emailEl.textContent = email;
+        if (roleEl) roleEl.textContent = role;
+        if (avatar) avatar.textContent = (name.charAt(0) || "U").toUpperCase();
+
+        // Header dropdown
+        document.querySelectorAll(".user-btn .avatar, .user-user-mini .avatar").forEach(function (a) {
+            a.textContent = (name.charAt(0) || "U").toUpperCase();
+        });
+        const headerName = document.querySelector(".user-btn > span");
+        if (headerName) headerName.textContent = name;
+        const miniName = document.querySelector(".user-user-mini .name");
+        if (miniName) miniName.textContent = name;
+        const miniRole = document.querySelector(".user-user-mini .role");
+        if (miniRole) miniRole.textContent = role;
+    }
+
+    function fillEditModal(user) {
+        if (!editForm) return;
+        const name = user && (user.full_name || user.full_name_en) ? (user.full_name || user.full_name_en) : "";
+        const email = user && user.email ? user.email : "";
+        // phone is not exposed in auth/me payload currently, keep optional
+        const phone = user && user.phone ? user.phone : "";
+        if (editForm.fullname) editForm.fullname.value = name;
+        if (editForm.email) editForm.email.value = email;
+        if (editForm.phone) editForm.phone.value = phone;
+    }
+
+    function getCurrentUser() {
+        const cached = safeJsonParse(localStorage.getItem("crisis_user"));
+        if (cached && cached.email) return Promise.resolve(cached);
+        if (window.CrisisControlAPI && window.CrisisControlAPI.get) {
+            return window.CrisisControlAPI.get("auth/me").then(function (res) {
+                const u = res && res.data ? res.data : null;
+                if (u) {
+                    try { localStorage.setItem("crisis_user", JSON.stringify(u)); } catch (e) {}
+                }
+                return u;
+            }).catch(function () { return null; });
+        }
+        return Promise.resolve(null);
+    }
+
+    function showProfileNotice(type, title, message) {
+        const ui = window.CrisisUserUI;
+        if (ui && typeof ui.alert === "function") {
+            return ui.alert({
+                variant: type || "success",
+                icon: type === "danger" || type === "error" ? "fa-triangle-exclamation" : "fa-circle-check",
+                title: title || "Done",
+                message: message || "Saved successfully.",
+                okText: "OK"
+            });
+        }
+        window.alert(message || title || "Done");
+        return Promise.resolve(true);
+    }
+
+    // Initial hydrate
+    getCurrentUser().then(function (u) {
+        hydrateProfileCard(u);
+        fillEditModal(u);
+    });
+
+    function openEditModal() {
+        if (!modal) return;
+        getCurrentUser().then(function (u) {
+            fillEditModal(u);
+            modal.classList.add("show");
+        });
+    }
+
+    function closeEditModal() {
+        if (!modal) return;
+        modal.classList.remove("show");
+    }
+
+    if (editBtn) editBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        openEditModal();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", function () { closeEditModal(); });
+    window.addEventListener("click", function(event) {
+        if (event.target === modal) closeEditModal();
+    });
+
+    if (editForm) {
+        editForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const fullname = this.fullname ? this.fullname.value : "";
+            const email = this.email ? this.email.value : "";
+            const phone = this.phone ? this.phone.value : "";
+
+            if (!window.CrisisControlAPI || !window.CrisisControlAPI.patch) {
+                showProfileNotice("danger", "Profile not saved", "API unavailable. Could not save profile.");
+                return;
+            }
+            // Persist to DB (name, email, phone).
+            window.CrisisControlAPI.patch("auth/me", {
+                full_name: fullname,
+                email: email,
+                phone: phone
+            }).then(function (res) {
+                const u = res && res.data ? res.data : null;
+                if (u) {
+                    try { localStorage.setItem("crisis_user", JSON.stringify(u)); } catch (x) {}
+                    if (u.preferred_lang) try { localStorage.setItem("lang", u.preferred_lang); } catch (x2) {}
+                    if (u.preferred_theme) try { localStorage.setItem("theme", u.preferred_theme); } catch (x3) {}
+                    hydrateProfileCard(u);
+                    fillEditModal(u);
+                    if (typeof window.CrisisCitizenHydrateIdentity === "function") {
+                        window.CrisisCitizenHydrateIdentity(u);
+                    }
+                }
+                closeEditModal();
+                showProfileNotice("success", "Profile updated", "Your profile information was saved successfully.");
+            }).catch(function (err) {
+                showProfileNotice("danger", "Profile not saved", err && err.message ? err.message : "Could not save profile");
+            });
+        });
+    }
+});
+
+function showUserPageNotice(type, title, message) {
+    const ui = window.CrisisUserUI;
+    if (ui && typeof ui.alert === "function") {
+        return ui.alert({
+            variant: type || "success",
+            icon: type === "danger" || type === "error" ? "fa-triangle-exclamation" : "fa-circle-check",
+            title: title || "Done",
+            message: message || "Saved successfully.",
+            okText: "OK"
+        });
+    }
+    window.alert(message || title || "Done");
+    return Promise.resolve(true);
+}
+
+const passModal = document.getElementById("changePassModal");
+const passBtn = document.getElementById("changePassBtn");
+const closePass = document.getElementById("closePassModal");
+
+if (passBtn && passModal) {
+    passBtn.addEventListener("click", () => {
+        passModal.classList.add("show");
+    });
+}
+if (closePass && passModal) {
+    closePass.addEventListener("click", () => {
+        passModal.classList.remove("show");
+    });
+}
+window.addEventListener("click", (e) => {
+    if (passModal && e.target === passModal) {
+        passModal.classList.remove("show");
+    }
+});
+
+const passForm = document.getElementById("changePassForm");
+if (passForm) {
+    passForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        if (!window.CrisisControlAPI || !window.CrisisControlAPI.post) {
+            showUserPageNotice("danger", "Password not updated", "API unavailable. Could not update password.");
+            return;
+        }
+        const current = this.current.value;
+        const newpass = this.newpass.value;
+        const confirmPass = this.confirm.value;
+        if (!current || !newpass || !confirmPass) {
+            showUserPageNotice("danger", "Missing fields", "All password fields are required.");
+            return;
+        }
+        if (newpass !== confirmPass) {
+            showUserPageNotice("danger", "Passwords do not match", "Please make sure both password fields match.");
+            return;
+        }
+        if (newpass.length < 8 || !/[A-Z]/.test(newpass) || !/[a-z]/.test(newpass) || !/\d/.test(newpass)) {
+            showUserPageNotice("danger", "Weak password", "Password must be at least 8 characters and include uppercase, lowercase, and a number.");
+            return;
+        }
+        window.CrisisControlAPI.post("auth/change-password", {
+            current_password: current,
+            new_password: newpass
+        }).then(function () {
+            showUserPageNotice("success", "Password updated", "Your password was updated successfully.");
+            if (passModal) passModal.classList.remove("show");
+            passForm.reset();
+        }).catch(function (err) {
+            showUserPageNotice("danger", "Password not updated", err && err.message ? err.message : "Could not update password");
+        });
+    });
+}
+</script>
+<script>window.CRISIS_API_BASE = "../api";</script>
+<script src="../JAVA SCRIPT FILE/api-config.js"></script>
+<script src="../JAVA SCRIPT FILE/auth-guard.js"></script>
+<script src="user.js?v=20260513-dropdown-fix"></script>
+
+</body>
+</html>

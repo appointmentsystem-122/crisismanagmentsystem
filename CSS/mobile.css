@@ -1,0 +1,697 @@
+/* ==================================================
+   PROFESSIONAL RESPONSIVE - ALL PAGES
+   Breakpoints: 1024px (tablet) | 768px (mobile) | 480px (small)
+================================================== */
+
+/* ========== TABLET 1024px ========== */
+@media (max-width: 1024px) {
+  body {
+    padding-top: 140px;
+  }
+
+  .links ul {
+    gap: 40px;
+    margin-left: 20px;
+  }
+
+  .links ul li a {
+    font-size: 16px;
+  }
+
+  .slider .container {
+    flex-direction: column;
+  }
+
+  .slider .container .side-bar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .slider .container .side-bar a {
+    flex: 1 1 calc(33.333% - 10px);
+    min-width: 140px;
+  }
+
+  .features {
+    padding: 60px 0;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #overview,
+  #alerts,
+  #medical,
+  #shelters,
+  #teams,
+  #risk {
+    padding: 50px 20px;
+  }
+
+  .overview-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .search-results-row {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+/* ========== MOBILE 768px ========== */
+@media (max-width: 768px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    padding-top: 115px;
+    padding-bottom: 85px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Hide desktop nav */
+  nav {
+    display: none;
+  }
+
+  /* Hide sidebar on pages with slider */
+  .side-bar {
+    display: none !important;
+  }
+
+  /* ================= HEADER / TOP NAV ================= */
+  header .top-nav {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo actions"
+      "search search";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 10px;
+    padding: 12px 15px;
+  }
+
+  header .top-nav .logo {
+    grid-area: logo;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  header .top-nav .logo a i {
+    width: 44px;
+    font-size: 28px;
+    margin-left: 0;
+  }
+
+  header .top-nav .logo h1 {
+    font-size: 12px;
+    line-height: 1.2;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  header .top-nav .search,
+  .search-pro-wrapper {
+    grid-area: search;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  header .top-nav .search input {
+    padding: 11px 100px 11px 14px;
+    font-size: 14px;
+    min-width: 0;
+  }
+
+  header .top-nav .search button {
+    width: 90px;
+    min-width: 90px;
+    font-size: 12px;
+    padding: 0 8px;
+  }
+
+  .search-clear {
+    right: 98px;
+  }
+
+  .search-autocomplete {
+    max-height: 300px;
+  }
+
+  header .top-nav .login-signup .login a button {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  /* ================= MOBILE NAV BAR ================= */
+  .mobile-nav {
+    display: flex !important;
+  }
+
+  .mobile-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background: var(--white-color);
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    z-index: 9999;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.08);
+  }
+
+  .mobile-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--dark-color);
+    font-size: 11px;
+    padding: 8px 12px;
+    min-width: 55px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav i {
+    font-size: 20px;
+    margin-bottom: 3px;
+  }
+
+  /* ================= EMERGENCY FAB - Sidebar + Lang + Theme ================= */
+  .emergency-fab {
+    display: block !important;
+    position: fixed;
+    bottom: 85px;
+    right: 20px;
+    z-index: 9998;
+  }
+
+  .fab-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #e53935;
+    color: white;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(229, 57, 53, 0.4);
+  }
+
+  .fab-btn:hover { opacity: 0.95; }
+
+  .fab-options {
+    position: absolute;
+    bottom: 65px;
+    right: 0;
+    min-width: 280px;
+    background: var(--white-color);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    border: 1px solid var(--border-color);
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+
+  .emergency-fab.active .fab-options {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .fab-menu-header {
+    padding: 14px 18px;
+    background: var(--main-color);
+    color: white;
+  }
+
+  .fab-menu-title {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .fab-links {
+    display: flex;
+    flex-direction: column;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+
+  .fab-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: var(--dark-color);
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.2s;
+  }
+
+  .fab-links a:last-of-type { border-bottom: none; }
+
+  .fab-links a i {
+    color: var(--main-color);
+    width: 20px;
+    text-align: center;
+  }
+
+  .fab-links a:hover {
+    background: rgba(0,0,100,0.06);
+  }
+
+  .fab-settings {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .fab-theme {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--white-color);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .fab-theme i { font-size: 14px; }
+
+  .fab-lang-wrap { flex: 1; }
+
+  .fab-lang {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--white-color);
+    font-size: 13px;
+  }
+
+  /* ================= CONTAINER ================= */
+  .container {
+    padding: 0 15px;
+  }
+
+  /* ================= FEATURES ================= */
+  .features {
+    padding: 40px 0;
+  }
+
+  .section-title h2 {
+    font-size: 24px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* ================= MAP SECTION ================= */
+  .map-section {
+    padding: 40px 0;
+  }
+
+  .map-filters {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .map-filters button {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-sidebar {
+    padding: 20px;
+  }
+
+  #map,
+  #shelterMap,
+  #hospitalMap {
+    height: 280px !important;
+  }
+
+  /* ================= NEWS ================= */
+  .news-sec {
+    padding: 40px 0;
+  }
+
+  .news-sec h2 {
+    font-size: 22px;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .news-card {
+    padding: 20px;
+  }
+
+  /* ================= CONTACT ================= */
+  .contact-us-sec {
+    padding: 40px 0;
+  }
+
+  .contact-us-sec h2 {
+    font-size: 22px;
+  }
+
+  .contact-info {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact-item {
+    padding: 20px;
+  }
+
+  /* ================= SEARCH RESULTS ================= */
+  .search-results-sec {
+    padding: 40px 0 60px;
+  }
+
+  .search-title {
+    font-size: 22px;
+  }
+
+  .search-results-row {
+    grid-template-columns: 1fr;
+  }
+
+  .search-result-card-pro {
+    flex-direction: row;
+    padding: 16px;
+  }
+
+  .search-suggestions {
+    flex-direction: column;
+  }
+
+  .search-suggestions a {
+    justify-content: center;
+    padding: 12px 16px;
+  }
+
+  .search-tips {
+    flex-direction: column;
+  }
+
+  /* ================= RESOURCES PAGE ================= */
+  #overview,
+  #alerts,
+  #medical,
+  #shelters,
+  #teams,
+  #risk {
+    padding: 35px 15px;
+  }
+
+  #overview h2,
+  #alerts h2,
+  #medical h2,
+  #shelters h2,
+  #teams h2,
+  #risk h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .overview-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .card .value {
+    font-size: 2rem;
+  }
+
+  .alerts-list li {
+    padding: 14px 16px;
+  }
+
+  .facility,
+  .shelter,
+  .team {
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .facility:hover,
+  .shelter:hover,
+  .team:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Shelters / Evacuation / Hospital pages */
+  .shelters-page,
+  .evacuation-page,
+  .hospitals-advanced {
+    padding: 40px 0;
+  }
+
+  .shelter-filters,
+  .disaster-type,
+  .hospital-filters {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .shelters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .evacuation-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-section {
+    height: 180px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 22px;
+  }
+
+  /* ================= FOOTER ================= */
+  .footer {
+    padding-top: 50px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .footer-col h3,
+  .footer-col h4 {
+    margin-bottom: 15px;
+  }
+
+  .newsletter {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .newsletter input {
+    border-radius: 8px;
+  }
+
+  .newsletter button {
+    border-radius: 8px;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .social-icons a {
+    margin: 0 5px;
+  }
+
+  /* ================= SWIPER / HERO SLIDER ================= */
+  .hero-slider {
+    min-height: 280px;
+  }
+
+  .slide-content h1 {
+    font-size: 24px !important;
+  }
+
+  .slide-content p {
+    font-size: 14px !important;
+  }
+
+  .slide-content .buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .slide-content .btn-primary,
+  .slide-content .btn-secondary {
+    width: 100%;
+    padding: 12px 20px;
+    text-align: center;
+  }
+
+  /* ================= NEWS TICKER / BREAKING ================= */
+  .news-ticker {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+}
+
+/* ========== SMALL MOBILE 480px ========== */
+@media (max-width: 480px) {
+  body {
+    padding-top: 105px;
+    padding-bottom: 90px;
+  }
+
+  header .top-nav {
+    padding: 10px 12px;
+  }
+
+  header .top-nav .logo h1 {
+    font-size: 11px;
+  }
+
+  header .top-nav .logo a i {
+    font-size: 24px;
+    width: 40px;
+  }
+
+  header .top-nav .search input {
+    padding: 10px 82px 10px 12px;
+    font-size: 13px;
+  }
+
+  header .top-nav .search button {
+    width: 75px;
+    min-width: 75px;
+    font-size: 11px;
+  }
+
+  .search-clear {
+    right: 82px;
+  }
+
+  header .top-nav .login-signup .login a button {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .emergency-fab {
+    bottom: 90px;
+    right: 15px;
+  }
+
+  .fab-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+
+  .mobile-nav a {
+    font-size: 10px;
+    min-width: 50px;
+  }
+
+  .mobile-nav i {
+    font-size: 18px;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  .section-title h2 {
+    font-size: 20px;
+  }
+
+  .news-sec h2,
+  .contact-us-sec h2 {
+    font-size: 20px;
+  }
+
+  .search-title {
+    font-size: 20px;
+  }
+
+  .card .value {
+    font-size: 1.8rem;
+  }
+
+  #overview h2,
+  #alerts h2,
+  #medical h2,
+  #shelters h2,
+  #teams h2 {
+    font-size: 18px;
+  }
+
+  .hero-slider {
+    min-height: 240px;
+  }
+
+  .slide-content h1 {
+    font-size: 20px !important;
+  }
+
+  .footer {
+    padding-top: 40px;
+  }
+}
+
+/* ========== DESKTOP: Hide mobile nav & FAB ========== */
+@media (min-width: 769px) {
+  .mobile-nav,
+  .emergency-fab {
+    display: none !important;
+  }
+}

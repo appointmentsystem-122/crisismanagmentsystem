@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News | Crisis Management System</title>
+     <!-- mobile css -->
+    <link rel="stylesheet" href="CSS/mobile.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <!-- map -->
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <!-- marker cluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+
+
+ 
+   
+
+</head>
+
+<body>
+    <header>
+        <div class="container top-nav">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fa-solid fa-building-shield"></i>
+                </a>
+                <h1 data-i18n="welcome">Welcome, your safety is our priority.</h1>
+            </div>
+            <form action="search.html" method="get" class="search" role="search">
+                <input type="text" name="q" data-i18n="searchPlaceholder" placeholder="Search emergency, hospitals, shelters, news..." autocomplete="off">
+                <button type="submit"><span data-i18n="searchBtn">Search</span> <i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+
+            <div class="login-signup">
+                <div class="login">
+                    <a href="login-signup-page.html">
+                        <button><span data-i18n="loginBtn">Login / sign up</span> <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="links container">
+                <ul>
+                    <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                    <li><a href="resources.html" data-i18n="navResources">Resources</a></li>
+                    <li class="active"><a href="news.html" data-i18n="navNews">News</a></li>
+                    <li><a href="contact-us.html" data-i18n="navContact">Contact</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="select-language">
+                        <select id="langSelect">
+                            <option value="en">English</option>
+                            <option value="ar">Arabic</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+
+    <section class="news-sec">
+        <div class="container">
+            <h2>Latest News & Updates</h2>
+            <p>Stay up-to-date with the latest breaking news and important updates.</p>
+
+            <div class="news-grid">
+                <div class="news-card">
+                    <h3>Severe Weather Alert Issued for Downtown Area</h3>
+                    <p>Residents are advised to take precautions as a severe weather alert has been issued for the downtown area due to expected heavy rainfall and strong winds.</p>
+                    <a target="_blank" href="read-more-news.html#1">Read More</a>
+                </div>
+                <div class="news-card">
+                    <h3>City Implements New Flood Warning System</h3>
+                    <p>The city has launched an advanced flood warning system to enhance public safety during heavy rains.</p>
+                    <a target="_blank" href="read-more-news.html#2">Read More</a>
+                </div>
+                <div class="news-card">
+                    <h3>Community Evacuation Drill Scheduled for Next Week</h3>
+                    <p>A community-wide evacuation drill is scheduled for next week to prepare residents for potential emergencies.</p>
+                    <a target="_blank" href="read-more-news.html#3">Read More</a>
+                </div>
+                <div class="news-card">
+                    <h3>Emergency Services Respond to Major Traffic Accident</h3>
+                    <p>Emergency services are currently responding to a major traffic accident on the highway, causing significant delays.</p>
+                    <a target="_blank" href="read-more-news.html#4">Read More</a>
+                </div>
+                <div class="news-card">
+                    <h3>New Emergency Shelter Opens Downtown</h3>
+                    <p>A new emergency shelter has opened downtown to provide refuge for those affected by recent natural disasters.</p>
+                    <a target="_blank" href="read-more-news.html#5">Read More</a>
+                </div>
+                <div class="news-card">
+                    <h3>Power Outage Affects Thousands in the City</h3>
+                    <p>A widespread power outage has affected thousands of residents in the city, with crews working to restore service.</p>
+                    <a target="_blank" href="read-more-news.html#6">Read More</a>
+                </div>
+                <div class="news-card">
+                    <h3>City Council Approves New Disaster Preparedness Plan</h3>
+                    <p>The city council has approved a new disaster preparedness plan aimed at improving response times and resource allocation during emergencies.</p>
+                    <a target="_blank" href="read-more-news.html#7">Read More</a>
+                </div>
+                <div class="news-card">
+                    <h3>Local Hospital Expands Emergency Services</h3>
+                    <p>A local hospital has expanded its emergency services to better serve the community during times of crisis.</p>
+                    <a target="_blank" href="read-more-news.html#8">Read More</a>
+                </div>
+                <div class="news-card">
+                    <h3>Fire Department Conducts Safety Inspections in Residential Areas</h3>
+                    <p>The fire department is conducting safety inspections in residential areas to ensure compliance with fire safety regulations.</p>
+                    <a target="_blank" href="read-more-news.html#9">Read More</a>
+                </div>
+                <div class="news-card">
+                    <h3>City Launches Public Awareness Campaign on Disaster Preparedness</h3>
+                    <p>The city has launched a public awareness campaign to educate residents on disaster preparedness and safety measures.</p>
+                    <a target="_blank" href="read-more-news.html#10">Read More</a>
+                </div>
+
+        </div>
+    </section>
+
+
+
+
+<div class="emergency-fab">
+    <div class="fab-options">
+        <div class="fab-menu-header">
+            <span class="fab-menu-title" data-i18n="quickContact">Quick Contact</span>
+        </div>
+        <div class="fab-links">
+            <a href="emergencynumber.html" data-i18n="emergencyNumber"><i class="fa-solid fa-shield-halved"></i> Emergency Numbers</a>
+            <a href="evacuation-side.html" data-i18n="evacuationPlans"><i class="fa-solid fa-route"></i> Evacuation Plans</a>
+            <a href="shelters.html" data-i18n="shelters"><i class="fa-solid fa-house"></i> Shelters</a>
+            <a href="hospital.html" data-i18n="hospitals"><i class="fa-solid fa-hospital"></i> Hospitals</a>
+            <a href="Breakingnews.html" data-i18n="breakingNews"><i class="fa-solid fa-newspaper"></i> Breaking News</a>
+            <a href="socialmedia.html" data-i18n="socialMedia"><i class="fa-solid fa-share-nodes"></i> Social Media</a>
+        </div>
+        <div class="fab-settings">
+            <button type="button" class="theme-toggle fab-theme" id="fabThemeToggle" aria-label="Theme">
+                <i class="fa-solid fa-moon"></i> <span data-i18n="themeLabel">Theme</span>
+            </button>
+            <div class="fab-lang-wrap">
+                <select class="lang-select fab-lang" id="fabLangSelect">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <button class="fab-btn" aria-label="Quick menu">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </button>
+</div>
+
+<!-- mobile nav -->
+<div class="mobile-nav">
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+<span>Home</span>
+</a>
+
+<a href="resources.html">
+<i class="fa-solid fa-box"></i>
+<span>Resources</span>
+</a>
+
+<a href="news.html">
+<i class="fa-solid fa-newspaper"></i>
+<span>News</span>
+</a>
+
+<a href="contact-us.html">
+<i class="fa-solid fa-phone"></i>
+<span>Contact</span>
+</a>
+
+</div>
+
+
+    <footer class="footer">
+    <div class="container footer-container">
+
+        <!-- About -->
+        <div class="footer-col">
+            <h3>CrisisControl</h3>
+            <p>
+                Smart Disaster & Emergency Management System designed to
+                protect cities, monitor risks, and respond to emergencies
+                in real-time.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Emergency Map</a></li>
+                <li><a href="#">Report Incident</a></li>
+                <li><a href="#">Shelters</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Emergency Contacts -->
+        <div class="footer-col">
+            <h4>Emergency Contacts</h4>
+            <ul>
+                <li><i class="fa-solid fa-phone"></i> Police: 100</li>
+                <li><i class="fa-solid fa-fire"></i> Fire Dept: 102</li>
+                <li><i class="fa-solid fa-truck-medical"></i> Ambulance: 101</li>
+                <li><i class="fa-solid fa-envelope"></i> support@crisiscontrol.com</li>
+            </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-col">
+            <h4>Stay Updated</h4>
+            <p>Subscribe to receive emergency alerts and updates.</p>
+            <form class="newsletter">
+                <input type="email" placeholder="Enter your email">
+                <button type="submit">Subscribe</button>
+            </form>
+
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        <p>© 2026 CrisisControl. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+    <!-- Leaflet JS (أولاً) -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Marker Cluster (بعد Leaflet) -->
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+    <script src="JAVA SCRIPT FILE/swiper.js"></script>
+    <script src="JAVA SCRIPT FILE/main.js"></script>
+    <script src="JAVA SCRIPT FILE/phone.js"></script>
+    <script src="JAVA SCRIPT FILE/search.js"></script>
+    <script src="JAVA SCRIPT FILE/i18n.js"></script>
+    <script src="JAVA SCRIPT FILE/theme.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+CrisisControl – PHP API (MySQL / MariaDB)
+==========================================
+
+1) Create database and import schema
+   mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS crisiscontrol CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+   mysql -u root -p crisiscontrol < ../database/schema.sql
+
+   Optional map demo points:
+   mysql -u root -p crisiscontrol < ../database/seed_map_incidents.sql
+
+2) Copy configuration
+   Copy api/config.example.php to api/config.local.php and set db.host, db.name, db.user, db.pass.
+   Do not commit or publish config.local.php.
+
+3) Create admin account (CLI-only)
+   php api/tools/create_admin.php admin@crisiscontrol.local ChangeMe123
+
+   The removed seed_admin_once.php file must not be restored because browser-accessible seed files are unsafe.
+
+4) Web server
+   Point document root to the project folder, or deploy the whole project under XAMPP htdocs.
+   Apache: AllowOverride All for api/.htaccess so Authorization and routing work.
+
+5) Test
+   GET  api/index.php?path=health
+   POST api/index.php?path=auth/login
+   JSON body: {"email":"...","password":"..."}
+
+Frontend expects api/ relative to this site (see JAVA SCRIPT FILE/api-config.js).
+
+Admin panel (roles-pages-admin/) sets window.CRISIS_API_BASE = "../api" and loads admin-api.js.
+Log in as admin or operator, then open roles-pages-admin/admin.html.
+Only users with role admin or operator can access the admin UI (enforced client + server).
+
+If Bearer tokens are lost on Apache, ensure Authorization is forwarded (see api/.htaccess).
+If you see "PDO MySQL driver is not installed", enable extension=pdo_mysql in php.ini and restart Apache.

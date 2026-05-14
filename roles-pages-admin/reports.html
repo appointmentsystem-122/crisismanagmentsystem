@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | Admin - CrisisControl</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="admin.css?v=report-view-20260513">
+</head>
+<body class="admin-body">
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="sidebar-logo"><i class="fa-solid fa-building-shield"></i><span>CrisisControl</span></a>
+            <button type="button" class="sidebar-toggle" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-angles-left"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="admin.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+                <li><a href="reports.html" class="active"><i class="fa-solid fa-file-lines"></i><span>Reports</span></a></li>
+                <li><a href="incidents.html"><i class="fa-solid fa-triangle-exclamation"></i><span>Incidents</span></a></li>
+                <li><a href="hospitals.html"><i class="fa-solid fa-hospital"></i><span>Hospitals</span></a></li>
+                <li><a href="shelters.html"><i class="fa-solid fa-house-circle-check"></i><span>Shelters</span></a></li>
+                <li><a href="users.html"><i class="fa-solid fa-users"></i><span>Users</span></a></li>
+                <li><a href="audit.html"><i class="fa-solid fa-list-check"></i><span>Audit Log</span></a></li>
+                <li><a href="alerts.html"><i class="fa-solid fa-bell"></i><span>Alerts</span></a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="admin-user-mini"><div class="avatar">A</div><div class="meta"><span class="name">Admin</span><span class="role">Super Admin</span></div></div>
+        </div>
+    </aside>
+    <div class="admin-overlay" id="adminOverlay" aria-hidden="true"></div>
+    <main class="admin-main">
+        <header class="admin-header">
+            <button type="button" class="menu-btn" id="sidebarOpen" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+            <div class="header-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search reports, users, incidents..." id="globalSearch"></div>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" title="Notifications" id="notifBtn"><i class="fa-solid fa-bell"></i><span class="badge" id="adminNotifCount">0</span></button>
+                <div class="user-dropdown" id="userDropdown">
+                    <button type="button" class="user-btn" id="userDropdownBtn"><div class="avatar">A</div><span>Admin</span><i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <hr>
+                        <a href="../login-signup-page.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="admin-content">
+            <div class="breadcrumb"><a href="admin.html">Dashboard</a><span>/</span><span class="current">Reports</span></div>
+            <div class="page-title">
+                <h1>Incident Reports</h1>
+                <p>Manage and review all citizen and system reports</p>
+            </div>
+            <div class="page-toolbar">
+                <div class="filters">
+                    <select id="filterStatus"><option value="">All statuses</option><option value="pending">Pending</option><option value="verified">Verified</option><option value="resolved">Resolved</option></select>
+                    <select id="filterType"><option value="">All types</option><option value="Fire">Fire</option><option value="Flood">Flood</option><option value="Accident">Accident</option><option value="Explosion">Explosion</option><option value="Other">Other</option></select>
+                    <input type="search" placeholder="Search reports..." id="searchReports">
+                </div>
+                <div class="actions">
+                    <button type="button" class="btn btn-primary" data-modal-open="addReportModal"><i class="fa-solid fa-plus"></i> Add Report</button>
+                    <button type="button" class="btn btn-secondary" data-export-table><i class="fa-solid fa-download"></i> Export</button>
+                </div>
+            </div>
+            <section class="card">
+                <div class="card-body">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>ID</th><th>Title</th><th>Type</th><th>Location</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr data-status="pending" data-type="Fire"><td>101</td><td>Fire in residential building</td><td>Fire</td><td>Main St</td><td><span class="status-badge pending">Pending</span></td><td>2025-03-12 10:30</td><td><a href="#" class="action-link">View</a><a href="#" class="action-link">Verify</a></td></tr>
+                                <tr data-status="verified" data-type="Flood"><td>102</td><td>Flood warning - North District</td><td>Flood</td><td>North</td><td><span class="status-badge verified">Verified</span></td><td>2025-03-12 09:15</td><td><a href="#" class="action-link">View</a></td></tr>
+                                <tr data-status="resolved" data-type="Accident"><td>103</td><td>Road accident near hospital</td><td>Accident</td><td>Hospital Rd</td><td><span class="status-badge resolved">Resolved</span></td><td>2025-03-11 18:00</td><td><a href="#" class="action-link">View</a></td></tr>
+                                <tr data-status="pending" data-type="Other"><td>104</td><td>Gas leak reported</td><td>Other</td><td>Industrial Zone</td><td><span class="status-badge pending">Pending</span></td><td>2025-03-11 14:22</td><td><a href="#" class="action-link">View</a><a href="#" class="action-link">Verify</a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <div class="admin-toast-container"></div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-header"><h3>Notifications</h3><button type="button" class="icon-btn close-notif" id="closeNotif"><i class="fa-solid fa-times"></i></button></div>
+        <ul class="notif-list">
+            <li><span class="notif-dot"></span><p>New incident report submitted.</p><time>5m ago</time></li>
+            <li><span class="notif-dot"></span><p>Hospital status updated.</p><time>1h ago</time></li>
+        </ul>
+    </div>
+    <!-- Report details modal used by "View" action -->
+    <div id="reportDetailsModal" class="admin-modal-overlay" aria-hidden="true">
+        <div class="admin-modal">
+            <div class="admin-modal-header">
+                <h3>Report details</h3>
+                <button type="button" class="admin-modal-close" data-modal-close aria-label="Close">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <div class="admin-modal-body">
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>ID</label>
+                        <input type="text" id="viewReportId" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="viewReportTitle" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <input type="text" id="viewReportType" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="viewReportLocation" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <input type="text" id="viewReportStatus" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="text" id="viewReportDate" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+            </div>
+        </div>
+    </div>
+    <div id="addReportModal" class="admin-modal-overlay" aria-hidden="true">
+        <div class="admin-modal">
+            <div class="admin-modal-header"><h3>Add Report</h3><button type="button" class="admin-modal-close" data-modal-close aria-label="Close"><i class="fa-solid fa-times"></i></button></div>
+            <form>
+                <div class="admin-modal-body">
+                    <div class="form-group"><label>Title</label><input type="text" name="title" required></div>
+                    <div class="form-group"><label>Type</label><select name="type"><option value="Fire">Fire</option><option value="Flood">Flood</option><option value="Accident">Accident</option><option value="Explosion">Explosion</option><option value="Other">Other</option></select></div>
+                    <div class="form-group"><label>Location</label><input type="text" name="location"></div>
+                </div>
+                <div class="admin-modal-footer"><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><button type="submit" class="btn btn-primary">Add</button></div>
+            </form>
+        </div>
+    </div>
+    <script>window.CRISIS_API_BASE = "../api";</script>
+    <script src="../JAVA SCRIPT FILE/api-config.js"></script>
+    <script src="../JAVA SCRIPT FILE/auth-guard.js"></script>
+    <script src="admin.js?v=report-view-fixed-20260513b"></script>
+    <script src="admin-api.js?v=report-view-fixed-20260513b"></script>
+</body>
+</html>

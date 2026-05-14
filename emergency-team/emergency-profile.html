@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Team Profile | CrisisControl</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="emergency-team.css">
+  <style>
+    .profile-grid{
+      display:grid;
+      grid-template-columns: 340px 1fr;
+      gap:16px;
+    }
+    @media (max-width: 992px){
+      .profile-grid{ grid-template-columns: 1fr; }
+    }
+
+    .profile-card-hero{
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(145deg, #0f172a, #1e293b);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:16px;
+      padding:20px;
+      box-shadow:0 16px 40px rgba(15,23,42,.35);
+    }
+    .profile-card-hero::after{
+      content:"";
+      position:absolute;
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      background:rgba(59,130,246,.18);
+      top:-70px;
+      right:-40px;
+      pointer-events:none;
+    }
+    .profile-avatar{
+      width:76px;
+      height:76px;
+      border-radius:20px;
+      background:linear-gradient(135deg, #3b82f6, #2563eb);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      font-size:1.4rem;
+      box-shadow:0 10px 30px rgba(59,130,246,.4);
+      margin-bottom:12px;
+    }
+    .profile-name{
+      margin:0;
+      font-size:1.2rem;
+      font-weight:1000;
+      letter-spacing:.2px;
+    }
+    .profile-role{
+      margin:6px 0 0;
+      color:#cbd5e1;
+      font-weight:700;
+    }
+    .profile-meta{
+      margin-top:14px;
+      display:grid;
+      gap:10px;
+    }
+    .profile-meta-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#e2e8f0;
+      font-weight:700;
+      font-size:13px;
+    }
+    .profile-meta-item i{
+      width:18px;
+      text-align:center;
+      color:#93c5fd;
+    }
+
+    .profile-section-title{
+      margin:0 0 14px;
+      font-size:1.05rem;
+      font-weight:1000;
+    }
+    .profile-form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+    @media (max-width: 700px){
+      .profile-form-grid{ grid-template-columns:1fr; }
+    }
+    .profile-field label{
+      display:block;
+      margin-bottom:6px;
+      font-weight:900;
+      color:var(--text);
+      font-size:13px;
+    }
+    .profile-field input,
+    .profile-field select,
+    .profile-field textarea{
+      width:100%;
+      height:42px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:transparent;
+      color:inherit;
+      padding:0 12px;
+      outline:none;
+      font-weight:700;
+    }
+    .profile-field textarea{
+      height:auto;
+      min-height:92px;
+      padding:10px 12px;
+      resize:vertical;
+    }
+    .profile-field input:focus,
+    .profile-field select:focus,
+    .profile-field textarea:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(59,130,246,.18);
+    }
+
+    .profile-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .prefs-list{
+      display:grid;
+      gap:10px;
+    }
+    .pref-item{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background:rgba(0,0,0,.015);
+    }
+    body.et-dark .pref-item{
+      background:rgba(255,255,255,.03);
+    }
+    .pref-item h4{
+      margin:0;
+      font-size:.95rem;
+      font-weight:900;
+    }
+    .pref-item p{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-weight:700;
+      font-size:12px;
+    }
+
+    .switch{
+      position:relative;
+      width:48px;
+      height:28px;
+      display:inline-block;
+    }
+    .switch input{ display:none; }
+    .slider{
+      position:absolute;
+      cursor:pointer;
+      inset:0;
+      border-radius:999px;
+      background:#cbd5e1;
+      transition:.2s;
+    }
+    .slider::before{
+      content:"";
+      position:absolute;
+      width:22px;
+      height:22px;
+      left:3px;
+      top:3px;
+      border-radius:50%;
+      background:#fff;
+      transition:.2s;
+      box-shadow:0 2px 8px rgba(0,0,0,.2);
+    }
+    .switch input:checked + .slider{
+      background:#3b82f6;
+    }
+    .switch input:checked + .slider::before{
+      transform:translateX(20px);
+    }
+
+    .activity-list-pro{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      max-height:330px;
+      overflow:auto;
+    }
+    .activity-item-pro{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px;
+      background:rgba(0,0,0,.015);
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    body.et-dark .activity-item-pro{
+      background:rgba(255,255,255,.03);
+    }
+    .activity-item-pro i{
+      margin-top:2px;
+      color:var(--accent);
+    }
+    .activity-item-pro p{
+      margin:0;
+      font-weight:800;
+    }
+    .activity-item-pro time{
+      display:block;
+      margin-top:4px;
+      color:var(--muted);
+      font-weight:800;
+      font-size:12px;
+    }
+
+    .profile-hero-badges{
+      margin-top:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+    }
+    .profile-avail{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+    .profile-avail--on-duty{
+      background:rgba(34,197,94,.22);
+      color:#86efac;
+      border:1px solid rgba(34,197,94,.4);
+    }
+    .profile-avail--standby{
+      background:rgba(234,179,8,.2);
+      color:#fde047;
+      border:1px solid rgba(234,179,8,.35);
+    }
+    .profile-avail--off-duty{
+      background:rgba(148,163,184,.18);
+      color:#e2e8f0;
+      border:1px solid rgba(148,163,184,.3);
+    }
+    .profile-kpi{
+      margin-top:14px;
+      padding-top:14px;
+      border-top:1px solid rgba(255,255,255,.12);
+      display:grid;
+      gap:8px;
+      font-size:12px;
+      font-weight:800;
+      color:#cbd5e1;
+    }
+    .profile-kpi span{ color:#94a3b8; font-weight:700; }
+
+    .profile-enterprise-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+      margin-top:16px;
+    }
+    @media (max-width: 900px){
+      .profile-enterprise-grid{ grid-template-columns:1fr; }
+    }
+
+    .mfa-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom:14px;
+    }
+    .mfa-head p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-weight:700;
+      font-size:13px;
+      line-height:1.45;
+    }
+    .mfa-status-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,.02);
+      white-space:nowrap;
+    }
+    .mfa-status-pill.on{ border-color:rgba(34,197,94,.45); color:#16a34a; background:rgba(34,197,94,.08); }
+    body.et-dark .mfa-status-pill.on{ color:#4ade80; }
+    .mfa-status-pill.off{ color:var(--muted); }
+
+    .session-list{ display:flex; flex-direction:column; gap:8px; }
+    .session-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 14px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:rgba(0,0,0,.015);
+    }
+    body.et-dark .session-row{ background:rgba(255,255,255,.03); }
+    .session-row.is-current{
+      border-color:rgba(59,130,246,.45);
+      background:rgba(59,130,246,.07);
+    }
+    .session-meta strong{ display:block; font-weight:900; font-size:.95rem; }
+    .session-meta span{ display:block; margin-top:4px; font-size:12px; color:var(--muted); font-weight:700; }
+    .session-meta .session-tag{
+      display:inline-block;
+      margin-top:6px;
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:var(--accent);
+    }
+
+    .compliance-strip{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .compliance-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      font-weight:800;
+      font-size:12px;
+      background:rgba(0,0,0,.02);
+    }
+    body.et-dark .compliance-pill{ background:rgba(255,255,255,.04); }
+    .compliance-pill i{ color:var(--accent); }
+
+    .profile-muted-note{
+      margin:0 0 12px;
+      color:var(--muted);
+      font-weight:700;
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .profile-danger{
+      border:1px solid rgba(220,38,38,.28) !important;
+      background:linear-gradient(180deg, rgba(220,38,38,.05), transparent 55%) !important;
+    }
+    .profile-danger .profile-section-title{ color:#b91c1c; }
+    body.et-dark .profile-danger .profile-section-title{ color:#f87171; }
+
+    .backup-codes{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px;
+      font-family:ui-monospace, monospace;
+      font-weight:800;
+      font-size:13px;
+    }
+    @media (max-width: 480px){
+      .backup-codes{ grid-template-columns:1fr; }
+    }
+    .backup-codes li{
+      list-style:none;
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,.03);
+      text-align:center;
+    }
+    body.et-dark .backup-codes li{ background:rgba(255,255,255,.05); }
+
+    .profile-card-hidden{ display:none !important; }
+  </style>
+</head>
+
+<body class="et-body" data-page="emergency-profile">
+  <aside class="et-sidebar" id="etSidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fa-solid fa-building-shield"></i>
+        <span>CrisisControl</span>
+      </div>
+      <button type="button" class="sidebar-toggle" id="etSidebarClose" aria-label="Close menu">
+        <i class="fa-solid fa-angles-left"></i>
+      </button>
+    </div>
+    <nav aria-label="Emergency menu">
+      <ul>
+        <li><a href="emergency-incidents.html"><i class="fa-solid fa-truck-medical"></i><span>Emergency Ops</span></a></li>
+        <li><a href="emergency-incidents.html"><i class="fa-solid fa-triangle-exclamation"></i><span>Incidents</span></a></li>
+        <li><a href="emergency-dispatch.html"><i class="fa-solid fa-route"></i><span>Dispatch</span></a></li>
+        <li><a href="emergency-checklist.html"><i class="fa-solid fa-list-check"></i><span>Checklist</span></a></li>
+        <li><a href="emergency-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="et-user-mini">
+        <div class="avatar">ET</div>
+        <div class="meta">
+          <span class="name">Emergency Team</span>
+          <span class="role">Operation Console</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="et-overlay" id="etOverlay" aria-hidden="true"></div>
+
+  <main class="et-main">
+    <header class="et-header">
+      <button type="button" class="et-menu-btn" id="etSidebarOpen" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="et-header-search" role="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="profileQuickSearch" type="search" placeholder="Search profile settings..." />
+      </div>
+
+      <div class="et-header-actions">
+        <button type="button" class="et-icon-btn" id="etNotifBtn" aria-label="Notifications">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge" id="etNotifBadge">0</span>
+        </button>
+        <div class="et-user-dropdown" id="etUserDropdown">
+          <button type="button" class="et-user-btn" id="etUserDropdownBtn">
+            <span class="avatar">ET</span>
+            <span>Team</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="et-dropdown-menu" role="menu">
+            <a href="emergency-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+            <a href="emergency-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+            <hr>
+            <a href="../login-signup-page.html"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="et-content">
+      <div class="et-breadcrumb">
+        <a href="emergency-team-portal.html">Dashboard</a>
+        <span>/</span>
+        <span class="current">Profile</span>
+      </div>
+
+      <div class="et-page-title">
+        <h1>Team Profile & Preferences</h1>
+        <p>Manage your identity, security, and operational preferences.</p>
+      </div>
+
+      <section class="profile-grid">
+        <div class="profile-card-hero" data-profile-search="overview identity avatar duty department employee security timezone password">
+          <div class="profile-avatar" id="profileAvatar">ET</div>
+          <h2 class="profile-name" id="profileNameView">Emergency Team Lead</h2>
+          <p class="profile-role" id="profileRoleView">Operation Console Administrator</p>
+          <div class="profile-hero-badges">
+            <span class="profile-avail profile-avail--on-duty" id="availabilityBadge">On duty</span>
+            <span class="profile-avail" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#e2e8f0;text-transform:none;letter-spacing:0;" id="departmentBadge">Emergency Operations</span>
+          </div>
+
+          <div class="profile-meta">
+            <div class="profile-meta-item"><i class="fa-solid fa-id-badge"></i><span id="profileEmpIdView">ET-88421</span></div>
+            <div class="profile-meta-item"><i class="fa-solid fa-envelope"></i><span id="profileEmailView">teamlead@crisiscontrol.com</span></div>
+            <div class="profile-meta-item"><i class="fa-solid fa-phone"></i><span id="profilePhoneView">+970 599 000 100</span></div>
+            <div class="profile-meta-item"><i class="fa-solid fa-location-dot"></i><span id="profileLocationView">Emergency HQ — Nablus</span></div>
+            <div class="profile-meta-item"><i class="fa-solid fa-shield-halved"></i><span id="securitySummaryView">MFA off • Session 30 min</span></div>
+          </div>
+          <div class="profile-kpi">
+            <div><span>Last password change</span><br><strong id="passwordLastView">—</strong></div>
+            <div><span>Timezone</span><br><strong id="timezoneView">Asia/Jerusalem</strong></div>
+          </div>
+        </div>
+
+        <div style="display:grid; gap:16px;">
+          <div class="et-card" data-profile-search="personal identity employee department timezone site availability bio">
+            <div class="et-card-header"><h2 class="profile-section-title">Personal & operational identity</h2></div>
+            <div class="et-card-body">
+              <form id="profileForm" class="profile-form-grid">
+                <div class="profile-field">
+                  <label for="fullName">Full Name</label>
+                  <input id="fullName" type="text" value="Emergency Team Lead" required>
+                </div>
+                <div class="profile-field">
+                  <label for="roleTitle">Role</label>
+                  <input id="roleTitle" type="text" value="Operation Console Administrator" required>
+                </div>
+                <div class="profile-field">
+                  <label for="employeeId">Employee ID</label>
+                  <input id="employeeId" type="text" value="ET-88421" required>
+                </div>
+                <div class="profile-field">
+                  <label for="department">Department</label>
+                  <input id="department" type="text" value="Emergency Operations" required>
+                </div>
+                <div class="profile-field">
+                  <label for="email">Email</label>
+                  <input id="email" type="email" value="teamlead@crisiscontrol.com" required>
+                </div>
+                <div class="profile-field">
+                  <label for="phone">Phone</label>
+                  <input id="phone" type="text" value="+970 599 000 100" required>
+                </div>
+                <div class="profile-field">
+                  <label for="timezone">Timezone</label>
+                  <select id="timezone">
+                    <option value="Asia/Jerusalem" selected>Asia / Jerusalem</option>
+                    <option value="Asia/Dubai">Asia / Dubai</option>
+                    <option value="Europe/London">Europe / London</option>
+                    <option value="America/New_York">America / New York</option>
+                    <option value="UTC">UTC</option>
+                  </select>
+                </div>
+                <div class="profile-field">
+                  <label for="location">Primary site</label>
+                  <input id="location" type="text" value="Emergency HQ — Nablus" required>
+                </div>
+                <div class="profile-field">
+                  <label for="availability">Availability status</label>
+                  <select id="availability">
+                    <option value="on-duty" selected>On duty</option>
+                    <option value="standby">Standby</option>
+                    <option value="off-duty">Off duty</option>
+                  </select>
+                </div>
+                <div class="profile-field">
+                  <label for="escalationName">Escalation contact name</label>
+                  <input id="escalationName" type="text" value="Operations Director" required>
+                </div>
+                <div class="profile-field">
+                  <label for="escalationPhone">Escalation phone</label>
+                  <input id="escalationPhone" type="text" value="+970 599 000 200" required>
+                </div>
+                <div class="profile-field" style="grid-column:1 / -1;">
+                  <label for="bio">Operational Bio</label>
+                  <textarea id="bio">Leads emergency dispatch coordination, manages priority incidents, and ensures response SLA compliance.</textarea>
+                </div>
+                <div class="profile-actions" style="grid-column:1 / -1;">
+                  <button type="submit" class="et-btn et-btn-primary"><i class="fa-solid fa-floppy-disk"></i><span>Save Profile</span></button>
+                  <button type="button" class="et-btn et-btn-secondary" id="resetProfileBtn"><i class="fa-solid fa-rotate-left"></i><span>Reset</span></button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="et-card" data-profile-search="security password alerts sms dark language session notifications preferences">
+            <div class="et-card-header"><h2 class="profile-section-title">Security & preferences</h2></div>
+            <div class="et-card-body" style="display:grid; gap:14px;">
+              <form id="passwordForm" class="profile-form-grid">
+                <div class="profile-field">
+                  <label for="currentPassword">Current Password</label>
+                  <input id="currentPassword" type="password" placeholder="********" required>
+                </div>
+                <div class="profile-field">
+                  <label for="newPassword">New Password</label>
+                  <input id="newPassword" type="password" placeholder="At least 8 chars" required>
+                </div>
+                <div class="profile-field">
+                  <label for="confirmPassword">Confirm Password</label>
+                  <input id="confirmPassword" type="password" placeholder="Repeat new password" required>
+                </div>
+                <div class="profile-field">
+                  <label for="languageSelect">Console language</label>
+                  <select id="languageSelect">
+                    <option value="en" selected>English</option>
+                    <option value="ar">Arabic</option>
+                  </select>
+                </div>
+                <div class="profile-field">
+                  <label for="sessionTimeout">Idle session timeout</label>
+                  <select id="sessionTimeout">
+                    <option value="15">15 minutes</option>
+                    <option value="30" selected>30 minutes</option>
+                    <option value="60">60 minutes</option>
+                    <option value="120">2 hours (command post)</option>
+                  </select>
+                </div>
+                <div class="profile-actions" style="grid-column:1 / -1;">
+                  <button type="submit" class="et-btn et-btn-secondary"><i class="fa-solid fa-lock"></i><span>Update Password</span></button>
+                </div>
+              </form>
+
+              <div class="prefs-list">
+                <div class="pref-item">
+                  <div>
+                    <h4>Email Alerts</h4>
+                    <p>Receive critical incident updates by email.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="prefEmail" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="pref-item">
+                  <div>
+                    <h4>SMS Alerts</h4>
+                    <p>Receive urgent notifications by SMS.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="prefSms">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="pref-item">
+                  <div>
+                    <h4>Dark Theme</h4>
+                    <p>Enable dark mode for night operations.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="prefDark">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="profile-enterprise-grid">
+        <div class="et-card" data-profile-search="mfa 2fa two factor authenticator otp security enrollment backup">
+          <div class="et-card-header"><h2 class="profile-section-title">Multi-factor authentication</h2></div>
+          <div class="et-card-body">
+            <div class="mfa-head">
+              <div>
+                <h3 style="margin:0;font-size:1rem;font-weight:1000;">Authenticator app (TOTP)</h3>
+                <p>Recommended for anyone approving dispatches, exporting sensitive logs, or changing org-wide settings.</p>
+              </div>
+              <span class="mfa-status-pill off" id="mfaPill"><i class="fa-solid fa-shield"></i> Off</span>
+            </div>
+            <div class="prefs-list" style="margin-bottom:12px;">
+              <div class="pref-item">
+                <div>
+                  <h4>Enable MFA</h4>
+                  <p>Simulates binding Google Authenticator, Microsoft Authenticator, or Okta Verify.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="twoFactorToggle">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button type="button" class="et-btn et-btn-secondary" id="mfaBackupBtn"><i class="fa-solid fa-key"></i><span>Generate backup codes</span></button>
+              <button type="button" class="et-btn et-btn-secondary" id="mfaSimulateBtn"><i class="fa-solid fa-qrcode"></i><span>Simulate QR enrollment</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="et-card" data-profile-search="sessions devices revoke browser tablet mobile sign out">
+          <div class="et-card-header"><h2 class="profile-section-title">Active sessions</h2></div>
+          <div class="et-card-body">
+            <p class="profile-muted-note">Review where this identity is signed in. Revoke unfamiliar devices immediately; this demo updates local state only.</p>
+            <div class="session-list" id="sessionList"></div>
+            <div class="profile-actions" style="margin-top:12px;">
+              <button type="button" class="et-btn et-btn-secondary" id="revokeAllSessionsBtn"><i class="fa-solid fa-user-slash"></i><span>Sign out other sessions</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="et-card" data-profile-search="compliance soc iso gdpr nist trust assurance audit">
+          <div class="et-card-header"><h2 class="profile-section-title">Trust &amp; compliance posture</h2></div>
+          <div class="et-card-body">
+            <p class="profile-muted-note">Live readout of controls commonly reviewed during vendor security questionnaires.</p>
+            <div class="compliance-strip" id="complianceStrip"></div>
+          </div>
+        </div>
+
+        <div class="et-card" data-profile-search="export download json data portability privacy gdpr copy audit">
+          <div class="et-card-header"><h2 class="profile-section-title">Data portability &amp; audit</h2></div>
+          <div class="et-card-body">
+            <p class="profile-muted-note">Generate evidence packs for IT, legal, or regulators. Exports exclude secrets and one-time backup codes.</p>
+            <div class="profile-actions">
+              <button type="button" class="et-btn et-btn-primary" id="exportProfileBtn"><i class="fa-solid fa-file-export"></i><span>Download profile (JSON)</span></button>
+              <button type="button" class="et-btn et-btn-secondary" id="copyAuditBtn"><i class="fa-solid fa-clipboard"></i><span>Copy audit log</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="et-card profile-danger" data-profile-search="danger risk revoke all sessions sign out" style="margin-top:16px;">
+        <div class="et-card-header"><h2 class="profile-section-title">High-risk actions</h2></div>
+        <div class="et-card-body">
+          <p class="profile-muted-note">Use only during suspected compromise. You will remain signed in on this browser; other simulated sessions are cleared.</p>
+          <div class="profile-actions">
+            <button type="button" class="et-btn et-btn-danger" id="panicRevokeBtn"><i class="fa-solid fa-triangle-exclamation"></i><span>Emergency: revoke all other sessions</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="et-card" data-profile-search="activity audit log history account events">
+        <div class="et-card-header"><h2 class="profile-section-title">Security &amp; account activity</h2></div>
+        <div class="et-card-body">
+          <ul class="activity-list-pro" id="auditLogList"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="et-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="et-modal-overlay" id="backupModalOverlay" role="presentation">
+    <div class="et-modal" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+      <div class="et-modal-header">
+        <h3 id="backupModalTitle">Backup recovery codes</h3>
+        <button type="button" class="et-modal-close" id="backupModalClose" aria-label="Close dialog">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div class="et-modal-body">
+        <p class="profile-muted-note">Store these codes in a password manager or sealed envelope. Each code is single-use if your authenticator is unavailable.</p>
+        <ul class="backup-codes" id="backupCodesList"></ul>
+      </div>
+      <div class="et-modal-footer">
+        <button type="button" class="et-btn et-btn-secondary" id="backupCopyBtn"><i class="fa-solid fa-copy"></i><span>Copy all</span></button>
+        <button type="button" class="et-btn et-btn-primary" id="backupDoneBtn"><span>Done</span></button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="et-notif-panel" id="etNotifPanel" aria-hidden="true">
+    <div class="et-notif-header">
+      <h3>Notifications</h3>
+      <button type="button" class="et-modal-close" id="etNotifCloseBtn" aria-label="Close notifications">
+        <i class="fa-solid fa-times"></i>
+      </button>
+    </div>
+    <ul class="et-notif-list">
+      <li class="et-notif-item"><div class="row"><span class="et-notif-dot"></span><div><p>New policy update: 2FA required next week.</p><time>5m ago</time></div></div></li>
+      <li class="et-notif-item"><div class="row"><span class="et-notif-dot" style="background:var(--warning)"></span><div><p>Reminder: rotate operational password monthly.</p><time>1h ago</time></div></div></li>
+    </ul>
+  </aside>
+
+  <script>window.CRISIS_API_BASE = "../api";</script>
+  <script src="../JAVA SCRIPT FILE/api-config.js"></script>
+  <script src="../JAVA SCRIPT FILE/auth-guard.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      if (window.CrisisAuthGuard) {
+        window.CrisisAuthGuard.requireSession({ allowRoles: ["medical"] });
+        window.CrisisAuthGuard.bindLogout({
+          logoutSelector: "#etUserDropdownMenu a, .et-sidebar a",
+          logoutRedirect: "../login-signup-page.html"
+        });
+      }
+
+      function $(id){ return document.getElementById(id); }
+      function qsa(sel){ return document.querySelectorAll(sel); }
+
+      function toast(message, type){
+        type = type || "success";
+        const container = document.querySelector(".et-toast-container");
+        const t = document.createElement("div");
+        t.className = "et-toast " + type;
+        t.innerHTML = (type === "success"
+          ? '<i class="fa-solid fa-circle-check"></i>'
+          : type === "error"
+          ? '<i class="fa-solid fa-circle-xmark"></i>'
+          : '<i class="fa-solid fa-triangle-exclamation"></i>') + " " + message;
+        container.appendChild(t);
+        setTimeout(function(){
+          t.style.opacity = "0";
+          t.style.transform = "translateY(8px)";
+          setTimeout(function(){ t.remove(); }, 220);
+        }, 2800);
+      }
+
+      function escapeHtml(s){
+        return String(s).replace(/[&<>"']/g, function(c){
+          return ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[c];
+        });
+      }
+
+      function initialsFromName(name){
+        return (name || "ET").split(/\s+/).filter(Boolean).map(function(w){ return w[0]; }).join("").slice(0, 2).toUpperCase() || "ET";
+      }
+
+      function formatWhen(ts){
+        try{
+          return new Date(ts).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+        }catch(_){
+          return "—";
+        }
+      }
+
+      const sidebar = $("etSidebar");
+      const overlay = $("etOverlay");
+      const openBtn = $("etSidebarOpen");
+      const closeBtn = $("etSidebarClose");
+
+      function openSidebar(){
+        sidebar.classList.add("mobile-open");
+        overlay.classList.add("visible");
+        document.body.style.overflow = "hidden";
+      }
+      function closeSidebar(){
+        sidebar.classList.remove("mobile-open");
+        overlay.classList.remove("visible");
+        document.body.style.overflow = "";
+      }
+
+      if (openBtn) openBtn.addEventListener("click", openSidebar);
+      if (closeBtn) closeBtn.addEventListener("click", closeSidebar);
+      if (overlay) overlay.addEventListener("click", closeSidebar);
+
+      const userDropdown = $("etUserDropdown");
+      const userBtn = $("etUserDropdownBtn");
+      if (userDropdown && userBtn){
+        userBtn.addEventListener("click", function(e){
+          e.stopPropagation();
+          userDropdown.classList.toggle("open");
+        });
+        document.addEventListener("click", function(){ userDropdown.classList.remove("open"); });
+        userDropdown.addEventListener("click", function(e){ e.stopPropagation(); });
+      }
+
+      const notifBtn = $("etNotifBtn");
+      const notifPanel = $("etNotifPanel");
+      const notifClose = $("etNotifCloseBtn");
+      if (notifBtn && notifPanel){
+        notifBtn.addEventListener("click", function(){
+          notifPanel.classList.toggle("visible");
+        });
+      }
+      if (notifClose){
+        notifClose.addEventListener("click", function(){
+          notifPanel.classList.remove("visible");
+        });
+      }
+
+      const PROFILE_KEY = "et_profile_v1";
+
+      function defaultSessions(){
+        return [
+          { id: "s1", label: "Windows · Microsoft Edge", where: "Nablus, PS", current: true, last: "Active now" },
+          { id: "s2", label: "iPhone · Safari", where: "Nablus, PS", current: false, last: "2h ago" },
+          { id: "s3", label: "iPad · Chrome", where: "Mobile command post", current: false, last: "Yesterday" }
+        ];
+      }
+
+      function defaultAudit(){
+        return [
+          { t: Date.now() - 3600000, icon: "fa-solid fa-shield-check", text: "Password policy check completed on this workstation." },
+          { t: Date.now() - 86400000, icon: "fa-solid fa-user-pen", text: "Profile fields synchronized from HRIS (simulated)." },
+          { t: Date.now() - 90000000, icon: "fa-solid fa-arrow-right-to-bracket", text: "Successful sign-in; device marked as trusted." }
+        ];
+      }
+
+      function defaultProfile(){
+        return {
+          fullName: "Emergency Team Lead",
+          roleTitle: "Operation Console Administrator",
+          employeeId: "ET-88421",
+          department: "Emergency Operations",
+          email: "teamlead@crisiscontrol.com",
+          phone: "+970 599 000 100",
+          bio: "Leads emergency dispatch coordination, manages priority incidents, and ensures response SLA compliance.",
+          timezone: "Asia/Jerusalem",
+          location: "Emergency HQ — Nablus",
+          availability: "on-duty",
+          escalationName: "Operations Director",
+          escalationPhone: "+970 599 000 200",
+          language: "en",
+          prefEmail: true,
+          prefSms: false,
+          prefDark: false,
+          twoFactorEnabled: false,
+          backupCodes: null,
+          sessionTimeout: 30,
+          passwordLastChanged: new Date(Date.now() - 7 * 86400000).toISOString(),
+          sessions: defaultSessions(),
+          auditLog: defaultAudit()
+        };
+      }
+
+      function loadProfileRaw(){
+        try{
+          const raw = localStorage.getItem(PROFILE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        }catch(_){ return null; }
+      }
+
+      function saveProfile(obj){
+        try{ localStorage.setItem(PROFILE_KEY, JSON.stringify(obj)); }catch(_){}
+      }
+
+      function loadMerged(){
+        const d = defaultProfile();
+        const s = loadProfileRaw();
+        if (!s) return d;
+        var merged = Object.assign({}, d, s);
+        Object.keys(d).forEach(function(k){
+          if (merged[k] === undefined) merged[k] = d[k];
+        });
+        if (!Array.isArray(merged.sessions) || !merged.sessions.length){
+          merged.sessions = defaultSessions();
+        }
+        if (!Array.isArray(merged.auditLog) || !merged.auditLog.length){
+          merged.auditLog = defaultAudit();
+        }
+        return merged;
+      }
+
+      var profile = loadMerged();
+
+      function persist(){ saveProfile(profile); }
+
+      function pushAudit(text, icon){
+        profile.auditLog.unshift({ t: Date.now(), icon: icon || "fa-solid fa-bolt", text: text });
+        profile.auditLog = profile.auditLog.slice(0, 40);
+        persist();
+        renderAudit();
+      }
+
+      function renderAudit(){
+        var list = $("auditLogList");
+        if (!list) return;
+        list.innerHTML = profile.auditLog.map(function(entry){
+          return (
+            '<li class="activity-item-pro"><i class="' + escapeHtml(entry.icon) + '"></i><div><p>' +
+            escapeHtml(entry.text) + '</p><time>' + escapeHtml(formatWhen(entry.t)) + '</time></div></li>'
+          );
+        }).join("");
+      }
+
+      function renderSessions(){
+        var wrap = $("sessionList");
+        if (!wrap) return;
+        wrap.innerHTML = profile.sessions.map(function(s){
+          var revoke = s.current ? "" :
+            '<button type="button" class="et-btn et-btn-secondary session-revoke-btn" data-sid="' + escapeHtml(s.id) + '">Revoke</button>';
+          return (
+            '<div class="session-row' + (s.current ? " is-current" : "") + '">' +
+            '<div class="session-meta"><strong>' + escapeHtml(s.label) + '</strong>' +
+            '<span>' + escapeHtml(s.where) + " · " + escapeHtml(s.last) + "</span>" +
+            (s.current ? '<span class="session-tag">This device</span>' : "") +
+            "</div>" + revoke + "</div>"
+          );
+        }).join("");
+      }
+
+      function renderCompliance(){
+        var strip = $("complianceStrip");
+        if (!strip) return;
+        var mfaOk = !!profile.twoFactorEnabled;
+        strip.innerHTML =
+          '<span class="compliance-pill"><i class="fa-solid fa-building-shield"></i> SOC 2 control mapping</span>' +
+          '<span class="compliance-pill"><i class="fa-solid fa-file-shield"></i> ISO 27001 / NIST CSF aligned</span>' +
+          '<span class="compliance-pill"><i class="fa-solid fa-user-shield"></i> RBAC + least privilege</span>' +
+          '<span class="compliance-pill"><i class="fa-solid fa-' + (mfaOk ? "check" : "triangle-exclamation") + '"></i> MFA ' +
+          (mfaOk ? "enrolled" : "recommended") + "</span>" +
+          '<span class="compliance-pill"><i class="fa-solid fa-clock"></i> Idle timeout ' + profile.sessionTimeout + " min</span>" +
+          '<span class="compliance-pill"><i class="fa-solid fa-clipboard-list"></i> Immutable audit trail (local demo)</span>';
+      }
+
+      function renderMfaPill(){
+        var pill = $("mfaPill");
+        if (!pill) return;
+        if (profile.twoFactorEnabled){
+          pill.className = "mfa-status-pill on";
+          pill.innerHTML = '<i class="fa-solid fa-shield-halved"></i> On';
+        } else {
+          pill.className = "mfa-status-pill off";
+          pill.innerHTML = '<i class="fa-solid fa-shield"></i> Off';
+        }
+        $("twoFactorToggle").checked = !!profile.twoFactorEnabled;
+      }
+
+      function updateSecuritySummary(){
+        var el = $("securitySummaryView");
+        if (!el) return;
+        el.textContent = (profile.twoFactorEnabled ? "MFA on" : "MFA off") + " · Session " + profile.sessionTimeout + " min";
+      }
+
+      function setAvailabilityBadge(){
+        var badge = $("availabilityBadge");
+        if (!badge) return;
+        badge.className = "profile-avail";
+        var map = {
+          "on-duty": { cls: "profile-avail--on-duty", label: "On duty" },
+          standby: { cls: "profile-avail--standby", label: "Standby" },
+          "off-duty": { cls: "profile-avail--off-duty", label: "Off duty" }
+        };
+        var x = map[profile.availability] || map["on-duty"];
+        badge.classList.add(x.cls);
+        badge.textContent = x.label;
+      }
+
+      function syncShellChrome(){
+        var ini = initialsFromName(profile.fullName);
+        $("profileAvatar").textContent = ini;
+        var sbAv = document.querySelector(".sidebar-footer .et-user-mini .avatar");
+        if (sbAv) sbAv.textContent = ini;
+        var sbName = document.querySelector(".sidebar-footer .et-user-mini .name");
+        if (sbName) sbName.textContent = profile.fullName;
+        var sbRole = document.querySelector(".sidebar-footer .et-user-mini .role");
+        if (sbRole) sbRole.textContent = profile.roleTitle;
+        if (userBtn){
+          var av = userBtn.querySelector(".avatar");
+          if (av) av.textContent = ini;
+          var spans = userBtn.querySelectorAll("span");
+          if (spans.length > 1) spans[1].textContent = profile.fullName.split(/\s+/)[0] || "Team";
+        }
+      }
+
+      function hydrateForm(){
+        $("fullName").value = profile.fullName;
+        $("roleTitle").value = profile.roleTitle;
+        $("employeeId").value = profile.employeeId;
+        $("department").value = profile.department;
+        $("email").value = profile.email;
+        $("phone").value = profile.phone;
+        $("timezone").value = profile.timezone;
+        $("location").value = profile.location;
+        $("availability").value = profile.availability;
+        $("escalationName").value = profile.escalationName;
+        $("escalationPhone").value = profile.escalationPhone;
+        $("bio").value = profile.bio;
+        $("languageSelect").value = profile.language;
+        $("sessionTimeout").value = String(profile.sessionTimeout);
+        $("prefEmail").checked = !!profile.prefEmail;
+        $("prefSms").checked = !!profile.prefSms;
+        $("prefDark").checked = !!profile.prefDark;
+
+        $("profileNameView").textContent = profile.fullName;
+        $("profileRoleView").textContent = profile.roleTitle;
+        $("profileEmailView").textContent = profile.email;
+        $("profilePhoneView").textContent = profile.phone;
+        $("profileEmpIdView").textContent = profile.employeeId;
+        $("profileLocationView").textContent = profile.location;
+        $("departmentBadge").textContent = profile.department;
+        $("timezoneView").textContent = profile.timezone;
+        $("passwordLastView").textContent = profile.passwordLastChanged
+          ? formatWhen(profile.passwordLastChanged)
+          : "—";
+
+        document.body.classList.toggle("et-dark", !!profile.prefDark);
+        setAvailabilityBadge();
+        renderMfaPill();
+        renderCompliance();
+        updateSecuritySummary();
+        renderSessions();
+        renderAudit();
+        syncShellChrome();
+      }
+
+      function openBackupModal(codes){
+        var ul = $("backupCodesList");
+        ul.innerHTML = codes.map(function(c){ return "<li>" + escapeHtml(c) + "</li>"; }).join("");
+        $("backupModalOverlay").classList.add("visible");
+        $("backupModalOverlay").dataset.codes = codes.join("\n");
+      }
+      function closeBackupModal(){
+        $("backupModalOverlay").classList.remove("visible");
+        delete $("backupModalOverlay").dataset.codes;
+      }
+
+      function generateBackupCodes(){
+        var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        var out = [];
+        for (var n = 0; n < 10; n++){
+          var part = "";
+          for (var i = 0; i < 8; i++) part += chars.charAt(Math.floor(Math.random() * chars.length));
+          out.push(part.slice(0, 4) + "-" + part.slice(4));
+        }
+        return out;
+      }
+
+      function revokeOthers(){
+        var before = profile.sessions.length;
+        profile.sessions = profile.sessions.filter(function(s){ return s.current; });
+        if (profile.sessions.length === before){
+          toast("No other sessions to revoke.", "warning");
+          return;
+        }
+        persist();
+        renderSessions();
+        pushAudit("All other console sessions were revoked from this profile.", "fa-solid fa-user-slash");
+        toast("Other sessions revoked.", "success");
+      }
+
+      $("profileForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        profile.fullName = $("fullName").value.trim();
+        profile.roleTitle = $("roleTitle").value.trim();
+        profile.employeeId = $("employeeId").value.trim();
+        profile.department = $("department").value.trim();
+        profile.email = $("email").value.trim();
+        profile.phone = $("phone").value.trim();
+        profile.timezone = $("timezone").value;
+        profile.location = $("location").value.trim();
+        profile.availability = $("availability").value;
+        profile.escalationName = $("escalationName").value.trim();
+        profile.escalationPhone = $("escalationPhone").value.trim();
+        profile.bio = $("bio").value.trim();
+        profile.language = $("languageSelect").value;
+        profile.sessionTimeout = parseInt($("sessionTimeout").value, 10) || 30;
+        profile.prefEmail = $("prefEmail").checked;
+        profile.prefSms = $("prefSms").checked;
+        profile.prefDark = $("prefDark").checked;
+        profile.twoFactorEnabled = $("twoFactorToggle").checked;
+        persist();
+        hydrateForm();
+        pushAudit("Operational profile and preferences were saved.", "fa-solid fa-floppy-disk");
+        toast("Profile saved successfully.", "success");
+      });
+
+      $("resetProfileBtn").addEventListener("click", function(){
+        profile = defaultProfile();
+        persist();
+        hydrateForm();
+        pushAudit("Profile reset to template defaults.", "fa-solid fa-rotate-left");
+        toast("Profile reset to default values.", "warning");
+      });
+
+      $("passwordForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var form = this;
+        var current = $("currentPassword").value;
+        var next = $("newPassword").value;
+        var confirm = $("confirmPassword").value;
+        var submitBtn = form.querySelector('button[type="submit"]');
+
+        if (!current || !next || !confirm){
+          toast("Please fill all password fields.", "error");
+          return;
+        }
+        if (next.length < 8 || !/[A-Z]/.test(next) || !/[a-z]/.test(next) || !/\d/.test(next)){
+          toast("Password must be at least 8 characters and include uppercase, lowercase, and a number.", "error");
+          return;
+        }
+        if (next !== confirm){
+          toast("New passwords do not match.", "error");
+          return;
+        }
+        if (!window.CrisisControlAPI || !window.CrisisControlAPI.post){
+          toast("API connection is unavailable. Password was not changed.", "error");
+          return;
+        }
+
+        if (submitBtn){
+          submitBtn.disabled = true;
+          submitBtn.dataset.originalText = submitBtn.textContent;
+          submitBtn.textContent = "Updating...";
+        }
+
+        window.CrisisControlAPI.post("auth/change-password", {
+          current_password: current,
+          new_password: next
+        }).then(function(){
+          $("currentPassword").value = "";
+          $("newPassword").value = "";
+          $("confirmPassword").value = "";
+          profile.passwordLastChanged = new Date().toISOString();
+          persist();
+          hydrateForm();
+          pushAudit("Credential rotation completed and saved in the database.", "fa-solid fa-key");
+          toast("Password changed successfully. Please sign in again with the new password.", "success");
+
+          try {
+            localStorage.removeItem("crisis_token");
+            localStorage.removeItem("crisis_user");
+          } catch (err) {}
+          if (window.CrisisControlAPI) window.CrisisControlAPI.token = null;
+          setTimeout(function(){
+            window.location.href = "../login-signup-page.html";
+          }, 900);
+        }).catch(function(err){
+          toast(err && err.message ? err.message : "Could not update password.", "error");
+        }).finally(function(){
+          if (submitBtn){
+            submitBtn.disabled = false;
+            submitBtn.textContent = submitBtn.dataset.originalText || "Save password";
+          }
+        });
+      });
+
+      $("twoFactorToggle").addEventListener("change", function(){
+        profile.twoFactorEnabled = this.checked;
+        persist();
+        renderMfaPill();
+        renderCompliance();
+        updateSecuritySummary();
+        pushAudit(profile.twoFactorEnabled ? "MFA enrollment toggled on (simulated)." : "MFA requirement removed (simulated).", "fa-solid fa-shield-halved");
+        toast(profile.twoFactorEnabled ? "MFA enabled (simulated)." : "MFA disabled (simulated).", "success");
+      });
+
+      $("sessionTimeout").addEventListener("change", function(){
+        profile.sessionTimeout = parseInt(this.value, 10) || 30;
+        persist();
+        renderCompliance();
+        updateSecuritySummary();
+        pushAudit("Idle session timeout policy updated to " + profile.sessionTimeout + " minutes.", "fa-solid fa-clock");
+      });
+
+      $("mfaBackupBtn").addEventListener("click", function(){
+        if (!profile.twoFactorEnabled){
+          toast("Enable MFA before generating backup codes.", "error");
+          return;
+        }
+        var codes = generateBackupCodes();
+        profile.backupCodes = codes;
+        persist();
+        openBackupModal(codes);
+        pushAudit("New MFA backup codes were issued; store them securely.", "fa-solid fa-key");
+      });
+
+      $("mfaSimulateBtn").addEventListener("click", function(){
+        if (!profile.twoFactorEnabled){
+          toast("Turn on MFA first to simulate QR enrollment.", "error");
+          return;
+        }
+        toast("Enrollment QR simulated — scan with your authenticator app.", "success");
+        pushAudit("Authenticator device pairing completed (simulated).", "fa-solid fa-qrcode");
+      });
+
+      $("backupModalClose").addEventListener("click", closeBackupModal);
+      $("backupDoneBtn").addEventListener("click", closeBackupModal);
+      $("backupModalOverlay").addEventListener("click", function(e){
+        if (e.target === $("backupModalOverlay")) closeBackupModal();
+      });
+      var backupModalBox = $("backupModalOverlay").querySelector(".et-modal");
+      if (backupModalBox) backupModalBox.addEventListener("click", function(e){ e.stopPropagation(); });
+
+      $("backupCopyBtn").addEventListener("click", function(){
+        var txt = $("backupModalOverlay").dataset.codes || "";
+        if (!txt) return;
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(function(){
+            toast("Backup codes copied.", "success");
+          }).catch(function(){ toast("Copy failed.", "error"); });
+        } else {
+          toast("Clipboard not available in this browser.", "error");
+        }
+      });
+
+      $("sessionList").addEventListener("click", function(e){
+        var btn = e.target.closest(".session-revoke-btn");
+        if (!btn) return;
+        var sid = btn.getAttribute("data-sid");
+        var before = profile.sessions.length;
+        profile.sessions = profile.sessions.filter(function(s){ return s.id !== sid; });
+        if (profile.sessions.length === before) return;
+        persist();
+        renderSessions();
+        pushAudit("A remote session was revoked from the profile.", "fa-solid fa-ban");
+        toast("Session revoked.", "success");
+      });
+
+      $("revokeAllSessionsBtn").addEventListener("click", revokeOthers);
+      $("panicRevokeBtn").addEventListener("click", function(){
+        if (!window.confirm("Revoke every session except this browser? This cannot be undone in this demo.")) return;
+        revokeOthers();
+      });
+
+      $("exportProfileBtn").addEventListener("click", function(){
+        var exportObj = JSON.parse(JSON.stringify(profile));
+        delete exportObj.backupCodes;
+        var blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "crisiscontrol-profile-export.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        pushAudit("Profile export (JSON) downloaded for records.", "fa-solid fa-file-export");
+        toast("Export downloaded.", "success");
+      });
+
+      $("copyAuditBtn").addEventListener("click", function(){
+        var lines = profile.auditLog.map(function(e){ return formatWhen(e.t) + " — " + e.text; }).join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(lines).then(function(){
+            toast("Audit log copied.", "success");
+          }).catch(function(){ toast("Copy failed.", "error"); });
+        } else {
+          toast("Clipboard not available.", "error");
+        }
+      });
+
+      function syncPrefs(){
+        profile.prefEmail = $("prefEmail").checked;
+        profile.prefSms = $("prefSms").checked;
+        profile.prefDark = $("prefDark").checked;
+        profile.language = $("languageSelect").value;
+        persist();
+        hydrateForm();
+      }
+      ["prefEmail","prefSms","prefDark","languageSelect"].forEach(function(id){
+        var el = $(id);
+        if (el) el.addEventListener("change", syncPrefs);
+      });
+
+      var searchEl = $("profileQuickSearch");
+      if (searchEl){
+        searchEl.addEventListener("input", function(){
+          var q = this.value.trim().toLowerCase();
+          qsa("[data-profile-search]").forEach(function(el){
+            if (!q){
+              el.classList.remove("profile-card-hidden");
+              return;
+            }
+            var hay = (el.getAttribute("data-profile-search") || "").toLowerCase();
+            var text = el.textContent.toLowerCase();
+            var match = hay.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+            el.classList.toggle("profile-card-hidden", !match);
+          });
+        });
+      }
+
+      hydrateForm();
+    })();
+  </script>
+</body>
+</html>
+

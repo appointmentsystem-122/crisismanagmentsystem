@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shelters | CrisisControl</title>
+
+<link rel="stylesheet" href="user.css?v=20260513-user-polish">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="user-body">
+
+<!-- Sidebar -->
+<aside class="user-sidebar" id="userSidebar">
+    <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-logo">
+            <i class="fa-solid fa-building-shield"></i>
+            <span>CrisisControl</span>
+        </a>
+
+        <button class="sidebar-toggle" id="sidebarClose">
+            <i class="fa-solid fa-angles-left"></i>
+        </button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <ul>
+            <li>
+                <a href="user.html">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="report.html">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Report Disaster</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="shelters.html" class="active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>View Shelters</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="alerts.html">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alerts</span>
+                </a>
+            </li>
+
+                <li>
+                    <a href="emergency-guide.html">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>Emergency Guide</span>
+                    </a>
+                </li>
+                
+            <li>
+                <a href="profile.html">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+              <li>
+                    <a href="setting.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>setting</span>
+                    </a>
+                </li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user-user-mini">
+            <div class="avatar">U</div>
+            <div class="meta">
+                <span class="name">User</span>
+                <span class="role">Normal User</span>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- Overlay -->
+<div class="user-overlay" id="userOverlay"></div>
+
+<!-- Main -->
+<main class="user-main">
+
+    <!-- Header -->
+    <header class="user-header">
+
+        <button class="menu-btn" id="sidebarOpen">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="header-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" placeholder="Search shelters..." id="globalSearch">
+        </div>
+
+        <div class="header-actions">
+
+            <button class="icon-btn" id="notifBtn">
+                <i class="fa-solid fa-bell"></i>
+                <span class="badge" id="notifCount">0</span>
+            </button>
+
+            <div class="user-dropdown" id="userDropdown">
+                <button class="user-btn" id="userDropdownBtn">
+                    <div class="avatar">U</div>
+                    <span>User</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="dropdown-menu" id="userDropdownMenu">
+                    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                    <a href="setting.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <hr>
+                    <a href="../login-signup-page.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Content -->
+    <div class="user-content">
+<div class="hero-banner">
+    <div class="hero-content">
+        <h1>🏠 Find Safe Shelters Near You</h1>
+        <p>Quickly locate available shelters and stay protected during emergencies</p>
+
+        <div class="hero-actions">
+       
+
+            <button onclick="downloadShelters()" class="btn btn-secondary">
+                Download List
+            </button>
+        </div>
+    </div>
+</div>
+
+        <div class="page-title">
+            <h1>Available Shelters</h1>
+            <p>Find safe places near you</p>
+        </div>
+
+        <!-- Search + Filter -->
+        <div class="page-toolbar">
+            <div class="filters">
+
+                <input type="search" id="searchShelter" placeholder="Search by name or location">
+
+                <select id="filterCapacity">
+                    <option value="">All Capacities</option>
+                    <option value="small">Small (&lt; 50)</option>
+                    <option value="medium">Medium (50 - 100)</option>
+                    <option value="large">Large (100+)</option>
+                </select>
+
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-secondary" onclick="downloadShelters()">
+                    <i class="fa-solid fa-download"></i> Download
+      
+
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Shelters -->
+        <div class="shelters-grid" id="sheltersContainer"></div>
+
+    </div>
+
+</main>
+
+<!-- Shelters Template -->
+<template id="shelterTemplate">
+    <div class="shelter-card">
+
+        <span class="shelter-status"></span>
+
+        <h3 class="name"></h3>
+
+        <div class="shelter-meta"></div>
+
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+
+        <div class="capacity"></div>
+
+        <div class="distance"></div>
+
+        <div class="shelter-actions">
+            <button class="view-btn">View</button>
+            <button class="nav-btn">Navigate</button>
+        </div>
+
+    </div>
+</template>
+<!-- Shelter Modal -->
+<div class="modal" id="shelterModal">
+    <div class="modal-content">
+
+        <span class="close-btn" id="closeModal">&times;</span>
+
+        <h2 id="modalName">Shelter Name</h2>
+
+        <p id="modalLocation"></p>
+
+        <p id="modalCapacity"></p>
+
+        <p id="modalStatus"></p>
+
+        <div class="modal-actions">
+            <button id="modalNavigate">Navigate</button>
+        </div>
+
+    </div>
+</div>
+ <div class="user-toast-container"></div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-header">
+            <h3>Notifications</h3>
+            <button type="button" class="icon-btn close-notif" id="closeNotif"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <ul class="notif-list">
+            <li><span class="notif-dot"></span><p>Welcome as a user to the Emergency Management page.</p><time>5m ago</time></li>
+            <li><span class="notif-dot"></span><p></p><time>Thank you for logging in</time></li>
+            <li><span class="notif-dot"></span><p>Your shelter file has been attached.</p><time>2h ago</time></li>
+        </ul>
+    </div>
+
+
+<!-- Scripts -->
+ <script>window.CRISIS_API_BASE = "../api";</script>
+ <script src="../JAVA SCRIPT FILE/api-config.js"></script>
+ <script src="../JAVA SCRIPT FILE/auth-guard.js"></script>
+ <script src="user.js?v=20260513-dropdown-fix"></script>
+
+<script src="shelters.js"></script>
+</body>
+</html>

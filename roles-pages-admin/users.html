@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users | Admin - CrisisControl</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="admin.css?v=report-view-20260513">
+</head>
+<body class="admin-body">
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="sidebar-logo"><i class="fa-solid fa-building-shield"></i><span>CrisisControl</span></a>
+            <button type="button" class="sidebar-toggle" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-angles-left"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="admin.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+                <li><a href="reports.html"><i class="fa-solid fa-file-lines"></i><span>Reports</span></a></li>
+                <li><a href="incidents.html"><i class="fa-solid fa-triangle-exclamation"></i><span>Incidents</span></a></li>
+                <li><a href="hospitals.html"><i class="fa-solid fa-hospital"></i><span>Hospitals</span></a></li>
+                <li><a href="shelters.html"><i class="fa-solid fa-house-circle-check"></i><span>Shelters</span></a></li>
+                <li><a href="users.html" class="active"><i class="fa-solid fa-users"></i><span>Users</span></a></li>
+                <li><a href="audit.html"><i class="fa-solid fa-list-check"></i><span>Audit Log</span></a></li>
+                <li><a href="alerts.html"><i class="fa-solid fa-bell"></i><span>Alerts</span></a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="admin-user-mini"><div class="avatar">A</div><div class="meta"><span class="name">Admin</span><span class="role">Super Admin</span></div></div>
+        </div>
+    </aside>
+    <div class="admin-overlay" id="adminOverlay" aria-hidden="true"></div>
+    <main class="admin-main">
+        <header class="admin-header">
+            <button type="button" class="menu-btn" id="sidebarOpen" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+            <div class="header-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search..." id="globalSearch"></div>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" title="Notifications" id="notifBtn"><i class="fa-solid fa-bell"></i><span class="badge" id="adminNotifCount">0</span></button>
+                <div class="user-dropdown" id="userDropdown">
+                    <button type="button" class="user-btn" id="userDropdownBtn"><div class="avatar">A</div><span>Admin</span><i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <hr>
+                        <a href="../login-signup-page.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="admin-content">
+            <div class="breadcrumb"><a href="admin.html">Dashboard</a><span>/</span><span class="current">Users</span></div>
+            <div class="page-title">
+                <h1>Users</h1>
+                <p>Manage registered users and roles</p>
+            </div>
+            <div class="page-toolbar">
+                <div class="filters">
+                    <select id="filterRole"><option value="">All roles</option><option value="Admin">Admin</option><option value="Medical Team">Medical Team</option><option value="Operator">Operator</option><option value="Citizen">Citizen</option><option value="Guest">Guest</option></select>
+                    <select id="filterStatus"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select>
+                    <input type="search" placeholder="Search by name or email..." id="searchUsers">
+                </div>
+                <div class="actions">
+                    <button type="button" class="btn btn-primary" data-modal-open="addUserModal"><i class="fa-solid fa-user-plus"></i> Add User</button>
+                    <button type="button" class="btn btn-secondary" data-export-table><i class="fa-solid fa-download"></i> Export</button>
+                </div>
+            </div>
+            <section class="card">
+                <div class="card-body">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last login</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr data-role="Admin" data-status="active"><td>1</td><td>Admin User</td><td>admin@crisiscontrol.local</td><td>Admin</td><td><span class="status-badge verified">Active</span></td><td>2025-03-12 10:00</td><td><a href="#" class="action-link">Edit</a></td></tr>
+                                <tr data-role="Citizen" data-status="active"><td>2</td><td>Ahmed Hassan</td><td>ahmed@example.com</td><td>Citizen</td><td><span class="status-badge verified">Active</span></td><td>2025-03-11 18:30</td><td><a href="#" class="action-link">Edit</a><a href="#" class="action-link danger">Disable</a></td></tr>
+                                <tr data-role="Citizen" data-status="active"><td>3</td><td>Sara Mahmoud</td><td>sara@example.com</td><td>Citizen</td><td><span class="status-badge verified">Active</span></td><td>2025-03-10 14:00</td><td><a href="#" class="action-link">Edit</a><a href="#" class="action-link danger">Disable</a></td></tr>
+                                <tr data-role="Operator" data-status="inactive"><td>4</td><td>Operator One</td><td>op@crisiscontrol.local</td><td>Operator</td><td><span class="status-badge pending">Inactive</span></td><td>2025-03-09 09:00</td><td><a href="#" class="action-link">Edit</a></td></tr>
+                                <tr data-role="Medical Team" data-status="active"><td>5</td><td>Medical Team</td><td>medical@crisiscontrol.local</td><td>Medical Team</td><td><span class="status-badge verified">Active</span></td><td>-</td><td><a href="#" class="action-link">Edit</a><a href="#" class="action-link danger">Disable</a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <div class="admin-toast-container"></div>
+    <div id="addUserModal" class="admin-modal-overlay" aria-hidden="true">
+        <div class="admin-modal">
+            <div class="admin-modal-header"><h3>Add User</h3><button type="button" class="admin-modal-close" data-modal-close><i class="fa-solid fa-times"></i></button></div>
+            <form>
+                <div class="admin-modal-body">
+                    <div class="form-group"><label>Full name</label><input type="text" name="name" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" name="email" id="email" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required minlength="6" autocomplete="new-password"></div>
+                    <div class="form-group"><label>Role</label><select name="role"><option value="Citizen">Citizen</option><option value="Admin">Admin</option><option value="Medical Team">Medical Team</option><option value="Operator">Operator</option><option value="Guest">Guest</option></select></div>
+                </div>
+                <div class="admin-modal-footer"><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><button type="submit" class="btn btn-primary">Add</button></div>
+            </form>
+        </div>
+    </div>
+    <!-- User edit modal for Edit action -->
+    <div id="userEditModal" class="admin-modal-overlay" aria-hidden="true">
+        <div class="admin-modal">
+            <div class="admin-modal-header"><h3>Edit user</h3><button type="button" class="admin-modal-close" data-modal-close><i class="fa-solid fa-times"></i></button></div>
+            <form>
+                <div class="admin-modal-body">
+                    <div class="form-section">
+                        <div class="form-group"><label>Full name</label><input type="text" id="editUserName"></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="editUserEmail"></div>
+                        <div class="form-group"><label>Role</label>
+                            <select id="editUserRole">
+                                <option value="Citizen">Citizen</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Medical Team">Medical Team</option>
+                                <option value="Operator">Operator</option>
+                                <option value="Guest">Guest</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-header"><h3>Notifications</h3><button type="button" class="icon-btn close-notif" id="closeNotif"><i class="fa-solid fa-times"></i></button></div>
+        <ul class="notif-list"><li><span class="notif-dot"></span><p>New user registered.</p><time>2h ago</time></li></ul>
+    </div>
+    <script>window.CRISIS_API_BASE = "../api";</script>
+    <script src="../JAVA SCRIPT FILE/api-config.js"></script>
+    <script src="../JAVA SCRIPT FILE/auth-guard.js"></script>
+    <script src="admin.js?v=report-view-fixed-20260513b"></script>
+    <script src="admin-api.js?v=report-view-fixed-20260513b"></script>
+</body>
+</html>

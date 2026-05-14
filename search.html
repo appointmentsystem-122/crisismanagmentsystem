@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search | Crisis Management System</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container top-nav">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fa-solid fa-building-shield"></i>
+                </a>
+                <h1 data-i18n="welcome">Welcome, your safety is our priority.</h1>
+            </div>
+            <form action="search.html" method="get" class="search" role="search">
+                <input type="text" name="q" data-i18n="searchPlaceholder" placeholder="Search emergency, hospitals, shelters, news..." id="searchInput" autocomplete="off">
+                <button type="submit"><span data-i18n="searchBtn">Search</span> <i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+            <div class="login-signup">
+                <a href="login-signup-page.html">
+                    <button><span data-i18n="loginBtn">Login / sign up</span> <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+                </a>
+            </div>
+        </div>
+        <nav>
+            <div class="links container">
+                <ul>
+                    <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                    <li><a href="resources.html" data-i18n="navResources">Resources</a></li>
+                    <li><a href="news.html" data-i18n="navNews">News</a></li>
+                    <li><a href="contact-us.html" data-i18n="navContact">Contact</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="select-language">
+                        <select id="langSelect">
+                            <option value="en">English</option>
+                            <option value="ar">Arabic</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="search-results-sec">
+        <div class="container">
+            <div class="search-results-header">
+                <h1 class="search-title">Search Results</h1>
+                <p class="search-query-display" id="queryDisplay"></p>
+                <p class="search-results-count" id="resultsCount"></p>
+            </div>
+            <div class="search-loading" id="searchLoading">
+                <div class="search-skeleton-card"></div>
+                <div class="search-skeleton-card"></div>
+                <div class="search-skeleton-card"></div>
+                <div class="search-skeleton-card"></div>
+                <div class="search-skeleton-card"></div>
+                <div class="search-skeleton-card"></div>
+            </div>
+            <div class="search-results-grid" id="searchResults" style="display:none;"></div>
+            <div class="search-no-results" id="noResults" style="display:none;">
+                <div class="search-empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h3>No results found</h3>
+                <p>Try different keywords or explore our main sections below.</p>
+                <div class="search-popular-label">Popular searches</div>
+                <div class="search-suggestions">
+                    <a href="search.html?q=emergency"><i class="fa-solid fa-phone"></i> Emergency</a>
+                    <a href="search.html?q=hospital"><i class="fa-solid fa-hospital"></i> Hospitals</a>
+                    <a href="search.html?q=shelter"><i class="fa-solid fa-house"></i> Shelters</a>
+                    <a href="search.html?q=news"><i class="fa-solid fa-newspaper"></i> News</a>
+                    <a href="search.html?q=evacuation"><i class="fa-solid fa-route"></i> Evacuation</a>
+                    <a href="search.html?q=contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+                </div>
+                <div class="search-tips">
+                    <span><i class="fa-solid fa-lightbulb"></i> Use fewer words for broader results</span>
+                    <span><i class="fa-solid fa-spell-check"></i> Check your spelling</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="emergency-fab">
+        <div class="fab-options">
+            <div class="fab-menu-header">
+                <span class="fab-menu-title" data-i18n="quickContact">Quick Contact</span>
+            </div>
+            <div class="fab-links">
+                <a href="emergencynumber.html" data-i18n="emergencyNumber"><i class="fa-solid fa-shield-halved"></i> Emergency Numbers</a>
+                <a href="evacuation-side.html" data-i18n="evacuationPlans"><i class="fa-solid fa-route"></i> Evacuation Plans</a>
+                <a href="shelters.html" data-i18n="shelters"><i class="fa-solid fa-house"></i> Shelters</a>
+                <a href="hospital.html" data-i18n="hospitals"><i class="fa-solid fa-hospital"></i> Hospitals</a>
+                <a href="Breakingnews.html" data-i18n="breakingNews"><i class="fa-solid fa-newspaper"></i> Breaking News</a>
+                <a href="socialmedia.html" data-i18n="socialMedia"><i class="fa-solid fa-share-nodes"></i> Social Media</a>
+            </div>
+            <div class="fab-settings">
+                <button type="button" class="theme-toggle fab-theme" id="fabThemeToggle" aria-label="Theme">
+                    <i class="fa-solid fa-moon"></i> <span data-i18n="themeLabel">Theme</span>
+                </button>
+                <div class="fab-lang-wrap">
+                    <select class="lang-select fab-lang" id="fabLangSelect">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <button class="fab-btn" aria-label="Quick menu">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </button>
+    </div>
+
+    <div class="mobile-nav">
+        <a href="index.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="resources.html"><i class="fa-solid fa-box"></i><span>Resources</span></a>
+        <a href="news.html"><i class="fa-solid fa-newspaper"></i><span>News</span></a>
+        <a href="contact-us.html"><i class="fa-solid fa-envelope"></i><span>Contact</span></a>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>CrisisControl</h3>
+                <p>Smart Disaster & Emergency Management System.</p>
+            </div>
+            <div class="footer-bottom" style="margin-top:20px;">
+                <p>© 2026 CrisisControl. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="JAVA SCRIPT FILE/search.js"></script>
+    <script src="JAVA SCRIPT FILE/phone.js"></script>
+    <script src="JAVA SCRIPT FILE/i18n.js"></script>
+    <script src="JAVA SCRIPT FILE/theme.js"></script>
+    <script>
+    (function() {
+        var searchIndex = [
+            { title: "Emergency Numbers", url: "emergencynumber.html", keywords: "emergency, police, ambulance, fire, 100, 101, 102", category: "Emergency", icon: "fa-phone", desc: "Critical emergency contact numbers" },
+            { title: "Evacuation Plans", url: "evacuation-side.html", keywords: "evacuation, disaster, safety, route", category: "Safety", icon: "fa-route", desc: "Disaster evacuation routes and plans" },
+            { title: "Shelters", url: "shelters.html", keywords: "shelter, refuge, emergency shelter", category: "Safety", icon: "fa-house", desc: "Emergency shelter locations" },
+            { title: "Hospitals", url: "hospital.html", keywords: "hospital, medical, health, ambulance", category: "Emergency", icon: "fa-hospital", desc: "Hospital and medical facilities" },
+            { title: "Breaking News", url: "Breakingnews.html", keywords: "news, breaking, alert, update", category: "News", icon: "fa-bolt", desc: "Latest breaking news alerts" },
+            { title: "News & Updates", url: "news.html", keywords: "news, updates, weather, flood", category: "News", icon: "fa-newspaper", desc: "Latest news and updates" },
+            { title: "Resources", url: "resources.html", keywords: "resources, guides, help", category: "Info", icon: "fa-book", desc: "Guides and resources" },
+            { title: "Contact Us", url: "contact-us.html", keywords: "contact, support, help", category: "Info", icon: "fa-envelope", desc: "Get in touch with support" },
+            { title: "Social Media", url: "socialmedia.html", keywords: "social, twitter, facebook", category: "Info", icon: "fa-share-nodes", desc: "Follow us on social media" },
+            { title: "Home", url: "index.html", keywords: "home, dashboard, map", category: "General", icon: "fa-home", desc: "Crisis management dashboard" }
+        ];
+
+        function getQuery() {
+            var params = new URLSearchParams(window.location.search);
+            return (params.get("q") || "").toLowerCase().trim();
+        }
+
+        function getRawQuery() {
+            var params = new URLSearchParams(window.location.search);
+            return params.get("q") || "";
+        }
+
+        function highlight(text, q) {
+            if (!q || !text) return text;
+            var re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+            return String(text).replace(re, "<mark>$1</mark>");
+        }
+
+        function groupByCategory(matches) {
+            var g = {};
+            matches.forEach(function(m) {
+                var c = m.category || "Other";
+                if (!g[c]) g[c] = [];
+                g[c].push(m);
+            });
+            var order = ["Emergency", "Safety", "News", "Info", "General", "Other"];
+            return order.filter(function(c) { return g[c]; }).map(function(c) { return { cat: c, items: g[c] }; });
+        }
+
+        function render() {
+            var q = getQuery();
+            var rawQ = getRawQuery();
+            var display = document.getElementById("queryDisplay");
+            var countEl = document.getElementById("resultsCount");
+            var grid = document.getElementById("searchResults");
+            var noResults = document.getElementById("noResults");
+            var loading = document.getElementById("searchLoading");
+
+            display.textContent = rawQ ? 'Results for "' + rawQ + '"' : "Enter a search term above.";
+            loading.style.display = "block";
+            grid.style.display = "none";
+            noResults.style.display = "none";
+
+            var matches = !q ? searchIndex : searchIndex.filter(function(item) {
+                var text = (item.title + " " + item.keywords).toLowerCase();
+                return text.indexOf(q) !== -1;
+            });
+
+            setTimeout(function() {
+                loading.style.display = "none";
+                if (matches.length === 0) {
+                    noResults.style.display = "block";
+                    countEl.textContent = "";
+                    return;
+                }
+
+                countEl.textContent = matches.length + " result" + (matches.length !== 1 ? "s" : "") + " found";
+                grid.style.display = "grid";
+                grid.innerHTML = "";
+
+                var groups = groupByCategory(matches);
+                groups.forEach(function(grp) {
+                    var section = document.createElement("div");
+                    section.className = "search-results-group";
+                    section.innerHTML = '<h3 class="search-group-title">' + grp.cat + '</h3>';
+                    var row = document.createElement("div");
+                    row.className = "search-results-row";
+                    grp.items.forEach(function(item) {
+                        var a = document.createElement("a");
+                        a.href = item.url;
+                        a.className = "search-result-card-pro";
+                        a.innerHTML = '<span class="search-card-icon"><i class="fa-solid ' + (item.icon || "fa-arrow-right") + '"></i></span>' +
+                            '<span class="search-card-body">' +
+                            '<span class="search-card-title">' + highlight(item.title, q || rawQ) + '</span>' +
+                            '<span class="search-card-desc">' + (item.desc || "") + '</span>' +
+                            '</span>' +
+                            '<span class="search-card-arrow"><i class="fa-solid fa-chevron-right"></i></span>';
+                        row.appendChild(a);
+                    });
+                    section.appendChild(row);
+                    grid.appendChild(section);
+                });
+            }, 400);
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", render);
+        } else {
+            render();
+        }
+
+        var input = document.getElementById("searchInput");
+        if (input) {
+            var params = new URLSearchParams(window.location.search);
+            input.value = params.get("q") || "";
+        }
+    })();
+    </script>
+</body>
+</html>

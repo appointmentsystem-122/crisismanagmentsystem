@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News | Read More</title>
+     <!-- mobile css -->
+    <link rel="stylesheet" href="CSS/mobile.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <!-- map -->
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <!-- marker cluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+
+
+ 
+   
+
+</head>
+
+<body>
+    <header>
+        <div class="container top-nav">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fa-solid fa-building-shield"></i>
+                </a>
+                <h1 data-i18n="welcome">Welcome, your safety is our priority.</h1>
+            </div>
+            <form action="search.html" method="get" class="search" role="search">
+                <input type="text" name="q" data-i18n="searchPlaceholder" placeholder="Search emergency, hospitals, shelters, news..." autocomplete="off">
+                <button type="submit"><span data-i18n="searchBtn">Search</span> <i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+
+            <div class="login-signup">
+                <div class="login">
+                    <a href="login-signup-page.html">
+                        <button><span data-i18n="loginBtn">Login / sign up</span> <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="links container">
+                <ul>
+                    <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                    <li><a href="resources.html" data-i18n="navResources">Resources</a></li>
+                    <li class="active"><a href="news.html" data-i18n="navNews">News</a></li>
+                    <li><a href="contact-us.html" data-i18n="navContact">Contact</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="select-language">
+                        <select id="langSelect">
+                            <option value="en">English</option>
+                            <option value="ar">Arabic</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class=" news-content">
+        <div class="container">
+            <div class="news-read">
+                <h2 id="1">Severe Weather Alert Issued for Downtown Area</h2>
+                <p>Residents in the downtown area are advised to take precautions as a severe weather alert has been issued for the next 24 hours. The alert includes heavy rainfall, strong winds, and potential flooding. Authorities recommend staying indoors, securing outdoor objects, and avoiding unnecessary travel during this period.</p>
+                <p>Emergency services are on high alert and are prepared to respond to any incidents that
+                may arise due to the severe weather conditions. Residents are encouraged to stay informed through local news channels and official social media accounts for updates and safety instructions.</p>
+                <p>In case of emergencies, residents should contact local authorities or emergency services immediately. It is also advisable to have an emergency kit ready, including essential supplies such as water, non-perishable food, medications, and important documents.</p>
+                <p>Stay safe and take necessary precautions during this severe weather event.</p>
+            </div>
+
+            <div class="news-read">
+                <h2 id="2">City Implements New Flood Warning System</h2>
+                <p>The city has launched an advanced flood warning system to enhance public safety during heavy rains. The new system utilizes real-time data from weather stations, river gauges, and rainfall sensors to provide accurate and timely flood warnings to residents.</p>
+                <p>Residents can receive flood alerts through various channels, including mobile notifications, local news broadcasts, and social media updates. The system is designed to help residents prepare for potential flooding by providing information on expected flood levels, affected areas, and recommended safety measures.</p>
+                <p>City officials encourage residents to sign up for the flood warning system and stay informed about weather conditions, especially during the rainy season. In case of a flood warning, residents should follow safety guidelines, such as avoiding low-lying areas, not attempting to drive through flooded roads, and seeking higher ground if necessary.</p>
+                <p>The implementation of this new flood warning system is part of the city's ongoing efforts to improve disaster preparedness and response capabilities.</p>
+            </div>
+
+            <div class="news-read">
+                <h2 id="3">Community Evacuation Drill Scheduled for Next Week</h2>
+                <p>A community-wide evacuation drill is scheduled for next week to prepare residents for potential emergencies. The drill will simulate a variety of emergency scenarios, including natural disasters, fires, and hazardous material incidents, to test the effectiveness of evacuation plans and procedures.</p>
+                <p>Residents are encouraged to participate in the drill to familiarize themselves with evacuation routes, emergency shelters, and safety protocols. The drill will also provide an opportunity for residents to practice their emergency preparedness skills and identify any areas for improvement in the community's response capabilities.</p>
+                <p>Local authorities will be coordinating the drill with emergency services, schools, and community organizations to ensure a comprehensive and effective exercise. Residents can expect to receive notifications about the drill schedule and details through local news channels and official social media accounts.</p>
+                <p>Participation in the evacuation drill is crucial for enhancing community resilience and ensuring that residents are prepared to respond effectively in the event of an actual emergency.</p>
+            </div>
+
+            <div class="news-read">
+                <h2 id="4">Emergency Services Respond to Major Traffic Accident</h2>
+                <p>Emergency services are currently responding to a major traffic accident on the highway, causing significant delays. The accident involves multiple vehicles and has resulted in several injuries. Authorities are urging motorists to avoid the area and seek alternative routes until the situation is resolved.</p>
+                <p>Emergency responders, including police, fire, and medical personnel, are on the scene providing assistance to those involved in the accident. The cause of the accident is still under investigation, but initial reports suggest that adverse weather conditions may have contributed to the incident.</p>
+                <p>Motorists are advised to exercise caution when driving in inclement weather and to follow traffic safety guidelines to prevent accidents. It is also important for drivers to stay informed about road conditions and traffic updates through local news channels and official social media accounts.</p>
+                <p>The authorities will provide updates on the situation as it develops, and residents are encouraged to stay safe and avoid the area until it is cleared.</p>
+            </div>
+
+            <div class="news-read">
+                <h2 id="5">New Emergency Shelter Opens Downtown</h2>
+                <p>A new emergency shelter has opened downtown to provide refuge for those affected by recent natural disasters. The shelter is equipped with essential supplies, including food, water, bedding, and medical assistance, to support individuals and families in need during times of crisis.</p>
+                <p>The shelter is staffed by trained volunteers and emergency personnel who are available to assist residents with their needs and provide information on available resources. The facility is designed to accommodate a large number of people and is accessible to individuals with disabilities.</p>
+                <p>Residents who require shelter or assistance during emergencies are encouraged to visit the new emergency shelter downtown. It is important for residents to stay informed about the shelter's location, hours of operation, and available services through local news channels and official social media accounts.</p>
+                <p>The opening of this new emergency shelter is part of the city's ongoing efforts to enhance disaster response capabilities and provide support to residents during times of crisis.</p>
+            </div>
+
+            <div class="news-read">
+                <h2 id="6">Power Outage Affects Thousands in the City</h2>
+                <p>A widespread power outage has affected thousands of residents in the city, leaving many without electricity for several hours. The outage was caused by a severe storm that damaged power lines and infrastructure across the area.</p>
+                <p>Utility crews are working diligently to restore power to affected areas, but residents are advised to be patient as repairs may take some time. In the meantime, residents should take necessary precautions to stay safe during the outage, such as using flashlights instead of candles, keeping refrigerators and freezers closed, and avoiding the use of generators indoors.</p>
+                <p>Local authorities are also providing updates on the situation through local news channels and official social media accounts, and residents are encouraged to stay informed about restoration efforts and safety guidelines during this time.</p>
+                <p>The city is committed to restoring power as quickly as possible and ensuring the safety and well-being of its residents during this challenging situation.</p>
+            </div>
+
+            <div class="news-read">
+                <h2 id="7">City Council Approves New Disaster Preparedness Plan</h2>
+                <p>The city council has approved a new disaster preparedness plan aimed at improving response times and resource allocation during emergencies. The plan includes updated protocols for emergency response, enhanced communication strategies, and increased collaboration with local organizations and agencies.</p>
+                <p>Key components of the new disaster preparedness plan include the establishment of a centralized emergency operations center, the development of community-based response teams, and the implementation of advanced technology for real-time monitoring and communication during emergencies.</p>
+                <p>City officials believe that this new plan will significantly enhance the city's ability to respond effectively to various types of emergencies, including natural disasters, public health crises, and other unforeseen events. Residents are encouraged to familiarize themselves with the new disaster preparedness plan and to stay informed about emergency response procedures through local news channels and official social media accounts.</p>
+                <p>The city council's approval of this new disaster preparedness plan demonstrates a strong commitment to ensuring the safety and resilience of the community in the face of potential emergencies.</p>
+            </div>
+
+            <div class="news-read">
+                <h2 id="8">Local Hospital Expands Emergency Services</h2>
+                <p>A local hospital has expanded its emergency services to better serve the community during times of crisis. The expansion includes the addition of new emergency rooms, increased staffing levels, and enhanced medical equipment to provide comprehensive care for patients in need.</p>
+                <p>The hospital's emergency department is now equipped to handle a wider range of medical emergencies, including trauma cases, infectious diseases, and other critical conditions. The expansion also includes the implementation of advanced telemedicine capabilities to provide remote consultations and support for patients in underserved areas.</p>
+                <p>Hospital administrators believe that this expansion will significantly improve the hospital's ability to respond to emergencies and provide high-quality care to patients during times of crisis. Residents are encouraged to familiarize themselves with the hospital's emergency services and to seek medical attention promptly if they experience any symptoms or conditions that require urgent care.</p>
+                <p>The local hospital's commitment to expanding its emergency services is a crucial step in enhancing the community's overall resilience and preparedness for potential emergencies.</p>
+            </div>
+
+            <div class="news-read">
+                <h2 id="9">Fire Department Conducts Safety Inspections in Residential Areas</h2>
+                <p>The fire department is conducting safety inspections in residential areas to ensure compliance with fire safety regulations. The inspections focus on identifying potential fire hazards, such as faulty wiring, blocked exits, and the presence of flammable materials, to help prevent fires and enhance the safety of residents.</p>
+                <p>Residents are encouraged to cooperate with fire department personnel during these inspections and to take any necessary corrective actions if hazards are identified. The fire department also provides educational materials and resources to help residents improve fire safety in their homes.</p>
+                <p>In addition to conducting inspections, the fire department is also offering free smoke detector installations for residents who may not have functioning smoke detectors in their homes. This initiative aims to increase awareness about the importance of smoke detectors and to reduce the risk of fire-related injuries and fatalities in the community.</p>
+                <p>The fire department's proactive approach to conducting safety inspections and providing resources is an essential part of the city's efforts to promote fire safety and protect residents from potential fire hazards.</p>
+            </div>
+
+            <div class="news-read">
+                <h2 id="10">City Launches Public Awareness Campaign on Disaster Preparedness</h2>
+                <p>The city has launched a public awareness campaign to educate residents on disaster preparedness and safety measures. The campaign includes a series of informational materials, workshops, and community events designed to help residents understand the importance of being prepared for emergencies and to provide practical tips for enhancing their preparedness.</p>
+                <p>Key topics covered in the campaign include creating emergency kits, developing family communication plans, understanding evacuation routes, and staying informed about local hazards. The campaign also emphasizes the importance of community involvement and encourages residents to participate in local emergency preparedness initiatives.</p>
+                <p>Residents can access campaign materials through local government websites, social media channels, and community centers. The city also plans to host a series of workshops and events in the coming months to further engage residents and provide hands-on training on disaster preparedness.</p>
+                <p>The launch of this public awareness campaign is a critical step in fostering a culture of preparedness within the community and ensuring that residents are equipped with the knowledge and resources they need to stay safe during emergencies.</p>
+            </div>
+        </div>
+    </div>
+
+<div class="emergency-fab">
+    <div class="fab-options">
+        <div class="fab-menu-header">
+            <span class="fab-menu-title" data-i18n="quickContact">Quick Contact</span>
+        </div>
+        <div class="fab-links">
+            <a href="emergencynumber.html" data-i18n="emergencyNumber"><i class="fa-solid fa-shield-halved"></i> Emergency Numbers</a>
+            <a href="evacuation-side.html" data-i18n="evacuationPlans"><i class="fa-solid fa-route"></i> Evacuation Plans</a>
+            <a href="shelters.html" data-i18n="shelters"><i class="fa-solid fa-house"></i> Shelters</a>
+            <a href="hospital.html" data-i18n="hospitals"><i class="fa-solid fa-hospital"></i> Hospitals</a>
+            <a href="Breakingnews.html" data-i18n="breakingNews"><i class="fa-solid fa-newspaper"></i> Breaking News</a>
+            <a href="socialmedia.html" data-i18n="socialMedia"><i class="fa-solid fa-share-nodes"></i> Social Media</a>
+        </div>
+        <div class="fab-settings">
+            <button type="button" class="theme-toggle fab-theme" id="fabThemeToggle" aria-label="Theme">
+                <i class="fa-solid fa-moon"></i> <span data-i18n="themeLabel">Theme</span>
+            </button>
+            <div class="fab-lang-wrap">
+                <select class="lang-select fab-lang" id="fabLangSelect">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <button class="fab-btn" aria-label="Quick menu">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </button>
+</div>
+
+<!-- mobile nav -->
+<div class="mobile-nav">
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+<span>Home</span>
+</a>
+
+<a href="resources.html">
+<i class="fa-solid fa-box"></i>
+<span>Resources</span>
+</a>
+
+<a href="news.html">
+<i class="fa-solid fa-newspaper"></i>
+<span>News</span>
+</a>
+
+<a href="contact-us.html">
+<i class="fa-solid fa-phone"></i>
+<span>Contact</span>
+</a>
+
+</div>
+
+    <footer class="footer">
+    <div class="container footer-container">
+
+        <!-- About -->
+        <div class="footer-col">
+            <h3>CrisisControl</h3>
+            <p>
+                Smart Disaster & Emergency Management System designed to
+                protect cities, monitor risks, and respond to emergencies
+                in real-time.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Emergency Map</a></li>
+                <li><a href="#">Report Incident</a></li>
+                <li><a href="#">Shelters</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Emergency Contacts -->
+        <div class="footer-col">
+            <h4>Emergency Contacts</h4>
+            <ul>
+                <li><i class="fa-solid fa-phone"></i> Police: 100</li>
+                <li><i class="fa-solid fa-fire"></i> Fire Dept: 102</li>
+                <li><i class="fa-solid fa-truck-medical"></i> Ambulance: 101</li>
+                <li><i class="fa-solid fa-envelope"></i> support@crisiscontrol.com</li>
+            </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-col">
+            <h4>Stay Updated</h4>
+            <p>Subscribe to receive emergency alerts and updates.</p>
+            <form class="newsletter">
+                <input type="email" placeholder="Enter your email">
+                <button type="submit">Subscribe</button>
+            </form>
+
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        <p>© 2026 CrisisControl. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+    <!-- Leaflet JS (أولاً) -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Marker Cluster (بعد Leaflet) -->
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+    <script src="JAVA SCRIPT FILE/swiper.js"></script>
+    <script src="JAVA SCRIPT FILE/main.js"></script>
+    <script src="JAVA SCRIPT FILE/phone.js"></script>
+    <script src="JAVA SCRIPT FILE/search.js"></script>
+    <script src="JAVA SCRIPT FILE/i18n.js"></script>
+    <script src="JAVA SCRIPT FILE/theme.js"></script>
+
+
+</body>
+</html>

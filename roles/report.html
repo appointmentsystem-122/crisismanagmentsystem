@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Disaster</title>
+
+    <link rel="stylesheet" href="user.css?v=20260513-user-polish">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="user-body">
+
+    <!-- Sidebar -->
+    <aside class="user-sidebar" id="userSidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="sidebar-logo">
+                <i class="fa-solid fa-building-shield"></i>
+                <span>CrisisControl</span>
+            </a>
+
+            <button type="button" class="sidebar-toggle" id="sidebarClose">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="user.html">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="report.html" class="active">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Report Disaster</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="shelters.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>View Shelters</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="alerts.html">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Alerts</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="emergency-guide.html">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>Emergency Guide</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="profile.html">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                       <li>
+                    <a href="setting.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>setting</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-user-mini">
+                <div class="avatar">U</div>
+                <div class="meta">
+                    <span class="name">User</span>
+                    <span class="role">Normal User</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div class="user-overlay" id="userOverlay"></div>
+
+    <!-- Main -->
+    <main class="user-main">
+
+        <!-- Header -->
+        <header class="user-header">
+
+            <button type="button" class="menu-btn" id="sidebarOpen">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="header-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" placeholder="Search disasters, shelters..." id="globalSearch">
+            </div>
+
+            <div class="header-actions">
+
+                <button type="button" class="icon-btn" id="notifBtn">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge" id="notifCount">0</span>
+                </button>
+
+                <div class="user-dropdown" id="userDropdown">
+                    <button type="button" class="user-btn" id="userDropdownBtn">
+                        <div class="avatar">U</div>
+                        <span>User</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                        <a href="setting.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <hr>
+                        <a href="../login-signup-page.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+              
+
+
+<div class="form-container">
+
+    <h2><i class="fa-solid fa-triangle-exclamation"></i> Report Disaster</h2>
+
+    <form id="reportForm">
+
+        <!-- Type -->
+        <div class="form-group">
+            <label>Disaster Type</label>
+            <select id="type" required>
+                <option value="">Select type</option>
+                <option value="Fire">🔥 Fire</option>
+                <option value="Flood">🌊 Flood</option>
+                <option value="Earthquake">🌍 Earthquake</option>
+                <option value="Accident">🚗 Accident</option>
+            </select>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="location" placeholder="Enter location..." required>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+            <label>Description</label>
+            <textarea id="description" rows="4" placeholder="Describe what happened..."></textarea>
+        </div>
+
+        <!-- Severity -->
+        <div class="form-group">
+            <label>Severity</label>
+            <select id="severity">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary">
+            Submit Report
+        </button>
+
+    </form>
+
+</div> 
+
+    </main>
+
+    <!-- Notifications -->
+ <div class="user-toast-container"></div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-header">
+            <h3>Notifications</h3>
+            <button type="button" class="icon-btn close-notif" id="closeNotif"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <ul class="notif-list">
+            <li><span class="notif-dot"></span><p>Welcome as a user to the Emergency Management page.</p><time>5m ago</time></li>
+            <li><span class="notif-dot"></span><p></p><time>Thank you for logging in</time></li>
+            <li><span class="notif-dot"></span><p>Your shelter file has been attached.</p><time>2h ago</time></li>
+        </ul>
+    </div>
+    
+
+
+   <script>window.CRISIS_API_BASE = "../api";</script>
+   <script src="../JAVA SCRIPT FILE/api-config.js"></script>
+   <script src="../JAVA SCRIPT FILE/auth-guard.js"></script>
+   <script src="user.js?v=20260513-dropdown-fix"></script>
+ 
+<script src="reports.js"></script></html>

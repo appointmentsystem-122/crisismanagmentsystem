@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>emergency guide</title>
+
+    <link rel="stylesheet" href="user.css?v=20260513-user-polish">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="user-body">
+
+    <!-- Sidebar -->
+    <aside class="user-sidebar" id="userSidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="sidebar-logo">
+                <i class="fa-solid fa-building-shield"></i>
+                <span>CrisisControl</span>
+            </a>
+
+            <button type="button" class="sidebar-toggle" id="sidebarClose">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="user.html">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="report.html">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Report Disaster</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="shelters.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>View Shelters</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="alerts.html">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Alerts</span>
+                    </a>
+                </li>
+                    <li>
+                    <a href="emergency-guide.html"  class="active">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>Emergency Guide</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>setting</span>
+                    </a>
+                </li>
+                       <li>
+                    <a href="setting.html">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-user-mini">
+                <div class="avatar">U</div>
+                <div class="meta">
+                    <span class="name">User</span>
+                    <span class="role">Normal User</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div class="user-overlay" id="userOverlay"></div>
+
+    <!-- Main -->
+    <main class="user-main">
+
+        <!-- Header -->
+        <header class="user-header">
+
+            <button type="button" class="menu-btn" id="sidebarOpen">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="header-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" placeholder="Search disasters, shelters..." id="globalSearch">
+            </div>
+
+            <div class="header-actions">
+
+                <button type="button" class="icon-btn" id="notifBtn">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge" id="notifCount">0</span>
+                </button>
+
+                <div class="user-dropdown" id="userDropdown">
+                    <button type="button" class="user-btn" id="userDropdownBtn">
+                        <div class="avatar">U</div>
+                        <span>User</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                        <a href="setting.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <hr>
+                        <a href="../login-signup-page.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+              
+<section class="quick-actions">
+
+    <h2>What To Do Right Now ?</h2>
+
+    <div class="actions-grid">
+
+        <div class="action-box" onclick="showDetails('fire')">
+            <i class="fa-solid fa-phone"></i>
+            <h3>Call Emergency</h3>
+            <p>Contact emergency services immediately.</p>
+        </div>
+
+        <div class="action-box" onclick="showDetails('flood')">
+            <i class="fa-solid fa-location-dot"></i>
+            <h3>Find Shelter</h3>
+            <p>Locate the nearest safe shelter.</p>
+        </div>
+
+        <div class="action-box" onclick="showDetails('alerts')">
+            <i class="fa-solid fa-bell"></i>
+            <h3>Check Alerts</h3>
+            <p>Stay updated with latest warnings.</p>
+        </div>
+
+        <div class="action-box" onclick="showDetails('help')">
+            <i class="fa-solid fa-user-group"></i>
+            <h3>Help Others</h3>
+            <p>Assist people around you if safe.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 🔽 بوكس التفاصيل -->
+<div id="guideDetails" class="guide-details">
+
+    <h2 id="detailsTitle"></h2>
+    <ul id="detailsSteps"></ul>
+
+</div>
+
+</main>
+
+
+   <div class="user-toast-container"></div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-header">
+            <h3>Notifications</h3>
+            <button type="button" class="icon-btn close-notif" id="closeNotif"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <ul class="notif-list">
+            <li><span class="notif-dot"></span><p>Welcome as a user to the Emergency Management page.</p><time>5m ago</time></li>
+            <li><span class="notif-dot"></span><p></p><time>Thank you for logging in</time></li>
+            <li><span class="notif-dot"></span><p>Your shelter file has been attached.</p><time>2h ago</time></li>
+        </ul>
+    </div>
+
+    
+<script>
+function showDetails(type) {
+
+    const title = document.getElementById("detailsTitle");
+    const steps = document.getElementById("detailsSteps");
+    const box = document.getElementById("guideDetails");
+
+    let data = {
+
+        fire: {
+            title: "Call Emergency",
+            steps: [
+                "Dial emergency number immediately",
+                "Explain your situation clearly",
+                "Stay on the line",
+                "Follow instructions"
+            ],
+            color: "red"
+        },
+
+        flood: {
+            title: "Find Shelter",
+            steps: [
+                "Go to nearest safe shelter",
+                "Avoid flooded areas",
+                "Stay on higher ground",
+                "Follow evacuation routes"
+            ],
+            color: "blue"
+        },
+
+        alerts: {
+            title: "Check Alerts",
+            steps: [
+                "Open alerts page",
+                "Read latest warnings",
+                "Follow official instructions",
+                "Stay updated regularly"
+            ],
+            color: "orange"
+        },
+
+        help: {
+            title: "Help Others",
+            steps: [
+                "Check if others need help",
+                "Assist safely",
+                "Call emergency if needed",
+                "Stay calm and supportive"
+            ],
+            color: "green"
+        }
+
+    };
+
+    // تغيير العنوان
+    title.innerText = data[type].title;
+
+    // تعبئة الخطوات
+    steps.innerHTML = "";
+    data[type].steps.forEach(step => {
+        steps.innerHTML += `<li>${step}</li>`;
+    });
+
+    // تغيير اللون
+    box.style.borderLeft = "6px solid " + data[type].color;
+
+    // إظهار البوكس
+    box.style.display = "block";
+
+    // سكرول ناعم
+    box.scrollIntoView({ behavior: "smooth" });
+}
+</script>
+<script>window.CRISIS_API_BASE = "../api";</script>
+<script src="../JAVA SCRIPT FILE/api-config.js"></script>
+<script src="../JAVA SCRIPT FILE/auth-guard.js"></script>
+<script src="user.js?v=20260513-dropdown-fix"></script>
+
+
+</body>
+    
+</html>

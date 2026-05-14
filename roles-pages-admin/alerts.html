@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts | Admin - CrisisControl</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="admin.css?v=report-view-20260513">
+</head>
+<body class="admin-body">
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="sidebar-logo"><i class="fa-solid fa-building-shield"></i><span>CrisisControl</span></a>
+            <button type="button" class="sidebar-toggle" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-angles-left"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="admin.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+                <li><a href="reports.html"><i class="fa-solid fa-file-lines"></i><span>Reports</span></a></li>
+                <li><a href="incidents.html"><i class="fa-solid fa-triangle-exclamation"></i><span>Incidents</span></a></li>
+                <li><a href="hospitals.html"><i class="fa-solid fa-hospital"></i><span>Hospitals</span></a></li>
+                <li><a href="shelters.html"><i class="fa-solid fa-house-circle-check"></i><span>Shelters</span></a></li>
+                <li><a href="users.html"><i class="fa-solid fa-users"></i><span>Users</span></a></li>
+                <li><a href="audit.html"><i class="fa-solid fa-list-check"></i><span>Audit Log</span></a></li>
+                <li><a href="alerts.html" class="active"><i class="fa-solid fa-bell"></i><span>Alerts</span></a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="admin-user-mini"><div class="avatar">A</div><div class="meta"><span class="name">Admin</span><span class="role">Super Admin</span></div></div>
+        </div>
+    </aside>
+    <div class="admin-overlay" id="adminOverlay" aria-hidden="true"></div>
+    <main class="admin-main">
+        <header class="admin-header">
+            <button type="button" class="menu-btn" id="sidebarOpen" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+            <div class="header-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search..." id="globalSearch"></div>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" title="Notifications" id="notifBtn"><i class="fa-solid fa-bell"></i><span class="badge" id="adminNotifCount">0</span></button>
+                <div class="user-dropdown" id="userDropdown">
+                    <button type="button" class="user-btn" id="userDropdownBtn"><div class="avatar">A</div><span>Admin</span><i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <hr>
+                        <a href="../login-signup-page.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="admin-content">
+            <div class="breadcrumb"><a href="admin.html">Dashboard</a><span>/</span><span class="current">Alerts</span></div>
+            <div class="page-title">
+                <h1>Crisis Alerts</h1>
+                <p>Broadcast and manage system-wide alerts</p>
+            </div>
+            <div class="page-toolbar">
+                <div class="actions">
+                    <button type="button" class="btn btn-primary" id="newAlertBtn"><i class="fa-solid fa-plus"></i> New Alert</button>
+                </div>
+            </div>
+            <section class="card">
+                <div class="card-body">
+                    <ul class="alert-list">
+                        <li class="alert-item">
+                            <span class="severity high"></span>
+                            <div class="body">
+                                <h4>Flood warning – North District</h4>
+                                <p>Heavy rain expected. Avoid low-lying areas. Stay updated.</p>
+                                <span class="meta">Started: 2025-03-12 08:00 · Ends: 2025-03-12 20:00</span>
+                            </div>
+                            <div class="actions"><a href="#" class="action-link">Edit</a><a href="#" class="action-link danger">End</a></div>
+                        </li>
+                        <li class="alert-item">
+                            <span class="severity medium"></span>
+                            <div class="body">
+                                <h4>Traffic disruption – Main Highway</h4>
+                                <p>Road works and possible delays on Route 60.</p>
+                                <span class="meta">Started: 2025-03-11 06:00</span>
+                            </div>
+                            <div class="actions"><a href="#" class="action-link">Edit</a><a href="#" class="action-link danger">End</a></div>
+                        </li>
+                        <li class="alert-item">
+                            <span class="severity low"></span>
+                            <div class="body">
+                                <h4>General safety reminder</h4>
+                                <p>Keep emergency numbers saved. Check evacuation plans.</p>
+                                <span class="meta">Active until further notice</span>
+                            </div>
+                            <div class="actions"><a href="#" class="action-link">Edit</a></div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+    <div class="admin-toast-container"></div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-header"><h3>Notifications</h3><button type="button" class="icon-btn close-notif" id="closeNotif"><i class="fa-solid fa-times"></i></button></div>
+        <ul class="notif-list"><li><span class="notif-dot"></span><p>Alert published.</p><time>1h ago</time></li></ul>
+    </div>
+    <div id="alertEditModal" class="admin-modal-overlay" aria-hidden="true">
+        <div class="admin-modal">
+            <div class="admin-modal-header">
+                <h3 id="alertModalTitle">New alert</h3>
+                <button type="button" class="admin-modal-close" data-modal-close aria-label="Close">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <form id="alertEditForm">
+                <div class="admin-modal-body">
+                    <div class="form-section">
+                        <input type="hidden" id="alertMode" value="new">
+                        <input type="hidden" id="alertIndex" value="-1">
+                        <div class="form-group">
+                            <label for="alertTitle">Title</label>
+                            <input type="text" id="alertTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="alertBody">Message</label>
+                            <textarea id="alertBody" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="alertSeverity">Severity</label>
+                            <select id="alertSeverity">
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="alertStart">Start time</label>
+                            <input type="text" id="alertStart" placeholder="2025-03-12 08:00">
+                        </div>
+                        <div class="form-group">
+                            <label for="alertEnd">End time (optional)</label>
+                            <input type="text" id="alertEnd" placeholder="2025-03-12 20:00">
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save alert</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>window.CRISIS_API_BASE = "../api";</script>
+    <script src="../JAVA SCRIPT FILE/api-config.js"></script>
+    <script src="../JAVA SCRIPT FILE/auth-guard.js"></script>
+    <script src="admin.js?v=report-view-fixed-20260513b"></script>
+    <script src="admin-api.js?v=report-view-fixed-20260513b"></script>
+</body>
+</html>

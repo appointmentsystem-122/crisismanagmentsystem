@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitals | Admin - CrisisControl</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="admin.css?v=report-view-20260513">
+</head>
+<body class="admin-body">
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="sidebar-logo"><i class="fa-solid fa-building-shield"></i><span>CrisisControl</span></a>
+            <button type="button" class="sidebar-toggle" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-angles-left"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="admin.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+                <li><a href="reports.html"><i class="fa-solid fa-file-lines"></i><span>Reports</span></a></li>
+                <li><a href="incidents.html"><i class="fa-solid fa-triangle-exclamation"></i><span>Incidents</span></a></li>
+                <li><a href="hospitals.html" class="active"><i class="fa-solid fa-hospital"></i><span>Hospitals</span></a></li>
+                <li><a href="shelters.html"><i class="fa-solid fa-house-circle-check"></i><span>Shelters</span></a></li>
+                <li><a href="users.html"><i class="fa-solid fa-users"></i><span>Users</span></a></li>
+                <li><a href="audit.html"><i class="fa-solid fa-list-check"></i><span>Audit Log</span></a></li>
+                <li><a href="alerts.html"><i class="fa-solid fa-bell"></i><span>Alerts</span></a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="admin-user-mini"><div class="avatar">A</div><div class="meta"><span class="name">Admin</span><span class="role">Super Admin</span></div></div>
+        </div>
+    </aside>
+    <div class="admin-overlay" id="adminOverlay" aria-hidden="true"></div>
+    <main class="admin-main">
+        <header class="admin-header">
+            <button type="button" class="menu-btn" id="sidebarOpen" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+            <div class="header-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search..." id="globalSearch"></div>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" title="Notifications" id="notifBtn"><i class="fa-solid fa-bell"></i><span class="badge" id="adminNotifCount">0</span></button>
+                <div class="user-dropdown" id="userDropdown">
+                    <button type="button" class="user-btn" id="userDropdownBtn"><div class="avatar">A</div><span>Admin</span><i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <hr>
+                        <a href="../login-signup-page.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="admin-content">
+            <div class="breadcrumb"><a href="admin.html">Dashboard</a><span>/</span><span class="current">Hospitals</span></div>
+            <div class="page-title">
+                <h1>Hospitals</h1>
+                <p>Manage hospitals and availability status</p>
+            </div>
+            <div class="page-toolbar">
+                <div class="filters">
+                    <select id="filterCity"><option value="">All cities</option><option>Nablus</option><option>Ramallah</option><option>Hebron</option><option>Jerusalem</option><option>Bethlehem</option></select>
+                    <select id="filterStatus"><option value="">All statuses</option><option value="available">Available</option><option value="busy">Busy</option></select>
+                    <input type="search" placeholder="Search by name..." id="searchHospitals">
+                </div>
+                <div class="actions">
+                    <button type="button" class="btn btn-primary" data-modal-open="addHospitalModal"><i class="fa-solid fa-plus"></i> Add Hospital</button>
+                    <button type="button" class="btn btn-secondary" data-export-table><i class="fa-solid fa-download"></i> Export</button>
+                </div>
+            </div>
+            <section class="card">
+                <div class="card-body">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>ID</th><th>Name</th><th>City</th><th>Phone</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr data-status="available" data-city="Nablus"><td>1</td><td>An-Najah National University Hospital</td><td>Nablus</td><td>+970 9 233 1471</td><td><span class="status-badge verified">Available</span></td><td><a href="#" class="action-link">Edit</a><a href="#" class="action-link">Update status</a></td></tr>
+                                <tr data-status="busy" data-city="Nablus"><td>2</td><td>Rafidia Hospital</td><td>Nablus</td><td>+970 9 239 0390</td><td><span class="status-badge pending">Busy</span></td><td><a href="#" class="action-link">Edit</a><a href="#" class="action-link">Update status</a></td></tr>
+                                <tr data-status="available" data-city="Ramallah"><td>3</td><td>Palestine Medical Complex</td><td>Ramallah</td><td>+970 2 298 2222</td><td><span class="status-badge verified">Available</span></td><td><a href="#" class="action-link">Edit</a><a href="#" class="action-link">Update status</a></td></tr>
+                                <tr data-status="available" data-city="Jerusalem"><td>4</td><td>Makassed Hospital</td><td>Jerusalem</td><td>+972 2 627 0222</td><td><span class="status-badge verified">Available</span></td><td><a href="#" class="action-link">Edit</a><a href="#" class="action-link">Update status</a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <div class="admin-toast-container"></div>
+    <div id="addHospitalModal" class="admin-modal-overlay" aria-hidden="true">
+        <div class="admin-modal">
+            <div class="admin-modal-header"><h3>Add Hospital</h3><button type="button" class="admin-modal-close" data-modal-close><i class="fa-solid fa-times"></i></button></div>
+            <form>
+                <div class="admin-modal-body">
+                    <div class="form-group"><label>Name</label><input type="text" name="name" required></div>
+                    <div class="form-group"><label>City</label><select name="city"><option>Nablus</option><option>Ramallah</option><option>Hebron</option><option>Jerusalem</option><option>Bethlehem</option></select></div>
+                    <div class="form-group"><label>Phone</label><input type="text" name="phone" placeholder="+970..."></div>
+                    <div class="form-group"><label>Status</label><select name="status"><option value="available">Available</option><option value="busy">Busy</option></select></div>
+                </div>
+                <div class="admin-modal-footer"><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><button type="submit" class="btn btn-primary">Add</button></div>
+            </form>
+        </div>
+    </div>
+    <!-- Hospital edit modal for Edit action -->
+    <div id="hospitalEditModal" class="admin-modal-overlay" aria-hidden="true">
+        <div class="admin-modal">
+            <div class="admin-modal-header"><h3>Edit hospital</h3><button type="button" class="admin-modal-close" data-modal-close><i class="fa-solid fa-times"></i></button></div>
+            <form>
+                <div class="admin-modal-body">
+                    <div class="form-section">
+                        <div class="form-group"><label>Name</label><input type="text" id="editHospitalName"></div>
+                        <div class="form-group"><label>City</label><input type="text" id="editHospitalCity"></div>
+                        <div class="form-group"><label>Phone</label><input type="text" id="editHospitalPhone"></div>
+                        <div class="form-group"><label>Status</label>
+                            <select id="editHospitalStatus">
+                                <option value="available">Available</option>
+                                <option value="busy">Busy</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-header"><h3>Notifications</h3><button type="button" class="icon-btn close-notif" id="closeNotif"><i class="fa-solid fa-times"></i></button></div>
+        <ul class="notif-list"><li><span class="notif-dot"></span><p>Hospital status updated.</p><time>1h ago</time></li></ul>
+    </div>
+    <script>window.CRISIS_API_BASE = "../api";</script>
+    <script src="../JAVA SCRIPT FILE/api-config.js"></script>
+    <script src="../JAVA SCRIPT FILE/auth-guard.js"></script>
+    <script src="admin.js?v=report-view-fixed-20260513b"></script>
+    <script src="admin-api.js?v=report-view-fixed-20260513b"></script>
+</body>
+</html>

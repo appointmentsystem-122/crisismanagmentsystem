@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+
+    <link rel="stylesheet" href="user.css?v=20260513-settings-dialogs">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="user-body">
+
+    <!-- Sidebar -->
+    <aside class="user-sidebar" id="userSidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="sidebar-logo">
+                <i class="fa-solid fa-building-shield"></i>
+                <span>CrisisControl</span>
+            </a>
+
+            <button type="button" class="sidebar-toggle" id="sidebarClose">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="user.html">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="report.html" >
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Report Disaster</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="shelters.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>View Shelters</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="alerts.html">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Alerts</span>
+                    </a>
+                </li>
+ <li>
+                    <a href="emergency-guide.html">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>Emergency Guide</span>
+                    </a>
+                </li>
+           
+                <li>
+                    <a href="profile.html" >
+                        <i class="fa-solid fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                       <li>
+                    <a href="setting.html" class="active">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-user-mini">
+                <div class="avatar">U</div>
+                <div class="meta">
+                    <span class="name">User</span>
+                    <span class="role">Normal User</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div class="user-overlay" id="userOverlay"></div>
+
+    <!-- Main -->
+    <main class="user-main">
+
+        <!-- Header -->
+        <header class="user-header">
+
+            <button type="button" class="menu-btn" id="sidebarOpen">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="header-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" placeholder="Search disasters, shelters..." id="globalSearch">
+            </div>
+
+            <div class="header-actions">
+
+                <button type="button" class="icon-btn" id="notifBtn">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge" id="notifCount">0</span>
+                </button>
+
+                <div class="user-dropdown" id="userDropdown">
+                    <button type="button" class="user-btn" id="userDropdownBtn">
+                        <div class="avatar">U</div>
+                        <span>User</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                        <a href="setting.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <hr>
+                        <a href="../login-signup-page.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            
+        </header>
+<div class="user-content">
+
+    <div class="page-title">
+        <h1>Settings</h1>
+        <p>Customize your experience</p>
+    </div>
+
+    <section class="card">
+        <div class="card-body">
+
+            <form id="userSettingsForm">
+
+                <!-- Preferences -->
+                <div class="form-section">
+                    <h3>Preferences</h3>
+
+                    <div class="form-group">
+                        <label>Language</label>
+                        <select id="userLang">
+                            <option value="en">English</option>
+                            <option value="ar">Arabic</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Theme</label>
+                        <select id="userTheme">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="form-section">
+                    <h3>Notifications</h3>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="notifAlerts"> Alerts
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="notifEmail"> Email Notifications
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="form-section">
+                    <h3>Location</h3>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="useLocation"> Use my location for nearby shelters
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="page-toolbar">
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+    </section>
+
+</div>
+    </main>
+
+
+    <!-- Notifications -->
+   <div class="user-toast-container"></div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-header">
+            <h3>Notifications</h3>
+            <button type="button" class="icon-btn close-notif" id="closeNotif"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <ul class="notif-list">
+            <li><span class="notif-dot"></span><p>Welcome as a user to the Emergency Management page.</p><time>5m ago</time></li>
+            <li><span class="notif-dot"></span><p></p><time>Thank you for logging in</time></li>
+            <li><span class="notif-dot"></span><p>Your shelter file has been attached.</p><time>2h ago</time></li>
+        </ul>
+    </div>
+
+<script>window.CRISIS_API_BASE = "../api";</script>
+<script src="../JAVA SCRIPT FILE/api-config.js"></script>
+<script src="../JAVA SCRIPT FILE/auth-guard.js"></script>
+<script src="user.js?v=20260513-settings-dialogs"></script>
+<script>
+if (window.CrisisAuthGuard) {
+  window.CrisisAuthGuard.requireSession({ allowRoles: ["citizen"] });
+  window.CrisisAuthGuard.bindLogout({ logoutSelector: "#userDropdownMenu a", logoutRedirect: "../login-signup-page.html" });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("userSettingsForm");
+  if (!form) return;
+  const langEl = document.getElementById("userLang");
+  const themeEl = document.getElementById("userTheme");
+  const notifAlerts = document.getElementById("notifAlerts");
+  const notifEmail = document.getElementById("notifEmail");
+  const useLocation = document.getElementById("useLocation");
+
+  function loadPrefs() {
+    try {
+      const lang = localStorage.getItem("lang") || "en";
+      const theme = localStorage.getItem("theme") || "light";
+      const alerts = localStorage.getItem("user_pref_notif_alerts");
+      const email = localStorage.getItem("user_pref_notif_email");
+      const loc = localStorage.getItem("user_pref_use_location");
+      if (langEl) langEl.value = (lang === "ar" ? "ar" : "en");
+      if (themeEl) themeEl.value = (theme === "dark" ? "dark" : "light");
+      if (notifAlerts) notifAlerts.checked = alerts === null ? true : alerts === "1";
+      if (notifEmail) notifEmail.checked = email === null ? true : email === "1";
+      if (useLocation) useLocation.checked = loc === "1";
+    } catch (e) {}
+    if (typeof window.applyUserPreferencesGlobal === "function") {
+      window.applyUserPreferencesGlobal();
+    }
+  }
+
+  function showSettingsFeedback(options) {
+    const ui = window.CrisisUserUI;
+    const opts = Object.assign({
+      title: "Settings updated",
+      message: "Your changes have been saved.",
+      icon: "fa-circle-check",
+      variant: "success",
+      okText: "OK"
+    }, options || {});
+
+    if (ui && typeof ui.alert === "function") {
+      return ui.alert(opts);
+    }
+
+    // Safe fallback only if the shared UI kit fails to load.
+    const toast = document.createElement("div");
+    toast.className = "settings-feedback-fallback";
+    toast.textContent = opts.message;
+    document.body.appendChild(toast);
+    setTimeout(function () { toast.remove(); }, 3000);
+    return Promise.resolve(true);
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem("lang", langEl && langEl.value === "ar" ? "ar" : "en");
+      localStorage.setItem("theme", themeEl && themeEl.value === "dark" ? "dark" : "light");
+      localStorage.setItem("user_pref_notif_alerts", notifAlerts && notifAlerts.checked ? "1" : "0");
+      localStorage.setItem("user_pref_notif_email", notifEmail && notifEmail.checked ? "1" : "0");
+      localStorage.setItem("user_pref_use_location", useLocation && useLocation.checked ? "1" : "0");
+    } catch (e) {}
+    if (typeof window.applyUserPreferencesGlobal === "function") {
+      window.applyUserPreferencesGlobal();
+    }
+    showSettingsFeedback({
+      title: "Settings saved",
+      message: "Your preferences were updated successfully.",
+      icon: "fa-circle-check",
+      okText: "Great"
+    });
+  }
+
+  function resetPrefs() {
+    try {
+      localStorage.setItem("lang", "en");
+      localStorage.setItem("theme", "light");
+      localStorage.setItem("user_pref_notif_alerts", "1");
+      localStorage.setItem("user_pref_notif_email", "1");
+      localStorage.setItem("user_pref_use_location", "0");
+    } catch (e) {}
+    loadPrefs();
+    showSettingsFeedback({
+      title: "Defaults restored",
+      message: "Your settings were reset to the recommended default values.",
+      icon: "fa-rotate-left",
+      okText: "Done"
+    });
+  }
+
+  loadPrefs();
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    savePrefs();
+  });
+
+  form.addEventListener("reset", function (e) {
+    e.preventDefault();
+    resetPrefs();
+  });
+});
+
+// Ensure top-right user dropdown works on settings page.
+document.addEventListener("DOMContentLoaded", function () {
+  const dropdownBtn = document.getElementById("userDropdownBtn");
+  const dropdownMenu = document.getElementById("userDropdownMenu");
+  if (dropdownBtn && dropdownMenu) {
+    dropdownBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const dropdown = document.getElementById("userDropdown");
+      const open = !(dropdown && dropdown.classList.contains("open"));
+      if (dropdown) dropdown.classList.toggle("open", open);
+      dropdownMenu.classList.toggle("show", open);
+      dropdownBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (!dropdownBtn.contains(e.target)) {
+        const dropdown = document.getElementById("userDropdown");
+        if (dropdown) dropdown.classList.remove("open");
+        dropdownMenu.classList.remove("show");
+        dropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // Hydrate current user name/avatar in header and sidebar.
+  try {
+    const raw = localStorage.getItem("crisis_user");
+    const u = raw ? JSON.parse(raw) : null;
+    if (u) {
+      const name = u.full_name || u.full_name_en || u.email || "User";
+      const letter = (name.charAt(0) || "U").toUpperCase();
+      document.querySelectorAll(".user-btn .avatar, .user-user-mini .avatar").forEach(function (el) {
+        el.textContent = letter;
+      });
+      const headName = document.querySelector(".user-btn > span");
+      if (headName) headName.textContent = name;
+      const miniName = document.querySelector(".user-user-mini .name");
+      if (miniName) miniName.textContent = name;
+    }
+  } catch (e) {}
+});
+</script>
+
+</body>
+</html>

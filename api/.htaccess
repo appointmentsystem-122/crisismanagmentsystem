@@ -1,0 +1,17 @@
+# CrisisControl API – Apache
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /api/
+    # Forward Authorization to PHP (some Apache / FastCGI setups strip it)
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Security headers (adjust CSP for your deployment)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>

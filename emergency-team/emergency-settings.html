@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Team Portal | CrisisControl</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="emergency-team.css">
+</head>
+
+<body class="et-body" data-page="emergency-team" data-initial-view="settings">
+  <aside class="et-sidebar" id="etSidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fa-solid fa-building-shield"></i>
+        <span>CrisisControl</span>
+      </div>
+      <button type="button" class="sidebar-toggle" id="etSidebarClose" aria-label="إغلاق القائمة">
+        <i class="fa-solid fa-angles-left"></i>
+      </button>
+    </div>
+    <nav aria-label="قائمة الطوارئ">
+      <ul>
+        <li><a href="emergency-incidents.html"><i class="fa-solid fa-truck-medical"></i><span>Emergency Ops</span></a></li>
+        <li><a href="emergency-incidents.html"><i class="fa-solid fa-triangle-exclamation"></i><span>Incidents</span></a></li>
+        <li><a href="emergency-dispatch.html"><i class="fa-solid fa-route"></i><span>Dispatch</span></a></li>
+        <li><a href="emergency-checklist.html"><i class="fa-solid fa-list-check"></i><span>Checklist</span></a></li>
+        <li><a href="emergency-settings.html" class="active" aria-current="page"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="et-user-mini">
+        <div class="avatar">ET</div>
+        <div class="meta">
+          <span class="name">Emergency Team</span>
+          <span class="role">Operation Console</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="et-overlay" id="etOverlay" aria-hidden="true"></div>
+
+  <main class="et-main">
+    <header class="et-header">
+      <button type="button" class="et-menu-btn" id="etSidebarOpen" aria-label="فتح القائمة">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="et-header-search" role="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="etGlobalSearch" type="search" placeholder="ابحث عن حادث/فريق..." />
+      </div>
+
+      <div class="et-header-actions">
+        <button type="button" class="et-icon-btn" id="etNotifBtn" aria-label="الإشعارات">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge" id="etNotifBadge">0</span>
+        </button>
+
+        <div class="et-user-dropdown" id="etUserDropdown">
+          <button type="button" class="et-user-btn" id="etUserDropdownBtn">
+            <span class="avatar">ET</span>
+            <span>Team</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="et-dropdown-menu" id="etUserDropdownMenu" role="menu" aria-label="قائمة المستخدم">
+            <a href="emergency-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+            <a href="#" data-action="open-settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+            <hr>
+            <a href="../login-signup-page.html"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="et-content">
+      <div class="et-breadcrumb">
+        <a href="emergency-team-portal.html">Dashboard</a>
+        <span>/</span>
+        <span class="current">Emergency Team</span>
+      </div>
+
+      <div class="et-page-title">
+        <h1>Emergency Operations Console</h1>
+        <p>Manage incidents, dispatch units, and keep the team checklist on track.</p>
+      </div>
+
+      <div class="et-tabs" role="tablist" aria-label="صفحات الطوارئ">
+        <button type="button" class="et-tab active" data-view="incidents" role="tab" aria-selected="true">
+          <i class="fa-solid fa-triangle-exclamation"></i><span>Incidents</span>
+        </button>
+        <button type="button" class="et-tab" data-view="dispatch" role="tab" aria-selected="false">
+          <i class="fa-solid fa-route"></i><span>Dispatch</span>
+        </button>
+        <button type="button" class="et-tab" data-view="tasks" role="tab" aria-selected="false">
+          <i class="fa-solid fa-list-check"></i><span>Checklist</span>
+        </button>
+        <button type="button" class="et-tab" data-view="settings" role="tab" aria-selected="false">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </button>
+      </div>
+
+      <!-- VIEW: INCIDENTS -->
+      <section class="et-view active" id="view-incidents" role="tabpanel">
+        <div class="et-card">
+          <div class="et-card-header">
+            <h2>Incident Queue</h2>
+            <div class="et-badgeWrap" aria-hidden="true"></div>
+          </div>
+          <div class="et-card-body">
+            <div class="et-toolbar" id="etIncidentsToolbar">
+              <div class="et-filters">
+                <select id="etFilterStatus" aria-label="فلترة الحالة">
+                  <option value="all" selected>All</option>
+                  <option value="active">Active</option>
+                  <option value="assigned">Assigned</option>
+                  <option value="resolved">Resolved</option>
+                </select>
+                <select id="etFilterType" aria-label="فلترة النوع">
+                  <option value="all" selected>All Types</option>
+                  <option value="Fire">Fire</option>
+                  <option value="Flood">Flood</option>
+                  <option value="Accident">Accident</option>
+                  <option value="Gas">Gas</option>
+                  <option value="Other">Other</option>
+                </select>
+                <input id="etSearchIncidents" type="search" placeholder="Search by name..." />
+              </div>
+              <div class="et-actions">
+                <button type="button" class="et-btn et-btn-secondary" id="etExportCsvBtn">
+                  <i class="fa-solid fa-file-export"></i><span>Export CSV</span>
+                </button>
+                <button type="button" class="et-btn et-btn-primary" id="etAddIncidentBtn">
+                  <i class="fa-solid fa-plus"></i><span>Add Incident</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="et-table-wrap">
+              <table class="et-table" aria-label="قائمة الحوادث">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="etIncidentsBody"></tbody>
+              </table>
+              <div id="etIncidentsEmpty" class="et-empty et-hidden">No incidents match your filters.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: DISPATCH -->
+      <section class="et-view" id="view-dispatch" role="tabpanel">
+        <div class="dispatch-grid">
+          <div class="et-card">
+            <div class="et-card-header">
+              <h2>Available Units</h2>
+              <button type="button" class="et-btn et-btn-secondary" id="etRefreshUnitsBtn"><i class="fa-solid fa-rotate"></i><span>Refresh</span></button>
+            </div>
+            <div class="et-card-body">
+              <div class="et-units-grid" id="etUnitsGrid"></div>
+            </div>
+          </div>
+
+          <div class="et-card">
+            <div class="et-card-header">
+              <h2>Dispatch Planner</h2>
+            </div>
+            <div class="et-card-body">
+              <form class="et-form" id="etDispatchForm">
+                <div>
+                  <label for="etDispatchIncident">Incident</label>
+                  <select id="etDispatchIncident" required></select>
+                </div>
+                <div>
+                  <label for="etDispatchUnit">Unit</label>
+                  <select id="etDispatchUnit" required></select>
+                </div>
+                <div>
+                  <label for="etDispatchNotes">Notes (optional)</label>
+                  <textarea id="etDispatchNotes" placeholder="Add a short instruction or risk detail..."></textarea>
+                </div>
+                <button type="submit" class="et-btn et-btn-primary">
+                  <i class="fa-solid fa-paper-plane"></i><span>Dispatch Unit</span>
+                </button>
+              </form>
+
+              <div class="et-log" aria-label="سجل التعيينات">
+                <h3>Dispatch Log</h3>
+                <ul id="etDispatchLog"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: TASKS -->
+      <section class="et-view" id="view-tasks" role="tabpanel">
+        <div class="dispatch-grid">
+          <div class="et-card">
+            <div class="et-card-header">
+              <h2>Team Checklist</h2>
+              <button type="button" class="et-btn et-btn-secondary" id="etMarkAllDoneBtn">
+                <i class="fa-solid fa-check-double"></i><span>Mark All Done</span>
+              </button>
+            </div>
+            <div class="et-card-body">
+              <div class="et-units-grid" style="grid-template-columns:1fr; gap:10px;" id="etTasksList"></div>
+            </div>
+          </div>
+          <div class="et-card">
+            <div class="et-card-header">
+              <h2>Add Task</h2>
+            </div>
+            <div class="et-card-body">
+              <form class="et-form" id="etTaskForm">
+                <div>
+                  <label for="etNewTaskText">Task description</label>
+                  <input id="etNewTaskText" type="search" placeholder="e.g. Verify radio channels / confirm hospital readiness" required />
+                </div>
+                <div>
+                  <label for="etNewTaskPriority">Priority</label>
+                  <select id="etNewTaskPriority" required>
+                    <option value="high" selected>High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+                <button class="et-btn et-btn-primary" type="submit">
+                  <i class="fa-solid fa-plus"></i><span>Add Task</span>
+                </button>
+              </form>
+
+              <div class="et-log">
+                <h3>Checklist Progress</h3>
+                <ul>
+                  <li>
+                    <strong id="etTasksDoneCount">0</strong> done
+                    <div><time id="etTasksProgressMeta">0% completed</time></div>
+                  </li>
+                  <li>
+                    <strong id="etTasksTotalCount">0</strong> total tasks
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: SETTINGS -->
+      <section class="et-view" id="view-settings" role="tabpanel">
+        <div class="et-card et-settings-card">
+          <div class="et-card-header et-settings-card-header">
+            <div>
+              <h2>Settings</h2>
+              <p class="et-settings-lead">General preferences, map defaults, and platform behavior.</p>
+            </div>
+          </div>
+          <div class="et-card-body et-settings-body">
+            <form id="etSettingsForm" class="et-settings-form" novalidate>
+              <div class="et-settings-section">
+                <h3 class="et-settings-section-title">General</h3>
+                <div class="et-settings-field et-settings-field-full">
+                  <label for="etSiteName">Site name</label>
+                  <input type="text" id="etSiteName" name="siteName" autocomplete="organization" placeholder="CrisisControl" />
+                  <p class="et-settings-hint">Displayed in header and browser title.</p>
+                </div>
+                <div class="et-settings-row">
+                  <div class="et-settings-field">
+                    <label for="etDefaultLanguage">Default language</label>
+                    <select id="etDefaultLanguage" aria-label="Default language">
+                      <option value="en" selected>English</option>
+                      <option value="ar">Arabic</option>
+                    </select>
+                  </div>
+                  <div class="et-settings-field">
+                    <label for="etDefaultTheme">Default theme</label>
+                    <select id="etDefaultTheme" aria-label="Default theme">
+                      <option value="light" selected>Light</option>
+                      <option value="dark">Dark</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="et-settings-rule" />
+
+              <div class="et-settings-section">
+                <h3 class="et-settings-section-title">Map</h3>
+                <div class="et-settings-row">
+                  <div class="et-settings-field">
+                    <label for="etMapLat">Default map center (latitude)</label>
+                    <input type="text" id="etMapLat" inputmode="decimal" placeholder="31.95" autocomplete="off" />
+                  </div>
+                  <div class="et-settings-field">
+                    <label for="etMapLng">Default map center (longitude)</label>
+                    <input type="text" id="etMapLng" inputmode="decimal" placeholder="35.23" autocomplete="off" />
+                  </div>
+                </div>
+              </div>
+
+              <hr class="et-settings-rule" />
+
+              <div class="et-settings-section">
+                <h3 class="et-settings-section-title">Reports</h3>
+                <div class="et-settings-check-block">
+                  <label class="et-settings-check-label">
+                    <input type="checkbox" id="etAutoVerifyReports" />
+                    <span class="et-settings-check-text">Auto-verify citizen reports</span>
+                  </label>
+                  <p class="et-settings-hint">When enabled, new reports are marked verified by default.</p>
+                </div>
+              </div>
+
+              <hr class="et-settings-rule" />
+
+              <div class="et-settings-section">
+                <h3 class="et-settings-section-title">Maintenance</h3>
+                <div class="et-settings-check-block">
+                  <label class="et-settings-check-label">
+                    <input type="checkbox" id="etMaintenanceMode" />
+                    <span class="et-settings-check-text">Maintenance mode</span>
+                  </label>
+                  <p class="et-settings-hint">When enabled, the public site shows a maintenance message.</p>
+                </div>
+              </div>
+
+              <hr class="et-settings-rule" />
+
+              <div class="et-settings-section">
+                <h3 class="et-settings-section-title">Emergency dispatch</h3>
+                <p class="et-settings-hint et-settings-hint-tight">Rules applied when managing incidents and units.</p>
+                <div class="et-settings-row et-settings-row-3">
+                  <div class="et-settings-field">
+                    <label for="etAutoResolve">Auto-resolve after dispatch</label>
+                    <select id="etAutoResolve">
+                      <option value="no" selected>No</option>
+                      <option value="yes">Yes</option>
+                    </select>
+                  </div>
+                  <div class="et-settings-field">
+                    <label for="etAutoStatusOnAssign">Status on assign</label>
+                    <select id="etAutoStatusOnAssign">
+                      <option value="assigned" selected>Assigned</option>
+                      <option value="active">Active</option>
+                    </select>
+                  </div>
+                  <div class="et-settings-field">
+                    <label for="etDefaultPriority">Default priority (new incidents)</label>
+                    <select id="etDefaultPriority">
+                      <option value="high" selected>High</option>
+                      <option value="medium">Medium</option>
+                      <option value="low">Low</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="et-settings-actions">
+                <button type="button" class="et-btn et-btn-secondary" id="etResetSettingsBtn">Reset</button>
+                <button type="submit" class="et-btn et-btn-primary" id="etSaveSettingsBtn">Save changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hidden summary (optional) -->
+    </div>
+  </main>
+
+  <!-- Toast container -->
+  <div class="et-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Notifications panel -->
+  <aside class="et-notif-panel" id="etNotifPanel" aria-hidden="true">
+    <div class="et-notif-header">
+      <h3>Notifications</h3>
+      <button type="button" class="et-modal-close" id="etNotifCloseBtn" aria-label="Close notifications">
+        <i class="fa-solid fa-times"></i>
+      </button>
+    </div>
+    <ul class="et-notif-list" id="etNotifList"></ul>
+  </aside>
+
+  <!-- MODAL: Add Incident -->
+  <div class="et-modal-overlay" id="etAddIncidentModal" aria-hidden="true">
+    <div class="et-modal" role="dialog" aria-modal="true" aria-labelledby="etAddIncidentTitle">
+      <div class="et-modal-header">
+        <h3 id="etAddIncidentTitle">Add Incident</h3>
+        <button type="button" class="et-modal-close" data-close-modal aria-label="Close">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div class="et-modal-body">
+        <form class="et-form" id="etAddIncidentForm">
+          <div>
+            <label for="etIncName">Name</label>
+            <input id="etIncName" type="search" placeholder="e.g. Flood Warning - North District" required />
+          </div>
+          <div>
+            <label for="etIncType">Type</label>
+            <select id="etIncType" required>
+              <option value="Fire">Fire</option>
+              <option value="Flood">Flood</option>
+              <option value="Accident">Accident</option>
+              <option value="Gas">Gas</option>
+              <option value="Other" selected>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="etIncLocation">Location</label>
+            <input id="etIncLocation" type="search" placeholder="e.g. 31.95, 35.23" required />
+          </div>
+          <div>
+            <label for="etIncPriority">Priority</label>
+            <select id="etIncPriority" required>
+              <option value="high" selected>High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div>
+            <label for="etIncLat">Lat (optional)</label>
+            <input id="etIncLat" type="search" placeholder="31.95" />
+          </div>
+          <div>
+            <label for="etIncLng">Lng (optional)</label>
+            <input id="etIncLng" type="search" placeholder="35.23" />
+          </div>
+          <div class="et-details-grid" style="margin-top:6px;">
+            <div class="et-detail">
+              <div class="k">STATUS</div>
+              <div class="v">New incidents start as Active</div>
+            </div>
+            <div class="et-detail">
+              <div class="k">AUDIT</div>
+              <div class="v">Created timestamp stored in database</div>
+            </div>
+          </div>
+          <div class="et-details-grid" style="margin-top:6px;">
+            <div class="et-detail" style="grid-column:span 2;">
+              <div class="k">SECURITY</div>
+              <div class="v">Saved through authenticated API and persists in database.</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="et-modal-footer">
+        <button type="button" class="et-btn et-btn-secondary" data-close-modal>Cancel</button>
+        <button type="submit" class="et-btn et-btn-primary" form="etAddIncidentForm">
+          <i class="fa-solid fa-plus"></i><span>Add</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Incident Details -->
+  <div class="et-modal-overlay" id="etIncidentDetailsModal" aria-hidden="true">
+    <div class="et-modal" role="dialog" aria-modal="true" aria-labelledby="etIncidentDetailsTitle">
+      <div class="et-modal-header">
+        <h3 id="etIncidentDetailsTitle">Incident Details</h3>
+        <button type="button" class="et-modal-close" data-close-modal aria-label="Close">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div class="et-modal-body">
+        <div class="et-details-grid">
+          <div class="et-detail"><div class="k">ID</div><div class="v" id="etDetId">-</div></div>
+          <div class="et-detail"><div class="k">Type</div><div class="v" id="etDetType">-</div></div>
+          <div class="et-detail" style="grid-column:span 2;"><div class="k">Name</div><div class="v" id="etDetName">-</div></div>
+          <div class="et-detail" style="grid-column:span 2;"><div class="k">Location</div><div class="v" id="etDetLocation">-</div></div>
+          <div class="et-detail"><div class="k">Status</div><div class="v" id="etDetStatus">-</div></div>
+          <div class="et-detail"><div class="k">Priority</div><div class="v" id="etDetPriority">-</div></div>
+          <div class="et-detail" style="grid-column:span 2;"><div class="k">Created</div><div class="v" id="etDetCreated">-</div></div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="et-detail">
+            <div class="k">Quick Actions</div>
+            <div class="v" style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="et-btn et-btn-secondary" id="etDetailsAssignBtn">
+                <i class="fa-solid fa-hand"></i><span>Assign Unit</span>
+              </button>
+              <button type="button" class="et-btn et-btn-danger" id="etDetailsResolveBtn">
+                <i class="fa-solid fa-circle-check"></i><span>Resolve Incident</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="et-modal-footer">
+        <button type="button" class="et-btn et-btn-secondary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Assign Unit -->
+  <div class="et-modal-overlay" id="etAssignModal" aria-hidden="true">
+    <div class="et-modal" role="dialog" aria-modal="true" aria-labelledby="etAssignTitle">
+      <div class="et-modal-header">
+        <h3 id="etAssignTitle">Assign Unit</h3>
+        <button type="button" class="et-modal-close" data-close-modal aria-label="Close">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div class="et-modal-body">
+        <form class="et-form" id="etAssignForm">
+          <div>
+            <label for="etAssignUnit">Unit</label>
+            <select id="etAssignUnit" required></select>
+          </div>
+          <div>
+            <label for="etAssignNotes">Notes (optional)</label>
+            <textarea id="etAssignNotes" placeholder="Add brief instructions..."></textarea>
+          </div>
+          <div class="et-details-grid" style="margin-top:6px;">
+            <div class="et-detail" style="grid-column:span 2;">
+              <div class="k">AUTO</div>
+              <div class="v">Assign will update incident status to Assigned (or per settings).</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="et-modal-footer">
+        <button type="button" class="et-btn et-btn-secondary" data-close-modal>Cancel</button>
+        <button type="submit" class="et-btn et-btn-primary" form="etAssignForm">
+          <i class="fa-solid fa-route"></i><span>Assign</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <script>window.CRISIS_API_BASE = "../api";</script>
+  <script src="../JAVA SCRIPT FILE/api-config.js"></script>
+  <script src="../JAVA SCRIPT FILE/auth-guard.js"></script>
+  <script src="emergency-team.js" defer></script>\r\n</body>
+</html>
+
+

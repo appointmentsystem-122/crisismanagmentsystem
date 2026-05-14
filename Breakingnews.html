@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrisisControl | Login Page</title>
+     <!-- mobile css -->
+    <link rel="stylesheet" href="CSS/mobile.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <!-- map -->
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <!-- marker cluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+
+
+
+</head>
+
+
+
+<body>
+    
+      <header>
+        <div class="container top-nav">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fa-solid fa-building-shield"></i>
+                </a>
+                <h1 data-i18n="welcome">Welcome, your safety is our priority.</h1>
+            </div>
+            <form action="search.html" method="get" class="search" role="search">
+                <input type="text" name="q" data-i18n="searchPlaceholder" placeholder="Search emergency, hospitals, shelters, news..." autocomplete="off">
+                <button type="submit"><span data-i18n="searchBtn">Search</span> <i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+
+            <div class="login-signup">
+                <div class="login">
+                    <a href="login-signup-page.html">
+                        <button><span data-i18n="loginBtn">Login / sign up</span> <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="links container">
+                <ul>
+                    <li class="active"><a href="index.html" data-i18n="navHome">Home</a></li>
+                    <li><a href="resources.html" data-i18n="navResources">Resources</a></li>
+                    <li><a href="news.html" data-i18n="navNews">News</a></li>
+                    <li><a href="contact-us.html" data-i18n="navContact">Contact</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="select-language">
+                        <select id="langSelect">
+                            <option value="en">English</option>
+                            <option value="ar">Arabic</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </nav>
+     
+ 
+        
+    </header>
+
+
+
+
+
+<!-- ================= SLIDER SECTION ================= -->
+<section class="slider">
+    
+    <div class="container">
+<div>
+        <aside class="side-bar">
+            <h2>
+                <i class="fa-solid fa-bars"></i>
+                Quick Contact
+            </h2>
+
+            <a href="emergencynumber.html" class="active">Emergency Number</a>
+            <a href="evacuation-side.html">Evacuation Plans</a>
+            <a href="shelters.html">Shelters</a>
+            <a href="hospital.html">Hospitals</a>
+            <a href="Breakingnews.html">Breaking News</a>
+            <a href="socialmedia.html">Social Media Links</a>
+        </aside></div>
+       
+
+<div class="breaking-container">
+    <div class="news-ticker">
+
+
+        
+
+ 
+        <div class="ticker-label">
+            <i class="fa-solid fa-bolt"></i>
+
+        </div>
+
+        <div class="ticker-wrapper">
+            <div class="ticker-track" id="tickerTrack">
+   
+            </div>
+        </div>
+
+    </div>
+    
+
+<section class="breaking-center">
+
+    <div class="pulse-card" id="pulseCard">
+        
+        <div class="pulse-badge">
+            ⚡ BREAKING NOW
+        </div>
+
+        <h1 id="pulseTitle">
+            Loading latest breaking news...
+        </h1>
+
+        <div class="pulse-time" id="pulseTime">
+            Waiting for update...
+        </div>
+
+    </div>
+</section>
+</div>
+ 
+
+</section>
+    
+
+
+
+
+
+<!-- ================= REPORT INCIDENT SECTION ================= -->
+<section class="report-section">
+
+  
+    <img src="img/akhbar.jpg" alt="Background" class="report-bg">
+
+    <div class="report-box">
+        <h2>🚨 Report New Emergency</h2>
+        <p>If you witness an emergency situation, report it immediately.</p>
+
+        <button id="openReportBtn" class="report-btn">
+            ➕ Report Incident
+        </button>
+    </div>
+
+</section>
+
+<!-- ================= REPORT MODAL ================= -->
+<div class="report-modal" id="reportModal">
+
+    <div class="report-modal-content">
+
+        <span class="close-modal" id="closeReportModal">&times;</span>
+
+        <h3>Emergency Report Form</h3>
+
+        <form id="reportForm">
+
+            <input type="text" id="reportTitle" placeholder="Incident Title" required>
+
+            <select id="reportType" required>
+                <option value="">Select Type</option>
+                <option value="Fire">🔥 Fire</option>
+                <option value="Explosion">💥 Explosion</option>
+                <option value="Flood">🌊 Flood</option>
+                <option value="Accident">🚗 Accident</option>
+                <option value="Other">⚠ Other</option>
+            </select>
+
+            <textarea id="reportDescription" placeholder="Describe what happened..." required></textarea>
+
+            <input type="text" id="reportLocation" placeholder="Location">
+
+            <button type="submit" class="submit-report">
+                Submit Report
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= SUCCESS STORIES SECTION ================= -->
+<section class="testimonials">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2> Survival Stories & User Testimonials</h2>
+            <p>Real experiences from people who benefited from CrisisControl system</p>
+        </div>
+
+        <div class="testimonial-slider">
+
+            <!-- شهادة 1 -->
+            <div class="testimonial-card">
+                <img src="img/men1.png" alt="User">
+
+                <h3>Ahmed - Nablus</h3>
+                <p>
+                    "The system alerted us early about the fire near our area.
+                    We evacuated safely thanks to the real-time notifications."
+                </p>
+            </div>
+
+            <!-- شهادة 2 -->
+            <div class="testimonial-card">
+                <img src="img/women.png" alt="User">
+
+                <h3>Lina - Ramallah</h3>
+                <p>
+                    "Emergency reporting was very fast and simple.
+                    Help arrived quickly after submitting the incident."
+                </p>
+            </div>
+
+            <!-- شهادة 3 -->
+            <div class="testimonial-card">
+                <img src="img/men2.png" alt="User">
+
+                <h3>Omar - Hebron</h3>
+                <p>
+                    "The live alerts and map tracking saved lives during the flood."
+                </p>
+            </div>
+
+                    <!-- شهادة 4 -->
+            <div class="testimonial-card">
+                <img src="img/yara.jpg" alt="User">
+
+                <h3>Yara - Bethlehem</h3>
+                <p>
+            "The early warning notifications helped our family
+            evacuate before the situation became dangerous.
+            The system responded instantly and made a real difference."
+                </p>
+            </div>
+
+            
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="emergency-fab">
+    <div class="fab-options">
+        <div class="fab-menu-header">
+            <span class="fab-menu-title" data-i18n="quickContact">Quick Contact</span>
+        </div>
+        <div class="fab-links">
+            <a href="emergencynumber.html" data-i18n="emergencyNumber"><i class="fa-solid fa-shield-halved"></i> Emergency Numbers</a>
+            <a href="evacuation-side.html" data-i18n="evacuationPlans"><i class="fa-solid fa-route"></i> Evacuation Plans</a>
+            <a href="shelters.html" data-i18n="shelters"><i class="fa-solid fa-house"></i> Shelters</a>
+            <a href="hospital.html" data-i18n="hospitals"><i class="fa-solid fa-hospital"></i> Hospitals</a>
+            <a href="Breakingnews.html" data-i18n="breakingNews"><i class="fa-solid fa-newspaper"></i> Breaking News</a>
+            <a href="socialmedia.html" data-i18n="socialMedia"><i class="fa-solid fa-share-nodes"></i> Social Media</a>
+        </div>
+        <div class="fab-settings">
+            <button type="button" class="theme-toggle fab-theme" id="fabThemeToggle" aria-label="Theme">
+                <i class="fa-solid fa-moon"></i> <span data-i18n="themeLabel">Theme</span>
+            </button>
+            <div class="fab-lang-wrap">
+                <select class="lang-select fab-lang" id="fabLangSelect">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <button class="fab-btn" aria-label="Quick menu">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </button>
+</div>
+
+<!-- mobile nav -->
+<div class="mobile-nav">
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+<span>Home</span>
+</a>
+
+<a href="resources.html">
+<i class="fa-solid fa-box"></i>
+<span>Resources</span>
+</a>
+
+<a href="news.html">
+<i class="fa-solid fa-newspaper"></i>
+<span>News</span>
+</a>
+
+<a href="contact-us.html">
+<i class="fa-solid fa-phone"></i>
+<span>Contact</span>
+</a>
+
+</div>
+
+<div>
+
+    <footer class="footer">
+    <div class="container footer-container">
+
+        <!-- About -->
+        <div class="footer-col">
+            <h3>CrisisControl</h3>
+            <p>
+                Smart Disaster & Emergency Management System designed to
+                protect cities, monitor risks, and respond to emergencies
+                in real-time.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Emergency Map</a></li>
+                <li><a href="#">Report Incident</a></li>
+                <li><a href="#">Shelters</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Emergency Contacts -->
+        <div class="footer-col">
+            <h4>Emergency Contacts</h4>
+            <ul>
+                <li><i class="fa-solid fa-phone"></i> Police: 100</li>
+                <li><i class="fa-solid fa-fire"></i> Fire Dept: 102</li>
+                <li><i class="fa-solid fa-truck-medical"></i> Ambulance: 101</li>
+                <li><i class="fa-solid fa-envelope"></i> support@crisiscontrol.com</li>
+            </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-col">
+            <h4>Stay Updated</h4>
+            <p>Subscribe to receive emergency alerts and updates.</p>
+            <form class="newsletter">
+                <input type="email" placeholder="Enter your email">
+                <button type="submit">Subscribe</button>
+            </form>
+
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        <p>© 2026 CrisisControl. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+</div>
+
+<audio id="ahmadSound" src="audio/ahmad.mp3" preload="auto"></audio>
+<audio id="ahmadleena" src="audio/leena.mp3" preload="auto"></audio>
+<audio id="omarSound" src="audio/omar.mp3" preload="auto"></audio>
+<audio id="yaraSound" src="audio/yara.mp3" preload="auto"></audio>
+
+<audio id="alertSound" src="audio/universfield-new-notification-033-480571.mp3" preload="auto"></audio>
+<script src="JAVA SCRIPT FILE/api-config.js"></script>
+<script src="JAVA SCRIPT FILE/Api.js" defer></script>
+    <script src="JAVA SCRIPT FILE/phone.js"></script>
+    <script src="JAVA SCRIPT FILE/search.js"></script>
+    <script src="JAVA SCRIPT FILE/i18n.js"></script>
+    <script src="JAVA SCRIPT FILE/theme.js"></script>
+
+</body>
+
+</html>
+
+
+
+

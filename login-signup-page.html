@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrisisControl | Login Page</title>
+     <!-- mobile css -->
+    <link rel="stylesheet" href="CSS/mobile.css?v=20260407a">
+    <link rel="stylesheet" href="CSS/style.css?v=20260407a">
+    <link rel="stylesheet" href="CSS/login-signup.css?v=20260501g">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <!-- map -->
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <!-- marker cluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+
+
+</head>
+
+<body>
+    <a class="back-home-btn" href="index.html" aria-label="Back to home page">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+
+
+     <!-- main Container -->
+        <div class="container" id="container">
+            <!-- sign-up container -->
+            <div class="form-container sign-up-container">
+                <form id="signUpForm" action="#" method="post">
+                    <h1>Create Account</h1>
+                    <div class="social-container">
+                        <a href="#" class="social"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="social"><i class="fa-brands fa-google-plus"></i></a>
+                        <a href="#" class="social"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                    <span>or use your email for registration</span>
+                    <input type="text" id="signUpName" name="full_name" placeholder="Full Name" required />
+                    <input type="email" id="signUpEmail" name="email" placeholder="Email" required />
+                    <div class="password-field">
+                        <input type="password" id="signUpPassword" name="password" placeholder="Password" minlength="8" required />
+                        <button type="button" class="password-toggle" data-target="signUpPassword" aria-label="Show password" aria-pressed="false">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="signUpError" class="form-error" style="display:none;"></p>
+                    <button type="submit">Sign Up</button>
+                </form>
+            </div>
+
+            <!-- Sign in container -->
+            <div class="form-container sign-in-container">
+                <form id="signInForm" action="#" method="post">
+                    <h1>Sign in</h1>
+                    <div class="social-container">
+                        <a href="#" class="social"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="social"><i class="fa-brands fa-google-plus"></i></a>
+                        <a href="#" class="social"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                    <span>or use your account</span>
+                    <input type="email" id="signInEmail" name="email" placeholder="Email" required />
+                    <div class="password-field">
+                        <input type="password" id="signInPassword" name="password" placeholder="Password" required />
+                        <button type="button" class="password-toggle" data-target="signInPassword" aria-label="Show password" aria-pressed="false">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="signInError" class="form-error" style="display:none;"></p>
+                    <a href="#" id="forgotPasswordLink">Forgot Your Password?</a>
+                    <div id="forgotPasswordPanel" style="display:none; width:100%;">
+                        <input type="email" id="forgotEmail" placeholder="Enter your account email" />
+                        <button type="button" id="requestResetBtn">Request Reset Token</button>
+                        <p id="forgotStatus" class="form-error" style="display:none;"></p>
+                        <input type="text" id="resetToken" placeholder="Enter reset token" />
+                        <div class="password-field">
+                            <input type="password" id="resetNewPassword" placeholder="Enter new password" minlength="8" />
+                            <button type="button" class="password-toggle" data-target="resetNewPassword" aria-label="Show password" aria-pressed="false">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <button type="button" id="resetPasswordBtn">Reset Password</button>
+                    </div>
+                    <button type="submit">Sign In</button>
+                </form>
+            </div>
+
+            <!-- overly-container -->
+            <div class="overlay-container">
+                <div class="overlay">
+                    <div class="overlay-panel overlay-left">
+                        <h1>Welcome Back</h1>
+                        <p>
+                            To keep connected with us please login with your
+                            personal info
+                        </p>
+                        <button class="ghost" id="signIn">Sign In</button>
+                    </div>
+
+                    <div class="overlay-panel overlay-right">
+                        <h1>Hello, Friend!</h1>
+                        <p>
+                            Enter Your Personal Details and start Journey with us
+                        </p>
+                        <button class="ghost" id="signUp">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+    <!-- Leaflet JS (أولاً) -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Marker Cluster (بعد Leaflet) -->
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+    <script>window.CRISIS_API_BASE = "api";</script>
+    <script src="JAVA SCRIPT FILE/api-config.js?v=20260501e"></script>
+    <script src="JAVA SCRIPT FILE/swiper.js?v=20260501e"></script>
+    <script src="JAVA SCRIPT FILE/main.js?v=20260501e"></script>
+    <script src="JAVA SCRIPT FILE/login-signup.js?v=20260501g"></script>
+    <script src="JAVA SCRIPT FILE/phone.js?v=20260501e"></script>
+
+
+</body>
+</html>
